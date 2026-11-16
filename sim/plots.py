@@ -66,6 +66,6 @@ def sim_plots():
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "weight_budget.png")); plt.close(fig)
 
 if __name__ == "__main__":
-    sim_plots(); renders(); spin_gif()
+    sim_plots()  # studio renders and the turntable GIF now come from tools/render_views.js
     json.dump(summary(), open(os.path.join(OUT, "sim_summary.json"), "w"), indent=2)
     print("done")

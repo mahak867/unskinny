@@ -2,9 +2,9 @@
 
 **A 3 lb (1361 g) beetleweight combat robot with a horizontal bar spinner: designed in code, simulated and checked automatically.**
 
-**Live demo:** https://mahak867.github.io/unskinny/ (GitHub Pages) · mirror: https://raw.githack.com/mahak867/unskinny/main/unskinny-mk2.html
+**Live demo (with the 3D fight arena):** https://raw.githack.com/mahak867/unskinny/main/unskinny-mk2.html · GitHub Pages copy: https://mahak867.github.io/unskinny/
 
-**Offline demo:** open [`unskinny-mk2.html`](unskinny-mk2.html), click the **Download raw file** button (↓ icon, top right of the file view), then double-click the saved file. GitHub can't display a 2.5 MB HTML file in the browser, so clicking it on GitHub only shows a "too big to display" message.
+**Offline demo:** open [`unskinny-mk2.html`](unskinny-mk2.html), click the **Download raw file** button (↓ icon, top right of the file view), then double-click the saved file. GitHub can't display a 5 MB HTML file in the browser, so clicking it on GitHub only shows a "too big to display" message.
 
 ![Isometric render](out/render_iso.png)
 
@@ -41,7 +41,9 @@ From the interactive demo ([`unskinny-mk2.html`](unskinny-mk2.html)).
 
 ![Design checks](images/design-checks.png)
 
-**Fight simulator**: real-time physics match against a vertical spinner, with health bars and a hit log
+**Fight simulator**: real-time physics match in a 3D arena against a vertical spinner
+
+![Fight arena](images/fight-arena.png)
 
 ![Fight simulator](images/fight-simulator.png)
 
@@ -109,11 +111,11 @@ The demo page ([`showcase/index.html`](showcase/index.html), bundled as [`unskin
 
 | Section | What it does |
 |---|---|
-| **3D viewer** | The full CAD assembly with bolts, motor, electronics and wheels. Orbit and zoom, hover a part for its material and mass, preset views (iso/top/front/side), see-through top plate, exploded view, bar-sweep overlay, and a live rpm/energy/tip-speed readout that follows the simulated spin-up. |
+| **3D viewer** | The full assembly in studio lighting with physically based materials: bead-blasted titanium, hardened steel, copper motor windings, treaded tyres, battery leads and connectors, laser-marked top plate. Orbit and zoom, hover a part for its material and mass, preset views (iso/top/front/side), see-through top plate, exploded view, bar-sweep overlay, and a live rpm/energy/tip-speed readout that follows the simulated spin-up. |
 | **Stress map** | Colors the weapon bar by stress at the current weapon speed: the stress from spinning plus extra stress at bolt holes and slots. A color scale shows the peak stress and safety factor. |
 | **Design lab** | Sliders for motor kV, battery cells, speed-controller current limit, bar length, width and thickness, and closing speed. The spin-up chart, bite chart, weight bar and 8 headline numbers update live. Values that differ from the built design are highlighted. |
 | **Design checks** | 12 pass/fail checks. The 4 geometry checks show the CAD test results; the other 8 recalculate live from the design lab. |
-| **Fight simulator** | A real-time 2D physics match in an 8 ft (2.44 m) arena. See below. |
+| **Fight simulator** | A real-time physics match shown in 3D in an 8 ft (2.44 m) arena, using the detailed robot model. See below. |
 
 ### Fight simulator
 
@@ -126,7 +128,7 @@ The demo page ([`showcase/index.html`](showcase/index.html), bundled as [`unskin
 - **Opponents:** box, wedge, vertical spinner (~350 J), drum (~280 J) and horizontal spinner (~420 J). Spinners strike back; vertical and drum spinners can launch Mk II into the air, and two horizontal spinners clash weapon-to-weapon.
 - **Other effects:** wall slams cause damage above 3.5 m/s, a wedge can lift Mk II's wheels, and Mk II loses grip when gyroscopic force lifts a wheel in fast turns.
 - **Damage:** builds up against armor ratings of 160, 300 or 520 J.
-- **Display:** health bars, a 30-second match clock, sparks, a timestamped event log, slow motion, and a result (KO, win on damage, or draw).
+- **Display:** a 3D arena with a scuffed steel floor, hazard border, kick rails and clear walls; the detailed Mk II model and a modelled opponent for each type; sparks, impact flashes, shadows and a follow camera with hit shake; health bars, a 30-second match clock, a timestamped event log, slow motion, and a result (KO, win on damage, or draw).
 
 Across 300 batch-simulated matches (20 per opponent and armor level), outcomes vary sensibly. Mk II knocks out a thinly armored box in about 4 s, but usually loses on damage to a steel-armored wedge, which deflects horizontal hits.
 
@@ -158,7 +160,11 @@ Across 300 batch-simulated matches (20 per opponent and armor level), outcomes v
 |---|---|
 | ![Top render](out/render_top.png) | ![Front render](out/render_front.png) |
 
-![Spin demo](out/demo_spin.gif)
+| Weapon close-up | Rear |
+|---|---|
+| ![Weapon close-up](out/render_weapon_closeup.png) | ![Rear](out/render_rear.png) |
+
+![Turntable](out/demo_spin.gif)
 
 ---
 
@@ -282,6 +288,7 @@ The printable build pack with checklists is at [`showcase/build-pack.html`](show
 ```
 params.py                  all dimensions, materials, motor and battery data
 cad/build.py               CadQuery model: parts, assembly, STEP/STL/DXF export, mass & inertia report
+cad/visual.py              detailed display model for the viewer (finish detail, bought parts, wiring); no effect on mass or checks
 sim/models.py              physics models (spin-up ODE, energy, stress, bite, drive, gyro, battery)
 sim/plots.py               plots, 3D renders, spinning demo GIF
 tests/test_design.py       12 automated design checks (geometry + physics)
@@ -289,6 +296,7 @@ showcase/index.html        interactive page: 3D viewer, stress map, design lab, 
 showcase/model.json        meshes and part info for the viewer
 showcase/build-pack.html   build checklists, weight budget, weapon calculator
 tools/build_standalone.py  bundles the page into one offline HTML file
+tools/render_views.js      studio renders, turntable GIF and README screenshots (Playwright)
 unskinny-mk2.html          the bundled offline page
 docs/index.html            same page, served by GitHub Pages
 out/                       generated CAD, manufacturing files, images, results
