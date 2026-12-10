@@ -189,7 +189,7 @@ All models are in [`sim/models.py`](sim/models.py). The functions take inputs an
 
 ## Automated design checks
 
-`make test` runs [`tests/test_design.py`](tests/test_design.py) against the actual CAD geometry and the physics models. All 12 pass.
+`make test` runs [`tests/test_design.py`](tests/test_design.py) against the actual CAD geometry and the physics models. All 12 pass, and GitHub Actions runs them on every push and pull request.
 
 | # | Check | Requirement |
 |---|---|---|
