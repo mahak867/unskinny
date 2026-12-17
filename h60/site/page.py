@@ -47,7 +47,7 @@ def config():
                 "cellMass": round(BOUGHT["lipo_6s_5000_x2"] / CELLS, 1),
                 "R": WEAPON_R_OHM, "ratio": WEAPON_RATIO, "eff": 0.95, "tEnd": 8, "drag": WEAPON_DRAG, "rho": RHO["s7"] * 1000,
                 "yield": BAR_YIELD_MPA, "teeth": 2, "driveKv": DRIVE_KV, "driveGear": DRIVE_GEAR, "wheelD": WHEEL_D / 1000,
-                "halfTrack": HALF_TRACK, "hold": 350, "driveA": 40, "Ah": BATT_AH, "brakeI": WEAPON_BRAKE_I,
+                "halfTrack": HALF_TRACK, "gyroTurn": 4.0, "hold": 350, "driveA": 40, "Ah": BATT_AH, "brakeI": WEAPON_BRAKE_I,
                 "limit": WEIGHT_LIMIT_G, "kg": True,
                 "checks": {"sweepMax": AXIS_H, "margin": 1000, "vmax": RULES["max_voltage_v"], "vAssumed": RULES["voltage_cap_assumed"],
                            "Emin": 8000, "t90max": 4, "driveMin": 3.5}},
