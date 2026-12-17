@@ -334,7 +334,7 @@ figure.chart figcaption{color:var(--muted)}
     const stress=L.rho*wf*wf*r*r/2*3/1e6,sf=L.yield/stress;
     const bite=p.v/(L.teeth*wf/(2*Math.PI))*1000;
     const drive=L.driveKv*V*0.8/L.driveGear*Math.PI*L.wheelD/60;
-    const gyro=I*wf*6/(mass/1000*9.81*L.halfTrack);
+    const gyro=I*wf*(L.gyroTurn||6)/(mass/1000*9.81*L.halfTrack);
     const used=(8*E/0.6+L.hold*180+L.driveA*V*180)/3600,usable=p.cells*3.7*L.Ah*0.8;
     const Tb=L.brakeI/kvr*rat*eff,brake=I/Math.sqrt(Tb*L.drag)*Math.atan(wf*Math.sqrt(L.drag/Tb));
     return {mbar,I,mass,ts,ws,wf,t90,E,tip:wf*r,stress,sf,bite,drive,gyro,used,usable,brake,vfull:p.cells*4.2,rpm:wf*60/(2*Math.PI)};
