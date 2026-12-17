@@ -66,7 +66,7 @@ def engraving():
     t = (cq.Workplane("XY").workplane(offset=ZT).center(-84, 0)
          .text("UNSKINNY", 10, 0.04, halign="center", valign="center", kind="bold"))
     t2 = (cq.Workplane("XY").workplane(offset=ZT).center(-180, 0)
-          .text("MK II", 6.5, 0.04, halign="center", valign="center", kind="bold"))
+          .text("MK III", 6.5, 0.04, halign="center", valign="center", kind="bold"))
     return join(mesh(t, 0.03), mesh(t2, 0.03))
 
 # ---------------- bought parts: detailed display models ----------------
@@ -222,15 +222,15 @@ def pack(m, angle=32.0):
             "i": b(I.astype("<u4" if big else "<u2")), "w": 4 if big else 2, "nv": int(len(P)), "nt": int(len(I))}
 
 INFO = {  # group: (display name, spec line, mass text)
-    "bar": ("Weapon bar", "AR500 steel, 5 mm, ground edges", "{bar} g"), "top_plate": ("Top plate", "Ti-6Al-4V, 1.2 mm, laser marked", "{top_plate} g"),
+    "bar": ("Weapon bar", "S7 tool steel 54-56 HRC, 5.5 mm, ground edges", "{bar} g"), "top_plate": ("Top plate", "Ti-6Al-4V, 1.2 mm, laser marked", "{top_plate} g"),
     "bottom_plate": ("Bottom plate", "Ti-6Al-4V, 1.2 mm", "{bottom_plate} g"), "frame": ("Frame", "TPU 95A, 45% gyroid", "{frame} g"),
-    "fork": ("Front fork", "Ti-6Al-4V, 1.5 mm", "{fork} g"), "hub_motor": ("Weapon hub motor", "2812 brushless outer-rotor", "175 g"),
-    "battery": ("Battery", "4S 650 mAh LiPo, XT30", "85 g"), "wheel_0": ("Drive wheel", "62 mm urethane tyre, machined hub", "35 g"),
-    "wheel_1": ("Drive wheel", "62 mm urethane tyre, machined hub", "35 g"), "drive_0": ("Drive motor", "24 mm brushless planetary, 27:1", "60 g"),
-    "drive_1": ("Drive motor", "24 mm brushless planetary, 27:1", "60 g"), "detail_bolts_top": ("Fasteners", "M3 / M4 button head, grade 12.9", ""),
+    "fork": ("Twin wedgelets", "Ti-6Al-4V, 1.5 mm, 2 × 34 mm", "{fork} g"), "hub_motor": ("Weapon hub motor", "2820-class brushless outer-rotor", "210 g"),
+    "battery": ("Battery", "4S 850 mAh LiPo, XT30", "100 g"), "wheel_0": ("Drive wheel", "62 mm urethane tyre, machined hub", "35 g"),
+    "wheel_1": ("Drive wheel", "62 mm urethane tyre, machined hub", "35 g"), "drive_0": ("Drive motor", "24 mm brushless planetary, 22:1", "60 g"),
+    "drive_1": ("Drive motor", "24 mm brushless planetary, 22:1", "60 g"), "detail_bolts_top": ("Fasteners", "M3 / M4 button head, grade 12.9", ""),
     "detail_bolts_bottom": ("Fasteners", "M3 / M4 button head, grade 12.9", ""), "detail_bolts_bar": ("Weapon bolts", "4× M5 socket cap, grade 12.9", ""),
-    "detail_esc_0": ("Weapon ESC", "60–80 A, 4S, AM32", "35 g"), "detail_esc_1": ("Drive ESC", "Dual brushless, 4S, 5 V BEC", "15 g"),
-    "detail_receiver": ("Receiver", "2.4 GHz, failsafe", "5 g"), "detail_switch": ("Power switch", "Screw-type link", "10 g")}
+    "detail_esc_0": ("Weapon ESC", "100 A, 4S, AM32, active brake", "38 g"), "detail_esc_1": ("Drive ESC", "Dual brushless, 4S, 5 V BEC", "15 g"),
+    "detail_receiver": ("Receiver", "2.4 GHz, failsafe to brake + kill channel", "5 g"), "detail_switch": ("Power switch", "Screw-type link", "10 g")}
 
 def build_visual():
     solids, masses, _ = build.build_all()

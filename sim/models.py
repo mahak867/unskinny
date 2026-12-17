@@ -1,4 +1,4 @@
-"""Physics models for Unskinny Mk II. All functions are pure so they can be unit tested."""
+"""Physics models for Unskinny Mk III. All functions are pure so they can be unit tested."""
 import json, math, os, sys
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -46,6 +46,12 @@ def bar_centrifugal_stress_mpa(w, kt_hole=3.0):
     r = BAR_L / 2000
     return RHO["steel"] * 1000 * w ** 2 * r ** 2 / 2 * kt_hole / 1e6
 
+def brake_stop_s(I, w0, i_brake=WEAPON_BRAKE_I, kv=WEAPON_KV, drag=2.0e-7, ratio=1.0, eff=1.0):
+    """Time for the ESC's active brake (constant current) plus aero drag to stop the weapon from w0.
+    Closed form of I dw/dt = -(T_b + drag w^2): t = I / sqrt(T_b drag) * atan(w0 sqrt(drag / T_b))."""
+    Tb = i_brake / (kv * 2 * math.pi / 60) * ratio * eff
+    return I / math.sqrt(Tb * drag) * math.atan(w0 * math.sqrt(drag / Tb))
+
 def bite_mm(w, closing_speed=3.0, teeth=2):
     rev_s = w / (2 * math.pi)
     return closing_speed / (teeth * rev_s) * 1000
@@ -89,7 +95,9 @@ def summary():
         "weapon_energy_J": round(kinetic_energy(I, wf)),
         "tip_speed_mps": round(wf * BAR_L / 2000, 1),
         "bar_peak_stress_mpa": round(bar_centrifugal_stress_mpa(wf), 1),
-        "bar_safety_factor": round(AR500_YIELD_MPA / bar_centrifugal_stress_mpa(wf), 1),
+        "bar_safety_factor": round(BAR_YIELD_MPA / bar_centrifugal_stress_mpa(wf), 1),
+        "brake_stop_s": round(brake_stop_s(I, wf), 1),
+        "pack_full_v": round(CELLS * 4.2, 1),
         "bite_mm_at_3mps": round(bite_mm(wf), 1),
         "drive_top_speed_mps": round(drive_top_speed(), 2),
         "drive_accel_mps2": round(a, 1), "drive_traction_limited": fmot > ftrac,

@@ -1,4 +1,4 @@
-"""Electrical wiring diagram for Unskinny Mk II: every wire on its own route, colour-coded."""
+"""Electrical wiring diagram for Unskinny Mk III: every wire on its own route, colour-coded."""
 import os
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -25,7 +25,7 @@ def motor(x, y, label):
     ax.text(x + 0.75, y, label, ha="left", va="center", fontsize=8.5, color=PH)
 
 # --- Battery, connector, power link ---
-box(-0.6, 7.2, 3.0, 2.4, "BATTERY", "4S LiPo 650 mAh 75C\n14.8 V nom / 16.8 V full\nXT30 lead", "#fff4e5")
+box(-0.6, 7.2, 3.0, 2.4, "BATTERY", "4S LiPo 850 mAh 75C\n14.8 V nom / 16.8 V full\nXT30 lead", "#fff4e5")
 pin(2.4, 9.0, "+", "R"); pin(2.4, 7.8, "−", "R")
 wire([(2.4, 9.0), (3.4, 9.0)], RED); ax.text(2.9, 9.12, "XT30", fontsize=8, ha="center", va="bottom")
 box(3.4, 8.4, 2.2, 1.25, "POWER LINK", "removable / switch", "#fdecea")
@@ -34,7 +34,7 @@ wire([(2.4, 7.8), (2.8, 7.8), (2.8, 6.4), (0.3, 6.4), (0.3, -0.8), (17.0, -0.8)]
 
 # --- Weapon ESC ---
 WX, WY = 11.0, 5.6
-box(WX, WY, 3.6, 2.8, "WEAPON ESC", "60–80 A · 4S\nAM32 / BLHeli_32\nno BEC · 1–2 s ramp")
+box(WX, WY, 3.6, 2.8, "WEAPON ESC", "100 A · 4S · AM32\nactive brake ON\nno BEC · 1–2 s ramp")
 for n, y in (("+", 7.8), ("−", 7.3), ("SIG", 6.6), ("S−", 6.1)): pin(WX, y, n, "L")
 for n, y in (("A", 7.6), ("B", 7.0), ("C", 6.4)): pin(WX + 3.6, y, n, "R")
 wire([(10.4, 9.0), (10.4, 7.8), (WX, 7.8)], RED); dot(10.4, 9.0, RED)
@@ -42,7 +42,7 @@ wire([(WX, 7.3), (9.9, 7.3), (9.9, -0.8)], BLK); dot(9.9, -0.8, BLK)
 for y in (7.6, 7.0, 6.4): wire([(WX + 3.6, y), (17.2, y)], PH)
 wire([(17.2, 7.6), (17.2, 6.4)], PH); wire([(17.2, 7.0), (17.8, 7.0)], PH)
 ax.text(16.0, 7.75, "3 × 14 AWG", fontsize=8, color=PH, ha="center")
-motor(18.35, 7.0, "WEAPON\n2812 hub motor\n~900 kV")
+motor(18.35, 7.0, "WEAPON\n2820 hub motor\n~900 kV")
 
 # --- Drive ESC ---
 DX, DY = 11.0, 0.2
@@ -79,6 +79,6 @@ notes = ("NOTES  1. Receiver is powered ONLY from the drive-ESC BEC; weapon ESC 
          "2. Swap any two phase wires to reverse a motor.\n3. Arcade mixing on the transmitter OR the ESC, not both.   "
          "4. All joints soldered + heat-shrunk; strain-relief every lead; keep phase wires short.   5. Power link must be reachable with the robot fully assembled.")
 ax.text(-0.6, -1.7, notes, fontsize=8, va="center")
-ax.text(-0.6, 10.9, "UMK2-E01 · Wiring diagram · Rev A", ha="left", fontsize=11, weight="bold")
-fig.savefig(os.path.join(OUT, "UMK2-E01_wiring.png"), bbox_inches="tight"); fig.savefig(os.path.join(OUT, "UMK2-E01_wiring.svg"), bbox_inches="tight")
+ax.text(-0.6, 10.9, "UMK3-E01 · Wiring diagram · Rev A", ha="left", fontsize=11, weight="bold")
+fig.savefig(os.path.join(OUT, "UMK3-E01_wiring.png"), bbox_inches="tight"); fig.savefig(os.path.join(OUT, "UMK3-E01_wiring.svg"), bbox_inches="tight")
 print("ok")
