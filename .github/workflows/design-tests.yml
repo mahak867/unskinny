@@ -18,3 +18,5 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run design verification tests
         run: python -m pytest -q tests
+      - name: Run H60 heavyweight design tests
+        run: python -m pytest -q h60/tests

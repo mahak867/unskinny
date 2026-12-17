@@ -1,0 +1,25 @@
+{
+  "masses_g": {
+    "bar": 7016.4,
+    "hubs": 438.0,
+    "shaft": 1346.5,
+    "pulley": 390.6,
+    "upright_l": 3905.4,
+    "upright_r": 3905.4,
+    "base_plate": 3543.7,
+    "top_plate": 3489.7,
+    "hatch": 175.9,
+    "rails": 6799.6,
+    "bulkhead": 5399.5,
+    "fork_l": 2166.5,
+    "fork_r": 2166.5,
+    "srimech_arm": 1788.9
+  },
+  "bar_Iyy_kgm2": 0.14264286337793272,
+  "com_mm": [
+    -375.6,
+    5.2,
+    -126.8
+  ],
+  "total_g": 58432.6
+}

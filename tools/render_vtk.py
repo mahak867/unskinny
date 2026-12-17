@@ -32,8 +32,8 @@ def srgb(h):
 def b64(s, dt):
     return np.frombuffer(base64.b64decode(s), dtype=dt)
 
-def polydata(p):
-    P = b64(p["p"], "<i2").astype(np.float64).reshape(-1, 3) * 0.01
+def polydata(p, q=0.01):
+    P = b64(p["p"], "<i2").astype(np.float64).reshape(-1, 3) * q
     N = b64(p["n"], "i1").astype(np.float32).reshape(-1, 3) / 127.0
     I = b64(p["i"], "<u4" if p["w"] == 4 else "<u2").astype(np.int64).reshape(-1, 3)
     pd = vtk.vtkPolyData(); pts = vtk.vtkPoints(); pts.SetData(ns.numpy_to_vtk(P, deep=True)); pd.SetPoints(pts)
@@ -83,7 +83,7 @@ def scene(bot):
     actors = {}
     pal = dict(PAL); pal.update({k: tuple(v) for k, v in bot.get("pal", {}).items()})
     for p in data["parts"]:
-        m = vtk.vtkPolyDataMapper(); m.SetInputData(polydata(p))
+        m = vtk.vtkPolyDataMapper(); m.SetInputData(polydata(p, data.get("q", 0.01)))
         a = vtk.vtkActor(); a.SetMapper(m); pr = a.GetProperty(); pr.SetInterpolationToPBR()
         c, met, rough = pal.get(p["material"], (0x555555, .3, .5))[:3]
         pr.SetColor(*srgb(c)); pr.SetMetallic(met); pr.SetRoughness(rough)
