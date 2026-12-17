@@ -394,6 +394,27 @@ Requires Python 3.10+, CadQuery 2.8, NumPy, SciPy, Matplotlib, trimesh and pytes
 - Weapon design: [Ask Aaron: spinner weapon Q&A](https://runamok.tech/AskAaron/weapon.html)
 - Tools: [CadQuery](https://github.com/CadQuery/cadquery) · [three.js](https://threejs.org/) · [SciPy](https://scipy.org/) · [trimesh](https://trimesh.org/)
 
+## Unskinny H60 heavyweight
+
+The team's 60 kg entry is a vertical bar spinner, built with the same code-first pipeline and to the same level of detail as Mk III. Everything is in [`h60/`](h60).
+
+**Live page:** https://mahak867.github.io/unskinny/h60/ · [details and numbers](h60/README.md) · [builder package PDF](h60/builder/Unskinny_H60_Builder_Package.pdf)
+
+![H60 render](h60/out/render_iso.png)
+
+| | Mk III (lightweight) | H60 (heavyweight) |
+|---|---|---|
+| Class | 1.5 kg | 60 kg |
+| Weapon | Horizontal S7 bar on a hub motor | Vertical S7 bar, 80100 motor, belt drive |
+| Mass | 1,462 g | 58,433 g |
+| Energy | 1,393 J | 12,165 J |
+| Weapon speed | 11,174 rpm | 3,896 rpm |
+| Brake stop | 5.3 s | 6.0 s |
+| Drive | 3.3 m/s | 4.74 m/s |
+| Checks | 18 pass | 23 pass |
+
+Run `make h60` for the CAD, simulations and checks, and `make h60-page` / `make h60-builder` for the page and the package.
+
 ## Author
 
 Mahak ([@mahak867](https://github.com/mahak867))
