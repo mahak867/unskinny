@@ -66,51 +66,50 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 
 <main>
 <header style="display:grid;gap:10px">
-  <div class="eyebrow">Mk II redesign · Beetleweight 3 lb (1361 g) · horizontal bar spinner</div>
+  <div class="eyebrow">Mk III · Techfest IIT Bombay Robowars 1.5 kg class · horizontal bar spinner</div>
   <h1>Unskinny Bot Build Pack</h1>
   <p>A ground-up remake of lewisb42's 2013 spinner, using the layout that wins beetleweight events today: a direct-drive brushless weapon on a hub motor, brushless geared drive, 4S power and a hardened steel bar. Everything you need to order, design, build and test is here. Tick boxes as you go; they're saved in this browser. <span class="prog" id="prog"></span></p>
 </header>
 
 <section>
   <h2><span class="n">00</span>What changed and why</h2>
-  <p>Top horizontal spinners in current 3 lb brackets (for example Caldera, a horizontal midcutter, and the many bar spinners in the NHRL 2025 Championship qualifier list) share a few traits. Mk II adopts all of them.</p>
+  <p>Mk II took the layout that top horizontal spinners in current 3 lb brackets share. Mk III moves it to the Techfest IIT Bombay Robowars 1.5 kg class and adds what those rules and our fight simulations asked for: a heavier hardened S7 bar, an active weapon brake, a kill channel and twin wedgelets.</p>
   <div class="cmp">
-    <div><span class="tag">2013 original</span><h3>Unskinny Mk I</h3><ul>
-      <li>Belt drive, 1600 kV outrunner, no tensioner</li>
-      <li>Aluminum bar, 6 in long</li>
-      <li>Brushed B16 drive, 3S 1000 mAh</li>
-      <li>Aluminum + UHMW box frame</li>
-      <li>Belt jumps off on big hits</li></ul></div>
     <div><span class="tag">Mk II</span><h3>Unskinny Mk II</h3><ul>
-      <li><b>Direct-drive hub motor</b> (Repeat 2812 class): blade bolts to the motor bell, no belt or pulleys</li>
-      <li><b>Hardened steel bar</b> (AR500 or S7), ~9 in, ~300 g</li>
-      <li><b>Brushless planetary drive</b> (Repeat Max V2 class)</li>
-      <li><b>4S LiPo</b> for more weapon and drive power</li>
-      <li><b>Thick TPU frame</b> to absorb recoil, titanium top/bottom plates</li>
-      <li>Low, invertible profile with replaceable front forks</li></ul></div>
+      <li>Direct-drive 2812 hub motor, ~940 J</li>
+      <li>AR500 bar, 229 × 38 × 5 mm, 304 g</li>
+      <li>27:1 drive, 2.7 m/s, 4S 650 mAh</li>
+      <li>3 lb (1,361 g) beetleweight class</li>
+      <li>Single front fork, no weapon brake</li></ul></div>
+    <div><span class="tag">Mk III</span><h3>Unskinny Mk III</h3><ul>
+      <li><b>2820 hub motor</b> on a 100 A AM32 ESC: 11,174 rpm, 1,393 J</li>
+      <li><b>S7 tool steel bar</b>, 245 × 40 × 5.5 mm, 54–56 HRC, 381 g</li>
+      <li><b>22:1 drive</b>, 3.3 m/s, 4S 850 mAh</li>
+      <li><b>Active weapon brake</b> on failsafe: stops in 5.3 s (rule: 60 s)</li>
+      <li><b>Twin wedgelets</b> and a radio kill channel</li></ul></div>
   </div>
 </section>
 
 <section>
   <h2><span class="n">01</span>Target specs</h2>
   <div class="specs">
-    <div><b>≤ 1340 g</b><span>target weight (21 g margin)</span></div>
-    <div><b>229 × 38 × 5 mm</b><span>AR500 bar, 304 g (from CAD)</span></div>
-    <div><b>~11,000 rpm</b><span>weapon speed (simulated)</span></div>
-    <div><b>~940 J</b><span>stored weapon energy (simulated)</span></div>
-    <div><b>4S 650 mAh</b><span>LiPo, 75C+ (enough for a 3 min fight)</span></div>
+    <div><b>1,462 g</b><span>CAD weight (limit 1,500 g, 38 g margin)</span></div>
+    <div><b>245 × 40 × 5.5 mm</b><span>S7 bar, 381 g (from CAD)</span></div>
+    <div><b>11,174 rpm</b><span>weapon speed (simulated)</span></div>
+    <div><b>1,393 J</b><span>stored weapon energy (simulated)</span></div>
+    <div><b>4S 850 mAh</b><span>LiPo, 75C+ (9.1 of 10.1 Wh in a 3 min fight)</span></div>
     <div><b>260 × 164 × 62 mm</b><span>body footprint (from CAD)</span></div>
   </div>
-  <div class="note"><b>These are design targets, not measured numbers.</b> Check the exact kV of the hub motor you buy and rerun the calculator below. Some events cap spinner tip speed or require a test box, so check your rules first.</div>
+  <div class="note"><b>These are design targets, not measured numbers.</b> Check the exact kV of the hub motor you buy and rerun the calculator below. Robowars rules: 36 V maximum for this class (we assume the 8 kg cap; check the 1.5 kg rulebook), weapon must stop within 60 s by its own brake, radio failsafe required.</div>
 </section>
 
 <section>
   <h2><span class="n">02</span>Weapon calculator</h2>
   <p>A bar's stored energy is ½·I·ω², with I = m(L² + w²)/12. Change the values to try other bars or motors.</p>
   <div class="calc">
-    <label for="cm">Bar mass (g)<input id="cm" type="number" value="304" min="1"></label>
-    <label for="cl">Bar length (mm)<input id="cl" type="number" value="229" min="1"></label>
-    <label for="cw">Bar width (mm)<input id="cw" type="number" value="38" min="1"></label>
+    <label for="cm">Bar mass (g)<input id="cm" type="number" value="381" min="1"></label>
+    <label for="cl">Bar length (mm)<input id="cl" type="number" value="245" min="1"></label>
+    <label for="cw">Bar width (mm)<input id="cw" type="number" value="40" min="1"></label>
     <label for="ck">Motor kV<input id="ck" type="number" value="900" min="1"></label>
     <label for="cv">Battery (cells)<input id="cv" type="number" value="4" min="1" max="6"></label>
     <label for="ce">Loaded efficiency (%)<input id="ce" type="number" value="75" min="1" max="100"></label>
@@ -127,13 +126,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <h2><span class="n">03</span>System layout</h2>
   <pre class="mermaid">
 flowchart LR
-  BAT["4S LiPo 650 mAh"] --> SW["Power switch / link"]
+  BAT["4S LiPo 850 mAh"] --> SW["Power switch / link"]
   SW --> DESC["Dual brushless drive ESC"]
-  SW --> WESC["Weapon ESC 60–80 A, 4S"]
+  SW --> WESC["Weapon ESC 100 A AM32, active brake"]
   DESC --> ML["Left Max V2 drive"]
   DESC --> MR["Right Max V2 drive"]
-  WESC --> HUB["2812 hub motor + steel bar"]
-  RX["Receiver with failsafe"] -.->|"CH1/CH2 mixed"| DESC
+  WESC --> HUB["2820 hub motor + S7 bar"]
+  RX["Receiver: failsafe to brake + kill channel"] -.->|"CH1/CH2 mixed"| DESC
   RX -.->|"CH3"| WESC
   </pre>
   <p>The weapon motor sits at the center of the chassis between the top and bottom plates, bolted through both. The battery and ESCs sit in the rear pods behind the drive motors, as far from the weapon as possible. Wheels poke out past both plates slightly so the bot drives either way up.</p>
@@ -145,22 +144,22 @@ flowchart LR
   <h3>Power and motion</h3>
   <div class="tbl"><table>
     <tr><th>Qty</th><th>Part</th><th>Example</th><th>Notes</th></tr>
-    <tr><td class="q">1</td><td>Brushless hub motor, weapon</td><td>Repeat Robotics 2812 Battle Ready Beetle Hubmotor</td><td>~175 g, M5 weapon bolts, M4 mount pattern. Confirm kV</td></tr>
+    <tr><td class="q">1</td><td>Brushless hub motor, weapon</td><td>Combat-rated 2820 hub motor</td><td>~210 g, M5 weapon bolts, M4 mount pattern. Confirm kV</td></tr>
     <tr><td class="q">2</td><td>Brushless planetary drive motor</td><td>Repeat Robotics Max V2 24 mm (2006, 2100 kV, 27:1)</td><td>Rated up to 4S with reversing ESCs</td></tr>
     <tr><td class="q">1</td><td>Dual brushless drive ESC</td><td>Repeat or DualSky combat dual ESC</td><td>Must support reversing and 4S</td></tr>
-    <tr><td class="q">1</td><td>Weapon ESC, 60–80 A, 4S</td><td>BLHeli_32 / AM32 ESC</td><td>Set a soft start ramp so you don't brown out the drive</td></tr>
+    <tr><td class="q">1</td><td>Weapon ESC, 100 A, 4S</td><td>AM32 ESC</td><td>Soft start ramp, and active brake ON (the rules need a stop within 60 s)</td></tr>
     <tr><td class="q">1</td><td>Receiver</td><td>Matches your transmitter (FlySky, FrSky, ELRS)</td><td>Failsafe required. ELRS gives telemetry</td></tr>
-    <tr><td class="q">3</td><td>4S 650 mAh LiPo, 75C+</td><td>GNB, CNHL, Tattu</td><td>One in the bot, two charged spares</td></tr>
+    <tr><td class="q">3</td><td>4S 850 mAh LiPo, 75C+</td><td>GNB, CNHL, Tattu</td><td>One in the bot, two charged spares</td></tr>
     <tr><td class="q">1</td><td>Power switch or removable link</td><td>Fingertech switch or XT30 link</td><td>Needs to be reachable with the bot fully assembled</td></tr>
     <tr><td class="q">2 + spares</td><td>Drive wheels, ~2.25–2.5 in</td><td>Fingertech Viper or cast urethane</td><td>Hub to match the Max V2 output</td></tr>
   </table></div>
   <h3>Structure and weapon</h3>
   <div class="tbl"><table>
     <tr><th>Qty</th><th>Part</th><th>Material</th><th>How to make it</th></tr>
-    <tr><td class="q">1 + spare</td><td>Weapon bar, 229 × 38 × 5 mm</td><td>AR500 or S7 tool steel, hardened</td><td>Waterjet or laser from the DXF, then bevel the impact teeth</td></tr>
+    <tr><td class="q">1 + spare</td><td>Weapon bar, 245 × 40 × 5.5 mm</td><td>S7 tool steel, 54–56 HRC</td><td>Waterjet or laser from the DXF, then bevel the impact teeth</td></tr>
     <tr><td class="q">2</td><td>Top and bottom plates</td><td>Grade 5 titanium, 1.2 mm, tapered and pocketed</td><td>Laser/waterjet (SendCutSend, OSH Cut)</td></tr>
     <tr><td class="q">1</td><td>Main frame / unibody</td><td>TPU 95A, or Nylon-CF for the stiffer middle</td><td>3D print, 4–6 walls, 50%+ gyroid</td></tr>
-    <tr><td class="q">2 + spares</td><td>Front forks / wedgelets</td><td>Hardened steel or titanium</td><td>Bolt-on, replaceable between fights</td></tr>
+    <tr><td class="q">2 + spares</td><td>Twin front wedgelets</td><td>Hardened steel or titanium</td><td>Bolt-on, replaceable between fights</td></tr>
     <tr><td class="q">1 set</td><td>Fasteners</td><td>Grade 12.9 M3/M4/M5 socket caps, threaded inserts</td><td>Blue threadlocker on all metal-to-metal threads</td></tr>
     <tr><td class="q">1 set</td><td>Wire, connectors</td><td>14–16 AWG silicone wire, XT30, heat-shrink</td><td>Keep runs short</td></tr>
   </table></div>
@@ -182,7 +181,7 @@ flowchart LR
     <li><input type="checkbox" id="c3"><label for="c3">Place drive motors behind the weapon, wheels sticking out past both plates by ~2 mm so the bot drives upside down.</label></li>
     <li><input type="checkbox" id="c4"><label for="c4">Pack the battery and ESCs in the rear pods with foam. Leave space for wire bends.</label></li>
     <li><input type="checkbox" id="c5"><label for="c5">Design the bar: two impact teeth on opposite ends, balanced to within 1 g side to side. Use the calculator for energy.</label></li>
-    <li><input type="checkbox" id="c6"><label for="c6">Use CAD mass properties with real densities (steel 7.85, Ti 4.43, TPU 1.21 g/cm³). The total must be ≤ 1340 g.</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Use CAD mass properties with real densities (steel 7.85, Ti 4.43, TPU 1.21 g/cm³). The total must be ≤ 1,500 g.</label></li>
     <li><input type="checkbox" id="c7"><label for="c7">Export DXFs for the bar, plates and forks, and STLs for the frame. Order two of each metal part.</label></li>
   </ul>
 </section>
@@ -197,14 +196,14 @@ flowchart LR
     <li><input type="checkbox" id="b5"><label for="b5"><b>Wire it.</b> Solder per the layout above, with every joint heat-shrunk. Mount the switch where you can reach it.</label></li>
     <li><input type="checkbox" id="b6"><label for="b6"><b>Secure the electronics.</b> Foam-pack the ESCs and battery, and strap the battery down.</label></li>
     <li><input type="checkbox" id="b7"><label for="b7"><b>Fit the forks</b> and adjust their height so they sit just above the floor.</label></li>
-    <li><input type="checkbox" id="b8"><label for="b8"><b>Weigh it.</b> Update the weight budget. Over 1361 g? Trim the frame infill or the fork size first, never the bar.</label></li>
+    <li><input type="checkbox" id="b8"><label for="b8"><b>Weigh it.</b> Update the weight budget. Over 1,500 g? Trim the frame infill or the fork size first, never the bar.</label></li>
   </ul>
 </section>
 
 <section>
   <h2><span class="n">08</span>Testing</h2>
   <ul class="chk" data-k="test">
-    <li><input type="checkbox" id="t1"><label for="t1">Bind the receiver and set failsafe to off on all channels. Check it by switching off the transmitter.</label></li>
+    <li><input type="checkbox" id="t1"><label for="t1">Bind the receiver and set failsafe so the drive stops and the weapon ESC brakes. Check it by switching off the transmitter, and time the weapon stop (under 60 s, aim for under 10 s).</label></li>
     <li><input type="checkbox" id="t2"><label for="t2">Configure the ESCs: drive reversing, weapon ramp-up (about 1–2 s to full), direction.</label></li>
     <li><input type="checkbox" id="t3"><label for="t3">Drive test with the bar removed. Check both ways up.</label></li>
     <li><input type="checkbox" id="t4"><label for="t4">Spin up the weapon in a closed test box, in steps: 25%, 50%, full. Watch for vibration.</label></li>
@@ -230,8 +229,7 @@ flowchart LR
   <ul class="src">
     <li><a href="https://www.instructables.com/Unskinny-Bot-3-lb-Horizontal-Spinner-Combat-Bot/" target="_blank" rel="noopener">Original Unskinny Bot guide (lewisb42, Instructables)</a></li>
     <li><a href="https://wiki.nhrl.io/wiki/index.php?title=2025_Championships" target="_blank" rel="noopener">NHRL 2025 Championships: 3 lb qualifiers</a></li>
-    <li><a href="https://palmbeachbots.com/products/repeat-robotics-2812-battle-ready-beetle-hubmotor" target="_blank" rel="noopener">Repeat Robotics 2812 Battle Ready Beetle Hubmotor</a></li>
-    <li><a href="https://reach.dog/shop/palm-beach-bots/products/repeat-robotics-max-v2-24mm-brushless-planetary-motor-beetle-drive" target="_blank" rel="noopener">Repeat Robotics Max V2 24 mm brushless planetary drive</a></li>
+        <li><a href="https://reach.dog/shop/palm-beach-bots/products/repeat-robotics-max-v2-24mm-brushless-planetary-motor-beetle-drive" target="_blank" rel="noopener">Repeat Robotics Max V2 24 mm brushless planetary drive</a></li>
     <li><a href="https://cad.grabcad.com/repeat.robotics-1/models?page=1" target="_blank" rel="noopener">Repeat Robotics CAD models (GrabCAD)</a></li>
     <li><a href="https://runamok.tech/AskAaron/weapon.html" target="_blank" rel="noopener">Ask Aaron: weapon design Q&amp;A</a></li>
   </ul>
@@ -243,12 +241,12 @@ flowchart LR
 <script>
 (function(){
   // Weight budget
-  const W=[["Steel weapon bar",304.5,"CAD"],["Hub motor (2812)",175,""],["Drive motors ×2 (Max V2)",120,"est."],["Wheels + hubs ×2",70,"est."],
-    ["Titanium plates ×2",255.2,"CAD"],["TPU frame",166,"CAD"],["Fork",17,"CAD"],["4S 650 mAh LiPo",85,"est."],
-    ["Weapon ESC",35,"est."],["Dual drive ESC",15,"est."],["Receiver + switch",15,"est."],["Wire, connectors",40,"est."],["Fasteners",30,"est."]];
+  const W=[["S7 weapon bar",381.4,"CAD"],["Hub motor (2820)",210,""],["Drive motors ×2 (22:1)",120,"est."],["Wheels + hubs ×2",70,"est."],
+    ["Titanium plates ×2",255.2,"CAD"],["TPU frame",158.9,"CAD"],["Twin wedgelets",26.2,"CAD"],["4S 850 mAh LiPo",100,"est."],
+    ["Weapon ESC (100 A)",38,"est."],["Dual drive ESC",15,"est."],["Receiver + switch",15,"est."],["Wire, connectors",42,"est."],["Fasteners",30,"est."]];
   const t=document.getElementById('wt');let sum=0;const max=Math.max(...W.map(w=>w[1]));
   W.forEach(([n,g,e])=>{sum+=g;const r=t.insertRow();r.innerHTML='<td>'+n+(e?' <span style="color:var(--muted)">'+e+'</span>':'')+'</td><td class="g">'+g+'</td><td><div class="wbar" style="width:'+(g/max*100)+'%"></div></td>'});
-  const tr=t.insertRow();tr.className='tot';tr.innerHTML='<td>Total (limit 1361 g)</td><td class="g">'+sum+'</td><td style="color:var(--ok)">'+(1361-sum).toFixed(1)+' g margin</td>';
+  const tr=t.insertRow();tr.className='tot';tr.innerHTML='<td>Total (limit 1500 g)</td><td class="g">'+sum+'</td><td style="color:var(--ok)">'+(1500-sum).toFixed(1)+' g margin</td>';
   // Calculator
   const ids=['cm','cl','cw','ck','cv','ce'];const fmt=n=>Math.round(n).toLocaleString();
   function calc(){const [m,l,w,kv,c,e]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);

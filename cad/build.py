@@ -118,8 +118,8 @@ def fork():
     def one(y):
         return (cq.Workplane("XZ").polyline([(-10, zt), (PLATE_FRONT_X + 18, floor + 1.0 + FORK_T),
                 (PLATE_FRONT_X + 18, floor + 1.0), (-10, zt - FORK_T)]).close()
-                .extrude(-44).translate((0, y - 22, 0)))
-    return [one(0)]
+                .extrude(-FORK_W).translate((0, y - FORK_W / 2, 0)))
+    return [one(y) for y in FORK_Y]
 
 PARTS = {  # name: (builder, material or None for bought-in placeholder, color)
     "bar": (bar, "steel", (0.55, 0.6, 0.65)),
@@ -137,7 +137,7 @@ def build_all():
         vol_cm3 = s.val().Volume() / 1000
         rho = RHO[mat] * (FRAME_INFILL if mat == "tpu" else 1)
         masses[name] = round(vol_cm3 * rho, 1)
-    solids["fork"] = fork()[0]
+    f = fork(); solids["fork"] = f[0].union(f[1])
     masses["fork"] = round(abs(solids["fork"].val().Volume()) / 1000 * RHO["ti"], 1)
     solids["hub_motor"] = hub(); solids["battery"] = battery()
     for i, w in enumerate(wheels()): solids[f"wheel_{i}"] = w
@@ -157,7 +157,7 @@ def build_all():
               "frame": (0.9, 0.35, 0.1)}
     for n, s in solids.items():
         asm.add(s, name=n, color=cq.Color(*colors.get(n, (0.2, 0.2, 0.22))))
-    asm.export(os.path.join(OUT, "unskinny_mk2_assembly.step"))
+    asm.export(os.path.join(OUT, "unskinny_mk3_assembly.step"))
 
     # bar inertia about z for the sims
     bar_solid = solids["bar"].val()

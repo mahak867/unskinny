@@ -1,4 +1,4 @@
-<title>Unskinny Mk II</title>
+<title>Unskinny Mk III</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -69,7 +69,7 @@ figure.chart figcaption{color:var(--muted)}
 .wtrack{position:relative;height:12px;background:var(--panel);border:1px solid var(--line)}
 #wfill{height:100%;background:var(--steel);transition:width .2s}
 #wfill.over{background:#c0392b}
-.wlimit{position:absolute;top:-4px;bottom:-4px;left:calc(1361/1500*100%);width:2px;background:var(--accent)}
+.wlimit{position:absolute;top:-4px;bottom:-4px;left:calc(100%/1.1);width:2px;background:var(--accent)}
 .tbl{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
 .tbl table{border-collapse:collapse;width:100%;font-size:.88rem}
 .tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -117,9 +117,10 @@ figure.chart figcaption{color:var(--muted)}
 
 <main>
 <header style="display:grid;gap:10px">
-  <div class="eyebrow">Beetleweight combat robot · 3 lb · parametric CAD + simulation + automated tests</div>
-  <h1>Unskinny Mk II</h1>
-  <p>A redesign of a 2013 horizontal bar spinner around a direct-drive brushless hub-motor weapon. One parameter file drives the CadQuery model, a physics simulation and a 12-check test suite. Drag to orbit the model, scroll to zoom.</p>
+  <div class="eyebrow">Robowars 1.5 kg class · horizontal bar spinner · parametric CAD + simulation + automated rule checks</div>
+  <h1>Unskinny Mk III</h1>
+  <p>Unskinny upgraded for the Techfest IIT Bombay International Robowars 1.5 kg class: an S7 tool-steel bar on a direct-drive brushless hub motor, 1,393 J at 11,174 rpm, with an active brake and failsafe. One parameter file drives the CadQuery model, the physics simulation and an 18-check test suite. Drag to orbit the model, scroll to zoom.</p>
+  <p style="font-size:.9rem">Heavyweight sibling: <a href="h60/" style="color:var(--accent)">Unskinny H60, 60 kg vertical spinner</a></p>
 </header>
 
 <section>
@@ -141,7 +142,7 @@ figure.chart figcaption{color:var(--muted)}
       <button data-view="side" type="button">Side</button>
     </div>
   </div>
-  <p style="color:var(--muted);font-size:.85rem">Drag to orbit, scroll or pinch to zoom, hover or tap a part for its material and mass. Spin-up follows the simulated curve: 90% speed in 2.0 s.</p>
+  <p style="color:var(--muted);font-size:.85rem">Drag to orbit, scroll or pinch to zoom, hover or tap a part for its material and mass. Spin-up follows the simulated curve: 90% speed in 2.3 s.</p>
 </section>
 
 <section>
@@ -163,17 +164,11 @@ figure.chart figcaption{color:var(--muted)}
 
 <section>
   <h2>Fight simulator</h2>
-  <p>A real-time physics match shown in 3D in an 8 ft (2.44 m) arena, using the weapon energy, spin-up and mass from the design lab. Both robots drive with traction limits and an AI driver. Hits depend on tooth bite and the angle of contact, carry recoil, and drain the weapon, which then spins back up. Damage builds up against each robot's armor rating. It's a simplified model: use it to compare designs, not to predict a real fight.</p>
+  <p>A real-time physics match in 3D under Techfest rules: a 3.66 m (12 ft) arena, a 3 minute match (the clock runs 4× real time) and a judges' decision on damage, aggression and control if nobody is knocked out. It uses the weapon energy, spin-up and mass from the design lab. Both robots drive with traction limits and an AI driver. Hits depend on tooth bite and contact angle, carry recoil and drain the weapon, which then spins back up. It's a simplified model: use it to compare designs, not to predict a real fight.</p>
   <div class="fight">
     <div class="fctl">
       <div class="sl"><label for="opp">Opponent</label>
-        <select id="opp">
-          <option value="box" selected>Box / pusher, 1.36 kg</option>
-          <option value="wedge">Wedge, 1.36 kg</option>
-          <option value="vert">Vertical spinner, ~350 J</option>
-          <option value="drum">Drum spinner, ~280 J</option>
-          <option value="horiz">Horizontal spinner, ~420 J</option>
-        </select></div>
+        <select id="opp"><option value="box" selected>Box / pusher, 1.5 kg</option><option value="wedge">Wedge, 1.5 kg</option><option value="vert">Vertical spinner, ~550 J</option><option value="drum">Drum spinner, ~420 J</option><option value="horiz">Horizontal spinner, ~700 J</option></select></div>
       <div class="sl"><label for="armor">Opponent armor<b id="armor-v"></b></label><input type="range" id="armor" min="1" max="3" step="1" value="2"></div>
       <div class="sl"><label for="skill">Opponent driver<b id="skill-v"></b></label><input type="range" id="skill" min="1" max="3" step="1" value="2"></div>
       <div class="fbtns"><button id="fight" type="button" class="fbtn">Start match</button><button id="slow" type="button" class="lbtn" aria-pressed="false">Slow motion</button></div>
@@ -181,8 +176,8 @@ figure.chart figcaption{color:var(--muted)}
       <p id="verdict" class="verdict"></p>
     </div>
     <div class="fstage"><div id="arena">
-        <div class="fhud"><div class="fside"><b>UNSKINNY MK II</b><div class="fbar"><i id="fh-me"></i></div><span id="fh-mer">0 rpm</span></div>
-          <div class="fclock" id="fh-t">30.0</div>
+        <div class="fhud"><div class="fside"><b>UNSKINNY MK III</b><div class="fbar"><i id="fh-me"></i></div><span id="fh-mer">0 rpm</span></div>
+          <div class="fclock" id="fh-t">3:00</div>
           <div class="fside r"><b id="fh-opn">OPPONENT</b><div class="fbar"><i id="fh-op"></i></div><span id="fh-opr"></span></div></div>
         <div id="fbanner" hidden></div><div id="fnote"></div></div>
       <ol id="flog" class="flog" aria-live="polite"></ol></div>
@@ -205,19 +200,40 @@ figure.chart figcaption{color:var(--muted)}
 </section>
 
 <section>
-  <h2>Mk I to Mk II</h2>
+  <h2>Mk II to Mk III</h2>
+  <p>Mk III is the same robot, rebuilt for the Techfest IIT Bombay International Robowars 1.5 kg class: a heavier, tougher bar, a bigger hub motor, an active brake and the safety kit the rules ask for.</p>
   <div class="tbl"><table>
-    <thead><tr><th></th><th>Mk I (2013)</th><th>Mk II</th></tr></thead>
+    <thead><tr><th></th><th>Mk II</th><th>Mk III</th></tr></thead>
     <tbody>
-    <tr><td>Weapon drive</td><td>Belt, 16T:42T, no tensioner</td><td>Direct-drive 2812 hub motor</td></tr>
-    <tr><td>Weapon</td><td>6 in aluminum bar</td><td>229 × 38 × 5 mm AR500 steel, 304 g</td></tr>
-    <tr><td>Weapon energy</td><td>~60 J (estimate)</td><td>~940 J</td></tr>
-    <tr><td>Drive</td><td>Brushed B16 gearmotors</td><td>24 mm brushless planetary, 27:1</td></tr>
-    <tr><td>Power</td><td>3S 1000 mAh</td><td>4S 650 mAh</td></tr>
-    <tr><td>Structure</td><td>Milled aluminum + UHMW</td><td>1.2 mm Ti-6Al-4V + printed TPU</td></tr>
-    <tr><td>Invertible</td><td>No</td><td>Yes, wheels stand 2 mm proud of both plates</td></tr>
-    <tr><td>Design method</td><td>SketchUp, hand-measured</td><td>Parametric code, simulated, 12 automated checks</td></tr>
+    <tr><td>Class</td><td>3 lb beetleweight (1361 g)</td><td>Robowars 1.5 kg (1500 g)</td></tr>
+    <tr><td>Weapon bar</td><td>229 × 38 × 5 mm AR500, 304 g</td><td>245 × 40 × 5.5 mm S7 tool steel, 381 g</td></tr>
+    <tr><td>Weapon energy</td><td>~940 J</td><td>~1,393 J</td></tr>
+    <tr><td>Weapon speed / tip speed</td><td>10,979 rpm / 132 m/s</td><td>11,174 rpm / 143 m/s</td></tr>
+    <tr><td>Bar safety factor</td><td>6.1× (AR500)</td><td>6.4× (S7, tougher and harder)</td></tr>
+    <tr><td>Weapon motor</td><td>2812 hub, 80 A ESC</td><td>2820-class hub, 100 A AM32 ESC</td></tr>
+    <tr><td>Weapon stop</td><td>Coasts down</td><td>Active brake: 5.3 s from full speed (rule: 60 s)</td></tr>
+    <tr><td>Drive</td><td>27:1, 2.69 m/s</td><td>22:1, 3.3 m/s</td></tr>
+    <tr><td>Front</td><td>One 44 mm wedgelet</td><td>Twin 34 mm titanium wedgelets</td></tr>
+    <tr><td>Battery</td><td>4S 650 mAh</td><td>4S 850 mAh, 9.07 of 10.06 Wh used per 3 min match</td></tr>
+    <tr><td>Safety</td><td>Power switch</td><td>Failsafe brake, radio kill channel, screw main switch, weapon lock pin, covered terminals</td></tr>
+    <tr><td>Checks</td><td>12 automated</td><td>18 automated, 6 of them Techfest rule checks</td></tr>
     </tbody></table></div>
+</section>
+
+<section>
+  <h2>Techfest Robowars rules check</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Rule</th><th>Limit</th><th>Mk III</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td>Weight (1.5 kg class)</td><td class="v">≤ 1500 g</td><td class="v">1462 g</td><td><span class="pill pass">PASS</span></td></tr>
+    <tr><td>Battery voltage</td><td class="v">≤ 36 V (assumed: 8 kg class cap)</td><td class="v">16.8 V</td><td><span class="pill pass">PASS</span></td></tr>
+    <tr><td>Spinner stops after the match</td><td class="v">≤ 60 s, self-contained brake</td><td class="v">5.3 s, ESC active brake</td><td><span class="pill pass">PASS</span></td></tr>
+    <tr><td>Radio failsafe and kill switch</td><td class="v">required</td><td class="v">failsafe brakes the weapon; kill on its own channel</td><td><span class="pill pass">PASS</span></td></tr>
+    <tr><td>Main switch reachable, terminals covered</td><td class="v">required</td><td class="v">screw link through top plate; XT30 in heat-shrink</td><td><span class="pill pass">PASS</span></td></tr>
+    <tr><td>Keeps moving after being hit upside down</td><td class="v">1 inch of motion within 10 s</td><td class="v">invertible: wheels stand 9.8 mm proud both ways</td><td><span class="pill pass">PASS</span></td></tr>
+    <tr><td>Match length</td><td class="v">3 min</td><td class="v">battery covers it: 9.07 of 10.06 Wh</td><td><span class="pill pass">PASS</span></td></tr>
+    </tbody></table></div>
+  <p style="color:var(--muted);font-size:.85rem">Rules from the Techfest 2026 International Robowars rulebooks. The 1.5 kg rulebook didn't load, so its voltage cap is assumed equal to the 8 kg class; check it before entering.</p>
 </section>
 
 <section>
@@ -225,35 +241,39 @@ figure.chart figcaption{color:var(--muted)}
   <div class="tbl"><table>
     <thead><tr><th>Part</th><th>Material / spec</th><th>Make</th><th class="r">Mass (g)</th></tr></thead>
     <tbody>
-    <tr><td>Weapon bar</td><td>AR500, 5 mm</td><td>Waterjet from DXF</td><td class="r">304.5</td></tr>
+    <tr><td>Weapon bar</td><td>S7 tool steel, 5.5 mm, 54-56 HRC</td><td>Waterjet from DXF, heat treat, grind</td><td class="r">381.4</td></tr>
     <tr><td>Top + bottom plates</td><td>Ti-6Al-4V, 1.2 mm</td><td>Laser from DXF</td><td class="r">255.2</td></tr>
-    <tr><td>Frame</td><td>TPU 95A, 45% gyroid</td><td>3D print</td><td class="r">166.0</td></tr>
-    <tr><td>Fork</td><td>Ti-6Al-4V, 1.5 mm</td><td>Cut and bend</td><td class="r">17.0</td></tr>
-    <tr><td>Weapon hub motor</td><td>2812 outer rotor</td><td>Bought</td><td class="r">175</td></tr>
-    <tr><td>Drive motors ×2</td><td>24 mm planetary</td><td>Bought</td><td class="r">120</td></tr>
+    <tr><td>Frame</td><td>TPU 95A, 45% gyroid</td><td>3D print</td><td class="r">158.9</td></tr>
+    <tr><td>Twin wedgelets</td><td>Ti-6Al-4V, 1.5 mm</td><td>Cut and bend</td><td class="r">26.2</td></tr>
+    <tr><td>Weapon hub motor</td><td>2820-class outer rotor</td><td>Bought</td><td class="r">210</td></tr>
+    <tr><td>Drive motors ×2</td><td>24 mm planetary, 22:1</td><td>Bought</td><td class="r">120</td></tr>
     <tr><td>Wheels + hubs ×2</td><td>62 mm urethane</td><td>Bought</td><td class="r">70</td></tr>
-    <tr><td>Battery</td><td>4S 650 mAh</td><td>Bought</td><td class="r">85</td></tr>
-    <tr><td>ESCs, receiver, switch</td><td>4S rated</td><td>Bought</td><td class="r">65</td></tr>
-    <tr><td>Wiring + fasteners</td><td>Grade 12.9, 14–16 AWG</td><td>Bought</td><td class="r">70</td></tr>
-    <tr class="tot"><td>Total</td><td colspan="2">Limit 1361 g</td><td class="r">1327.7</td></tr>
+    <tr><td>Battery</td><td>4S 850 mAh</td><td>Bought</td><td class="r">100</td></tr>
+    <tr><td>ESCs, receiver, switch</td><td>100 A AM32 weapon ESC with active brake</td><td>Bought</td><td class="r">68</td></tr>
+    <tr><td>Wiring + fasteners</td><td>Grade 12.9, 14–16 AWG</td><td>Bought</td><td class="r">72</td></tr>
+    <tr class="tot"><td>Total</td><td colspan="2">Limit 1500 g, margin 38 g</td><td class="r">1461.7</td></tr>
     </tbody></table></div>
 </section>
 
 <section>
   <h2>Engineering findings</h2>
   <div class="find">
-    <div><b>The first concept was 444 g overweight.</b> The CAD mass check showed a 50 × 9.5 mm bar weighs 773 g and full titanium plates ~400 g each. A thinner bar with slots near the hub, a tapered plate and pocketing brought it under the limit while keeping ~940 J.</div>
-    <div><b>Gyroscopic lift is about 11× gravity in fast turns.</b> Expected for horizontal spinners. The driver should turn gently at full spin.</div>
-    <div><b>Battery margin is thin.</b> If testing confirms it, an 850 mAh pack fits inside the weight margin.</div>
+    <div><b>The extra 139 g of class weight went into the weapon.</b> A longer, thicker S7 bar and a bigger hub raise stored energy from ~940 J to ~1,393 J while spin-up stays at 2.3 s.</div>
+    <div><b>S7 instead of AR500.</b> S7 shock-resisting tool steel takes repeated impacts without cracking and has a higher yield, so the safety factor rises to 6.4× even at 143 m/s tip speed.</div>
+    <div><b>The brake is a safety rule and a tactic.</b> Techfest requires a full stop within 60 s. The ESC's active brake does it in 5.3 s, and the same brake lets the driver stop the bar to turn sharply without gyroscopic lift (about 14× gravity in a fast turn at full speed).</div>
+    <div><b>Battery margin is the next limit.</b> A 3 min match uses about 9.07 of 10.06 usable Wh. Weigh the real parts and, if there's room, move to a 1000 mAh pack.</div>
   </div>
   <p style="color:var(--muted);font-size:.85rem">Motor kV, winding resistance and some part masses are datasheet estimates. Update the parameters after weighing real parts and rerun.</p>
 </section>
+
 </main>
 
+<script>window.BOT={"name":"Unskinny Mk III","short":"Mk III","axis":"z","axisSign":1,"barColor":8225675,"hasSweep":true,"view":{"s":1,"minD":150,"maxD":1400,"center":[-90,0,-5],"floor":-31.0,"views":{"iso":[250,-400,235],"top":[-90,-1,620],"front":[560,0,40],"side":[-90,-600,60]},"renders":{"iso":[[250,-400,235]],"top":[[-90,-1,640]],"front":[[600,-60,70]],"weapon_closeup":[[150,-150,60],[0,0,0]],"rear":[[-330,-260,150],[-170,0,0]],"turntable":{"r":470,"z":240},"zoom":{"front":2.3,"rear":0.75},"xray":[[-60,-260,240],[-120,0,0]]}},"legend":[["S7 tool steel bar","#7d838b"],["Titanium plates","#9d9a94"],["TPU frame","#e2571e"],["Hub motor (copper windings)","#c97b3d"],["Battery + leads","#f0bf2a"],["Drive: planetary gearmotors","#585b61"]],"explode":{"top_plate":[0,0,70],"detail_bolts_top":[0,0,82],"bottom_plate":[0,0,-60],"detail_bolts_bottom":[0,0,-72],"fork":[0,0,-95],"bar":[0,0,32],"detail_bolts_bar":[0,0,46],"battery":[0,0,112],"detail_esc_0":[0,0,96],"detail_esc_1":[0,0,96],"detail_receiver":[0,0,128],"detail_switch":[0,0,128],"wheel_0":[0,62,0],"wheel_1":[0,-62,0],"drive_0":[0,24,0],"drive_1":[0,-24,0]},"spin":{"bar":1,"detail_bolts_bar":1,"hub_motor__bell":1,"hub_motor__clamp":1},"xray":["top_plate","detail_bolts_top","top_plate__mark"],"sweep":{"r0":18.5,"r1":122.5},"spinup":{"rpm":11174,"t90":2.3,"I":0.002035,"R":0.1225},"lab":{"base":{"kv":900.0,"cells":4,"ilim":100.0,"L":245.0,"W":40.0,"T":5.5,"v":3},"sliders":[["kv","Weapon motor kV",600,1400,10,""],["cells","Battery cells (S)",3,8,1,"S"],["ilim","Weapon ESC current limit",40,150,5," A"],["L","Bar length",180,256,1," mm"],["W","Bar width",28,50,1," mm"],["T","Bar thickness",3,8,0.5," mm"],["v","Closing speed into opponent",1,6,0.5," m/s"]],"mbar0":381.4,"Ibar0":0.0019989833323393867,"Iextra":3.6e-05,"mass0":1461.7,"cellMass":24,"R":0.035,"ratio":1,"eff":1,"tEnd":6,"drag":2e-07,"rho":7830.0,"yield":1550.0,"teeth":2,"driveKv":2100.0,"driveGear":22.0,"wheelD":0.062,"halfTrack":0.07,"hold":25,"driveA":4,"Ah":0.85,"brakeI":35.0,"limit":1500,"kg":false,"checks":{"sweepMax":128.0,"margin":15,"vmax":36.0,"vAssumed":true,"Emin":500,"t90max":3,"driveMin":2}},"cadRows":[["No two parts overlap (55 solid pairs)","0 mm\u00b3","\u2264 1 mm\u00b3"],["Wheels reach floor upside down","+9.8 mm","\u2265 2 mm"],["Twin wedgelets reach the floor","0.5 mm gap","< 3 mm"],["Bar balanced","0.00 mm","< 0.05 mm"],["Safety: failsafe brake, kill channel, main switch, weapon lock","all fitted","Techfest rules"]],"fight":{"arena":3.66,"clock":180.0,"speed":4,"start":1.05,"s":1,"cam":1.45,"wall":1,"inner":[100,0,31.0],"oppScale":1,"launchE":60,"wallV":3.5,"contact":0.15,"arenaName":"UNSKINNY ARENA","me":{"hl":0.13,"hw":0.082,"r":0.12,"yawI":0.0085,"armor":380,"wpnOff":0.1,"R":0.1225,"type":"horiz"},"armor":{"1":["Thin aluminum",160],"2":["UHMW + titanium",300],"3":["Hardened steel",520]},"opps":{"box":{"n":"Box","m":1.5,"hl":0.1,"hw":0.09,"r":0.12,"yawI":0.008,"vmax":3.2,"faces":{"front":0.85,"side":0.85},"w":null},"wedge":{"n":"Wedge","m":1.5,"hl":0.1,"hw":0.09,"r":0.12,"yawI":0.008,"vmax":3.2,"faces":{"front":0.35,"side":0.8},"w":null,"wedge":true},"vert":{"n":"Vertical spinner","m":1.5,"hl":0.1,"hw":0.09,"r":0.12,"yawI":0.008,"vmax":3.0,"faces":{"front":0.6,"side":0.8},"w":{"E":550,"type":"vert","reach":0.13,"I":0.0013,"off":0.1}},"drum":{"n":"Drum","m":1.5,"hl":0.1,"hw":0.09,"r":0.12,"yawI":0.008,"vmax":3.0,"faces":{"front":0.55,"side":0.8},"w":{"E":420,"type":"drum","reach":0.11,"I":0.0007,"off":0.1}},"horiz":{"n":"Horizontal spinner","m":1.5,"hl":0.1,"hw":0.09,"r":0.12,"yawI":0.008,"vmax":3.0,"faces":{"front":0.65,"side":0.8},"w":{"E":700,"type":"horiz","reach":0.115,"I":0.0016,"off":0.1}}}},"stress":{"R":122.5,"rho":7830.0,"yield":1550.0,"yieldLabel":"S7 yield 1550 MPa","plane":"xy","kd":2.5,"holes":[[0,0,4.0],[10.607,10.607,2.65],[-10.607,10.607,2.65],[-10.607,-10.607,2.65],[10.607,-10.607,2.65]],"slots":[[42,8,6],[-42,8,6]]}};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
+  const B=window.BOT,V=B.view,S1=V.s;
   const stage=document.getElementById('stage'),status=document.getElementById('status'),tip=document.getElementById('tip');
   if(!window.THREE||!THREE.OrbitControls){status.textContent='3D viewer could not load. The renders below show the model.';return}
   const css=getComputedStyle(document.documentElement);
@@ -261,29 +281,29 @@ figure.chart figcaption{color:var(--muted)}
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   stage.prepend(renderer.domElement);
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,6000);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,6000*S1);
   cam.up.set(0,0,1);
-  const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.minDistance=150;ctl.maxDistance=1400;
-  const CENTER=new THREE.Vector3(-90,0,-5);
-  const VIEWS={iso:[250,-400,235],top:[-90,-1,620],front:[560,0,40],side:[-90,-600,60]};
+  const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.minDistance=V.minD;ctl.maxDistance=V.maxD;
+  const CENTER=new THREE.Vector3(...V.center);
+  const VIEWS=V.views;
   function view(k,instant){const p=VIEWS[k];goal={pos:new THREE.Vector3(...p),t:0};if(instant){cam.position.set(...p);goal=null}ctl.target.copy(CENTER)}
   let goal=null;view('iso',true);
   // studio lighting: procedural softbox environment for real reflections + one shadow-casting key light
   const makeEnv=function(rr){const pm=new THREE.PMREMGenerator(rr),es=new THREE.Scene();
-    es.add(new THREE.Mesh(new THREE.BoxGeometry(2400,2400,2400),new THREE.MeshBasicMaterial({color:new THREE.Color(0x3a3f44).multiplyScalar(1.15),side:THREE.BackSide})));
-    const panel=(w,h,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+    es.add(new THREE.Mesh(new THREE.BoxGeometry(2400*S1,2400*S1,2400*S1),new THREE.MeshBasicMaterial({color:new THREE.Color(0x3a3f44).multiplyScalar(1.15),side:THREE.BackSide})));
+    const panel=(w,h,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.scale.setScalar(S1);m.position.set(x*S1,y*S1,z*S1);m.lookAt(0,0,0);es.add(m)};
     panel(1100,700,0,-100,1000,0xffffff,5.5);panel(600,1000,950,-600,350,0xfff0dc,3.2);panel(500,900,-1000,350,300,0xdbe7ff,2.4);
     panel(1500,160,0,1050,120,0xffffff,2.0);panel(300,300,-500,-1000,200,0xffb27a,1.6);
-    const t=pm.fromScene(es,0.035,1,4000).texture;pm.dispose();return t};
+    const t=pm.fromScene(es,0.035,1,4000*S1).texture;pm.dispose();return t};
   scene.environment=makeEnv(renderer);
   scene.add(new THREE.HemisphereLight(0xf4f6ff,0x2a2624,0.12));
-  const key=new THREE.DirectionalLight(0xfff6ea,0.95);key.position.set(260,-320,560);key.castShadow=true;
-  key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-300,right:300,top:300,bottom:-300,near:10,far:1500});key.shadow.bias=-0.0003;key.shadow.normalBias=0.4;key.shadow.radius=5;scene.add(key);
-  const rim=new THREE.DirectionalLight(0xbfd4ff,0.35);rim.position.set(-420,380,160);scene.add(rim);
+  const key=new THREE.DirectionalLight(0xfff6ea,0.95);key.position.set(V.center[0]+350*S1,-320*S1,560*S1);key.target.position.set(...V.center);scene.add(key.target);key.castShadow=true;
+  key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-300*S1,right:300*S1,top:300*S1,bottom:-300*S1,near:10*S1,far:1500*S1});key.shadow.bias=-0.0003;key.shadow.normalBias=0.4*S1;key.shadow.radius=5;scene.add(key);
+  const rim=new THREE.DirectionalLight(0xbfd4ff,0.35);rim.position.set(-420*S1,380*S1,160*S1);scene.add(rim);
   // studio floor: soft shadow catcher + faint grid at wheel contact height
-  const FLOOR=-31;
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.ShadowMaterial({opacity:0.5}));ground.position.z=FLOOR;ground.receiveShadow=true;scene.add(ground);
-  const grid=new THREE.GridHelper(1200,48,0xffffff,0xffffff);grid.rotation.x=Math.PI/2;grid.position.set(-90,0,FLOOR+0.05);
+  const FLOOR=V.floor;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000*S1,3000*S1),new THREE.ShadowMaterial({opacity:0.5}));ground.position.z=FLOOR;ground.receiveShadow=true;scene.add(ground);
+  const grid=new THREE.GridHelper(1200*S1,48,0xffffff,0xffffff);grid.rotation.x=Math.PI/2;grid.position.set(V.center[0],0,FLOOR+0.05);
   grid.material.transparent=true;grid.material.opacity=0.045;grid.material.depthWrite=false;scene.add(grid);
   // physically based materials: [colour, metalness, roughness, extras]
   const PAL={steelHard:[0x7d838b,1,.3],titanium:[0x9d9a94,1,.47],titaniumDark:[0x7b7a7e,1,.4],tpu:[0xe2571e,0,.8],anodBlack:[0x1d1f23,.9,.4],
@@ -291,15 +311,13 @@ figure.chart figcaption{color:var(--muted)}
     anodOrange:[0xd9591c,.9,.38],anodRed:[0xb0131a,.9,.36,{clearcoat:.5,clearcoatRoughness:.3}],rubber:[0x0e0e0f,0,.93],
     shrinkDark:[0x17191d,0,.45,{clearcoat:.6,clearcoatRoughness:.35}],labelYellow:[0xf0bf2a,0,.6],labelWhite:[0xe9e9e4,0,.7],brass:[0xcaa349,1,.3],
     wireRed:[0xb5191b,0,.5],wireBlack:[0x111113,0,.5],chip:[0x1a1b1e,.2,.4],capBlue:[0x1f3f7a,.6,.33],pcbGreen:[0x14532d,.1,.5],
-    led:[0x35ff6a,0,.4,{emissive:0x1faa44}],blackOxide:[0x2a2c31,.95,.42],laserMark:[0x2b2c30,.5,.75]};
+    led:[0x35ff6a,0,.4,{emissive:0x1faa44}],blackOxide:[0x2a2c31,.95,.42],laserMark:[0x2b2c30,.5,.75],...(B.pal||{})};
   const mk=k=>{const[c,m,r,x]=PAL[k]||[0x555555,.3,.5];const o=Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),metalness:m,roughness:r,envMapIntensity:1.0},x||{});
     if(o.emissive!==undefined)o.emissive=new THREE.Color(o.emissive);const mat=o.clearcoat?new THREE.MeshPhysicalMaterial(o):new THREE.MeshStandardMaterial(o);mat.userData.e0=mat.emissive.getHex();return mat};
-  const LEG=[['Hardened steel bar','#7d838b'],['Titanium plates','#9d9a94'],['TPU frame','#e2571e'],['Hub motor (copper windings)','#c97b3d'],['Battery + leads','#f0bf2a'],['Drive: planetary gearmotors','#585b61']];
+  const LEG=B.legend;
   document.getElementById('legend').innerHTML=LEG.map(([n,c])=>'<div><s style="background:'+c+'"></s>'+n+'</div>').join('');
-  const EX={top_plate:[0,0,70],detail_bolts_top:[0,0,82],bottom_plate:[0,0,-60],detail_bolts_bottom:[0,0,-72],fork:[0,0,-95],
-    bar:[0,0,32],detail_bolts_bar:[0,0,46],battery:[0,0,112],detail_esc_0:[0,0,96],detail_esc_1:[0,0,96],detail_receiver:[0,0,128],detail_switch:[0,0,128],
-    wheel_0:[0,62,0],wheel_1:[0,-62,0],drive_0:[0,24,0],drive_1:[0,-24,0]};
-  const SPIN={bar:1,detail_bolts_bar:1,hub_motor__bell:1,hub_motor__clamp:1};
+  const EX=B.explode;
+  const SPIN=B.spin,AX=B.axis,SG=B.axisSign||1;
   const meshes={},pickables=[],spinners=[];let frozen=false;
   const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
   fetch('model.json').then(r=>r.json()).then(data=>{
@@ -310,16 +328,17 @@ figure.chart figcaption{color:var(--muted)}
       g.setIndex(new THREE.BufferAttribute(p.w===4?new Uint32Array(b64(p.i)):new Uint16Array(b64(p.i)),1));
       const m=new THREE.Mesh(g,mk(p.material));m.castShadow=true;m.receiveShadow=true;m.userData={name:p.name,mat:p.mat,mass:p.mass,id:p.id,group:p.group};
       if(!meshes[p.group]){meshes[p.group]=new THREE.Group();scene.add(meshes[p.group])}
-      meshes[p.group].add(m);pickables.push(m);if(SPIN[p.id])spinners.push(m);if(p.id==='bar')window.MK2BAR=m});
+      meshes[p.group].add(m);pickables.push(m);if(SPIN[p.id])spinners.push(m);if(p.id==='bar')window.BOTBAR=m});
     status.textContent='';
   }).catch(()=>{status.textContent='3D model failed to load. The renders below show the model.'});
   let onscreen=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{onscreen=e[0].isIntersecting}).observe(stage);
-  window.MK2VIEW={makeEnv,meshes,SPIN,cam,ctl,freeze:a=>{frozen=true;spinners.forEach(m=>m.rotation.z=a)},unfreeze:()=>{frozen=false},setExplode:v=>{target=v;explode=v}};
+  window.BOTVIEW={makeEnv,meshes,SPIN,cam,ctl,freeze:a=>{frozen=true;spinners.forEach(m=>m.rotation[AX]=a*SG)},unfreeze:()=>{frozen=false},setExplode:v=>{target=v;explode=v}};
   // bar sweep disc
-  const sweep=new THREE.Mesh(new THREE.RingGeometry(18.5,114.5,96),new THREE.MeshBasicMaterial({color:0xc2410c,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
+  const sweep=new THREE.Mesh(new THREE.RingGeometry(B.sweep.r0,B.sweep.r1,96),new THREE.MeshBasicMaterial({color:0xc2410c,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
   sweep.visible=false;scene.add(sweep);
-  const sweepEdge=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:128},(_,i)=>new THREE.Vector3(117.5*Math.cos(i/128*Math.PI*2),117.5*Math.sin(i/128*Math.PI*2),0))),new THREE.LineDashedMaterial({color:0xc2410c,dashSize:6,gapSize:4}));
+  const sweepEdge=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:128},(_,i)=>new THREE.Vector3((B.sweep.r1+3)*Math.cos(i/128*Math.PI*2),(B.sweep.r1+3)*Math.sin(i/128*Math.PI*2),0))),new THREE.LineDashedMaterial({color:0xc2410c,dashSize:6,gapSize:4}));
   sweepEdge.computeLineDistances();sweepEdge.visible=false;scene.add(sweepEdge);
+  if(AX==='y'){sweep.rotation.x=sweepEdge.rotation.x=Math.PI/2}
   function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   addEventListener('resize',size);size();
   // controls
@@ -327,8 +346,9 @@ figure.chart figcaption{color:var(--muted)}
   let spin=!reduce,explode=0,target=0,w=0;
   const toggle=(id,fn)=>{const b=document.getElementById(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)};return b};
   toggle('spin',on=>spin=on).setAttribute('aria-pressed',spin);
-  toggle('xray',on=>{['top_plate','detail_bolts_top'].forEach(n=>{(meshes[n]?meshes[n].children:[]).forEach(m=>{m.material.transparent=on;m.material.opacity=on?0.14:1;m.material.depthWrite=!on;m.castShadow=!on;m.material.needsUpdate=true})})});
+  toggle('xray',on=>{B.xray.forEach(n=>{(meshes[n]?meshes[n].children:[]).forEach(m=>{m.material.transparent=on;m.material.opacity=on?0.14:1;m.material.depthWrite=!on;m.castShadow=!on;m.material.needsUpdate=true})})});
   toggle('explode',on=>{target=on?1:0;if(on&&!goal)goal={pos:cam.position.clone().sub(CENTER).multiplyScalar(1.3).add(CENTER)}});
+  if(!B.hasSweep)document.getElementById('sweep').textContent='Show weapon arc';
   toggle('sweep',on=>{sweep.visible=sweepEdge.visible=on});
   document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
   // hover/tap info
@@ -343,14 +363,14 @@ figure.chart figcaption{color:var(--muted)}
     tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+14,r.width-190)+'px';tip.style.top=Math.max(e.clientY-r.top-10,40)+'px'}
   renderer.domElement.addEventListener('pointermove',pick);renderer.domElement.addEventListener('pointerleave',()=>{tip.hidden=true;unhover()});
   ['pointerdown','wheel'].forEach(ev=>renderer.domElement.addEventListener(ev,()=>{goal=null},{passive:true}));
-  // spin-up model: first-order fit to the simulated curve (90% at 2.0 s), 10,979 rpm, I=0.001425 kg m^2
-  const WMAX=10979*2*Math.PI/60,TAU=2.0/2.303,I=0.001425;
+  // spin-up model: first-order fit to the simulated curve (from the Python model, via BOT.spinup)
+  const WMAX=B.spinup.rpm*2*Math.PI/60,TAU=B.spinup.t90/2.303,I=B.spinup.I;
   const hr=document.getElementById('h-rpm'),hj=document.getElementById('h-j'),ht=document.getElementById('h-tip');
   let last=performance.now();
   (function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;
     w+=((spin?WMAX:0)-w)*(1-Math.exp(-dt/(spin?TAU:1.6)));
-    if(!frozen){const d=Math.min(w,60)*dt*0.9;spinners.forEach(m=>m.rotation.z+=d)} // visual rate is capped so the bar stays readable
-    hr.textContent=Math.round(w*60/2/Math.PI).toLocaleString();hj.textContent=Math.round(0.5*I*w*w);ht.textContent=Math.round(w*0.1145);
+    if(!frozen){const d=Math.min(w,60)*dt*0.9;spinners.forEach(m=>m.rotation[AX]+=d*SG)} // visual rate is capped so the bar stays readable
+    hr.textContent=Math.round(w*60/2/Math.PI).toLocaleString();hj.textContent=Math.round(0.5*I*w*w);ht.textContent=Math.round(w*B.spinup.R);
     explode+=(target-explode)*Math.min(1,dt*6);
     for(const n in meshes){const o=EX[n]||[0,0,0];meshes[n].position.set(o[0]*explode,o[1]*explode,o[2]*explode)}
     if(goal){cam.position.lerp(goal.pos,Math.min(1,dt*5));if(cam.position.distanceTo(goal.pos)<1)goal=null}
@@ -359,9 +379,8 @@ figure.chart figcaption{color:var(--muted)}
 </script>
 <script>
 (function(){
-  const BASE={kv:900,cells:4,ilim:80,L:229,W:38,T:5,v:3};
-  const SL=[['kv','Weapon motor kV',600,1400,10,''],['cells','Battery cells (S)',3,6,1,'S'],['ilim','Weapon ESC current limit',40,120,5,' A'],
-    ['L','Bar length',180,250,1,' mm'],['W','Bar width',28,50,1,' mm'],['T','Bar thickness',3,8,0.5,' mm'],['v','Closing speed into opponent',1,6,0.5,' m/s']];
+  const B=window.BOT,L=B.lab,BASE=L.base;
+  const SL=L.sliders;
   let P=Object.assign({},BASE);
   const box=document.getElementById('sliders');
   box.innerHTML=SL.map(([k,l,mn,mx,st,u])=>'<div class="sl"><label for="sl-'+k+'">'+l+'<b id="sv-'+k+'"></b></label><input type="range" id="sl-'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'"></div>').join('');
@@ -369,21 +388,22 @@ figure.chart figcaption{color:var(--muted)}
   document.getElementById('reset-lab').onclick=()=>{P=Object.assign({},BASE);SL.forEach(([k])=>document.getElementById('sl-'+k).value=P[k]);run()};
   const css=()=>getComputedStyle(document.documentElement);
   function model(p){
-    const vol=p.L*p.W*p.T,vol0=229*38*5,mbar=304.5*vol/vol0;
-    const Ibar=0.0013945*(mbar/304.5)*((p.L*p.L+p.W*p.W)/(229*229+38*38)),I=Ibar+0.30e-4;
-    const mass=1327.7-304.5+mbar+(p.cells-4)*20;
-    const V=p.cells*3.7*0.9,kvr=p.kv*2*Math.PI/60,R=0.045;
-    let w=0,t=0;const dt=0.002,ts=[],ws=[];let t90=null;
+    const vol=p.L*p.W*p.T,vol0=BASE.L*BASE.W*BASE.T,mbar=L.mbar0*vol/vol0;
+    const Ibar=L.Ibar0*(mbar/L.mbar0)*((p.L*p.L+p.W*p.W)/(BASE.L*BASE.L+BASE.W*BASE.W)),I=Ibar+L.Iextra;
+    const mass=L.mass0-L.mbar0+mbar+(p.cells-BASE.cells)*L.cellMass;
+    const V=p.cells*3.7*0.9,kvr=p.kv*2*Math.PI/60,R=L.R,rat=L.ratio,eff=L.eff;   // rat: motor turns per weapon turn
+    let w=0,t=0;const dt=L.tEnd/3000,ts=[],ws=[];let t90=null;
     for(let i=0;i<=3000;i++){if(i%15===0){ts.push(t);ws.push(w)}
-      const cur=Math.min(p.ilim,Math.max(0,(V-w/kvr)/R));w+=((cur/kvr)-2e-7*w*w)/I*dt;t+=dt}
+      const cur=Math.min(p.ilim,Math.max(0,(V-w*rat/kvr)/R));w+=((cur/kvr*rat*eff)-L.drag*w*w)/I*dt;t+=dt}
     const wf=w;for(let i=0;i<ws.length;i++){if(ws[i]>=0.9*wf){t90=ts[i];break}}
     const E=0.5*I*wf*wf,r=p.L/2000;
-    const stress=7850*wf*wf*r*r/2*3/1e6,sf=1250/stress;
-    const bite=p.v/(2*wf/(2*Math.PI))*1000;
-    const drive=2100*V*0.8/27*Math.PI*0.062/60;
-    const gyro=I*wf*6/(mass/1000*9.81*0.07);
-    const used=(8*E/0.6+25*180+4*V*180)/3600,usable=p.cells*3.7*0.65*0.8;
-    return {mbar,I,mass,ts,ws,wf,t90,E,tip:wf*r,stress,sf,bite,drive,gyro,used,usable,rpm:wf*60/(2*Math.PI)};
+    const stress=L.rho*wf*wf*r*r/2*3/1e6,sf=L.yield/stress;
+    const bite=p.v/(L.teeth*wf/(2*Math.PI))*1000;
+    const drive=L.driveKv*V*0.8/L.driveGear*Math.PI*L.wheelD/60;
+    const gyro=I*wf*6/(mass/1000*9.81*L.halfTrack);
+    const used=(8*E/0.6+L.hold*180+L.driveA*V*180)/3600,usable=p.cells*3.7*L.Ah*0.8;
+    const Tb=L.brakeI/kvr*rat*eff,brake=I/Math.sqrt(Tb*L.drag)*Math.atan(wf*Math.sqrt(L.drag/Tb));
+    return {mbar,I,mass,ts,ws,wf,t90,E,tip:wf*r,stress,sf,bite,drive,gyro,used,usable,brake,vfull:p.cells*4.2,rpm:wf*60/(2*Math.PI)};
   }
   const base=model(BASE);
   function kpi(v,u,label,ref,dec){const f=x=>x.toLocaleString(undefined,{maximumFractionDigits:dec||0});
@@ -407,61 +427,56 @@ figure.chart figcaption{color:var(--muted)}
       kpi(m.t90,' s','spin-up to 90%',base.t90,2)+kpi(m.tip,' m/s','tip speed',base.tip)+kpi(m.bite,' mm','bite depth',base.bite,1)+
       kpi(m.sf,'×','bar safety factor',base.sf,1)+kpi(m.drive,' m/s','drive top speed',base.drive,2)+kpi(m.gyro,'×','gyro tilt vs gravity',base.gyro,1);
     const rpmMax=Math.max(m.rpm,base.rpm)*1.1,Emax=Math.max(m.E,base.E)*1.1;
-    chart('ch-spin',(g,w,h)=>{const A=axes(g,w,h,6,rpmMax,'time (s)','rpm',C);
+    chart('ch-spin',(g,w,h)=>{const A=axes(g,w,h,L.tEnd,rpmMax,'time (s)','rpm',C);
       line(g,base.ts,base.ws.map(x=>x*60/(2*Math.PI)),A.X,A.Y,C.muted,[2,3]);
       line(g,m.ts,m.ws.map(x=>x*60/(2*Math.PI)),A.X,A.Y,C.acc);
       line(g,m.ts,m.ws.map(x=>0.5*m.I*x*x/Emax*rpmMax),A.X,A.Y,C.st,[6,4]);
       if(m.t90){g.fillStyle=C.acc;g.beginPath();g.arc(A.X(m.t90),A.Y(0.9*m.rpm),4,0,7);g.fill()}});
-    chart('ch-bite',(g,w,h)=>{const xs=[],ys=[];for(let r=1000;r<=rpmMax;r+=100){xs.push(r);ys.push(P.v/(2*r/60)*1000)}
+    chart('ch-bite',(g,w,h)=>{const xs=[],ys=[];for(let r=1000;r<=rpmMax;r+=rpmMax/120){xs.push(r);ys.push(P.v/(2*r/60)*1000)}
       const A=axes(g,w,h,rpmMax,Math.min(80,Math.max(...ys)),'weapon rpm','bite mm',C);
       g.fillStyle='rgba(47,125,79,.12)';g.fillRect(A.X(0),A.Y(Math.min(80,Math.max(...ys))),A.X(xs[ys.findIndex(y=>y<10)]||rpmMax)-A.X(0),A.Y(10)-A.Y(Math.min(80,Math.max(...ys))));
       line(g,xs,ys.map(y=>Math.min(y,80)),A.X,A.Y,C.st);
       g.fillStyle=C.acc;g.beginPath();g.arc(A.X(m.rpm),A.Y(Math.min(80,m.bite)),5,0,7);g.fill()});
-    const wf=document.getElementById('wfill');wf.style.width=Math.min(100,m.mass/1500*100)+'%';wf.classList.toggle('over',m.mass>1361);
-    document.getElementById('wtxt').textContent=m.mass.toFixed(0)+' g of 1361 g ('+(1361-m.mass>=0?(1361-m.mass).toFixed(0)+' g margin':(m.mass-1361).toFixed(0)+' g over')+')';
-    const rows=[
-      ['No two parts overlap (55 solid pairs)','0 mm³','≤ 1 mm³',true,'cad'],
-      ['Bar sweep clears all static parts','≥ 3 mm','≥ 3 mm',P.L/2+3<=128,'live'],
-      ['Wheels reach floor upside down','+8.8 mm','≥ 2 mm',true,'cad'],
-      ['Fork reaches floor','0.5 mm gap','< 3 mm',true,'cad'],
-      ['Bar balanced','0.00 mm','< 0.05 mm',true,'cad'],
-      ['Weight with 15 g margin',m.mass.toFixed(0)+' g','≤ 1346 g',m.mass<=1346,'live'],
-      ['Weapon energy',m.E.toFixed(0)+' J','> 500 J',m.E>500,'live'],
-      ['Spin-up time to 90%',(m.t90||99).toFixed(2)+' s','< 3 s',m.t90!==null&&m.t90<3,'live'],
+    const LIM=L.limit,wf=document.getElementById('wfill');wf.style.width=Math.min(100,m.mass/(LIM*1.1)*100)+'%';wf.classList.toggle('over',m.mass>LIM);
+    const kg=L.kg,u=x=>kg?(x/1000).toFixed(1)+' kg':x.toFixed(0)+' g';document.getElementById('wtxt').textContent=u(m.mass)+' of '+u(LIM)+' ('+(LIM-m.mass>=0?u(LIM-m.mass)+' margin':u(m.mass-LIM)+' over')+')';
+    const C2=L.checks,kgs=x=>L.kg?(x/1000).toFixed(1)+' kg':x.toFixed(0)+' g';
+    const rows=B.cadRows.map(r=>[r[0],r[1],r[2],true,'cad']).concat([
+      ['Weapon sweep clears all static parts','≥ 3 mm','≥ 3 mm',P.L/2+3<=C2.sweepMax,'live'],
+      ['Weight with '+kgs(C2.margin)+' margin',kgs(m.mass),'≤ '+kgs(LIM-C2.margin),m.mass<=LIM-C2.margin,'live'],
+      ['Pack voltage (full charge)',m.vfull.toFixed(1)+' V','≤ '+C2.vmax+' V'+(C2.vAssumed?' (assumed)':''),m.vfull<=C2.vmax,'live'],
+      ['Weapon energy',m.E.toFixed(0)+' J','> '+C2.Emin+' J',m.E>C2.Emin,'live'],
+      ['Spin-up time to 90%',(m.t90||99).toFixed(2)+' s','< '+C2.t90max+' s',m.t90!==null&&m.t90<C2.t90max,'live'],
+      ['Active brake stops the weapon',m.brake.toFixed(1)+' s','< 10 s (rule: 60 s)',m.brake<10,'live'],
       ['Bar centrifugal safety factor',m.sf.toFixed(1)+'×','≥ 3×',m.sf>=3,'live'],
-      ['Drive top speed',m.drive.toFixed(2)+' m/s','≥ 2 m/s',m.drive>=2,'live'],
+      ['Drive top speed',m.drive.toFixed(2)+' m/s','≥ '+C2.driveMin+' m/s',m.drive>=C2.driveMin,'live'],
       ['Battery covers a 3 min match',m.used.toFixed(1)+' / '+m.usable.toFixed(1)+' Wh','used < usable',m.used<m.usable,'live'],
-      ['Bite depth for a clean hit',m.bite.toFixed(1)+' mm','≥ 5 mm',m.bite>=5,'live']];
+      ['Bite depth for a clean hit',m.bite.toFixed(1)+' mm','≥ 5 mm',m.bite>=5,'live']]);
     document.querySelector('#checks tbody').innerHTML=rows.map(([n,v,l,ok,src])=>'<tr><td>'+n+(src==='cad'?' <span style="color:var(--muted)">(CAD)</span>':'')+'</td><td class="v">'+v+'</td><td class="v">'+l+'</td><td><span class="pill '+(ok?'pass':'fail')+'">'+(ok?'PASS':'FAIL')+'</span></td></tr>').join('');
   }
-  window.MK2={current:()=>model(P),onchange:null};const _run=run;run=function(){_run();window.MK2.onchange&&window.MK2.onchange()};
+  window.BOTLAB={current:()=>model(P),onchange:null};const _run=run;run=function(){_run();window.BOTLAB.onchange&&window.BOTLAB.onchange()};
   addEventListener('resize',run);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',run);
   document.fonts&&document.fonts.ready.then(run);run();
 })();
 </script>
 <script>
 (function(){
-// ---------- Robot fight physics (SI units). Mk II data come from the design lab via window.MK2 ----------
-const G=9.81,ARENA=2.44,MU=0.9,DT=1/240;
-const OPP={box:{n:'Box',faces:{front:0.85,side:0.85},w:null},wedge:{n:'Wedge',faces:{front:0.35,side:0.8},w:null,wedge:true},
-  vert:{n:'Vertical spinner',faces:{front:0.6,side:0.8},w:{E:350,type:'vert',reach:0.13,I:0.0011}},
-  drum:{n:'Drum',faces:{front:0.55,side:0.8},w:{E:280,type:'drum',reach:0.11,I:0.0006}},
-  horiz:{n:'Horizontal spinner',faces:{front:0.65,side:0.8},w:{E:420,type:'horiz',reach:0.11,I:0.0013}}};
-const ARM={1:['Thin aluminum',160],2:['UHMW + titanium',300],3:['Hardened steel',520]};
-const SKILL={1:['Novice',0.55,0.35],2:['Club',0.8,0.15],3:['Champion',1.0,0.04]};
+// ---------- Robot fight physics (SI units). Our bot's data come from the design lab via window.BOTLAB ----------
+const B=window.BOT,F=B.fight,ME=F.me,NM=B.short,NMU=NM.toUpperCase(),SC=F.s,CLK=F.clock;
+const G=9.81,ARENA=F.arena,MU=0.9,DT=1/240;
+const OPP=F.opps,ARM=F.armor,SKILL={1:['Novice',0.55,0.35],2:['Club',0.8,0.15],3:['Champion',1.0,0.04]};
 const $=id=>document.getElementById(id),cv=$('arena'),log=$('flog');
 let sim=null,raf=null,slow=false;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function body(o){return Object.assign({vx:0,vy:0,w:0,hp:100,air:0,lift:0,dmgFlash:0},o)}
+function body(o){return Object.assign({vx:0,vy:0,w:0,hp:100,air:0,lift:0,dmgFlash:0,agg:0},o)}
 function setup(){
-  const m=window.MK2.current(),o=OPP[$('opp').value],sk=SKILL[$('skill').value];
+  const m=window.BOTLAB.current(),o=OPP[$('opp').value],sk=SKILL[$('skill').value];
   const a0=rnd(-0.4,0.4);
-  const me=body({name:'Unskinny Mk II',x:-0.75,y:rnd(-0.5,0.5),th:a0,m:m.mass/1000,I:0.0075,hl:0.13,hw:0.082,r:0.12,
-    vmax:m.drive,armor:340,col:'#a9b0b6',wI:m.I,wMax:m.wf,tau:(m.t90||2)/2.303,ww:0,wpnOff:0.10,R:0.1145,me:true});
-  const op=body({name:o.n,x:0.75,y:rnd(-0.5,0.5),th:Math.PI+rnd(-0.4,0.4),m:1.36,I:0.008,hl:0.1,hw:0.09,r:0.12,
-    vmax:3.0*sk[1],armor:ARM[$('armor').value][1],col:'#3d6fa8',def:o,skill:sk,ww:0});
-  if(o.w){op.wI=o.w.I;op.wMax=Math.sqrt(2*o.w.E/o.w.I);op.tau=1.2;op.R=o.w.reach;op.wpnOff=0.1}
-  return {t:0,me,op,o,ev:[],hits:0,Etot:0,big:0,over:false,parts:[],cool:{me:0,op:0,clash:0},armorName:ARM[$('armor').value][0]};
+  const me=body({name:B.name,x:-F.start,y:rnd(-0.5,0.5)*SC,th:a0,m:m.mass/1000,I:ME.yawI,hl:ME.hl,hw:ME.hw,r:ME.r,
+    vmax:m.drive,armor:ME.armor,col:'#a9b0b6',wI:m.I,wMax:m.wf,tau:(m.t90||2)/2.303,ww:0,wpnOff:ME.wpnOff,R:ME.R,me:true,wtype:ME.type});
+  const op=body({name:o.n,x:F.start,y:rnd(-0.5,0.5)*SC,th:Math.PI+rnd(-0.4,0.4),m:o.m,I:o.yawI,hl:o.hl,hw:o.hw,r:o.r,
+    vmax:o.vmax*sk[1],armor:ARM[$('armor').value][1],col:'#3d6fa8',def:o,skill:sk,ww:0});
+  if(o.w){op.wI=o.w.I;op.wMax=Math.sqrt(2*o.w.E/o.w.I);op.tau=o.w.tau||1.2;op.R=o.w.reach;op.wpnOff=o.w.off;op.wtype=o.w.type}
+  return {t:0,me,op,o,ev:[],hits:0,ohits:0,Etot:0,big:0,over:false,parts:[],cool:{me:0,op:0,clash:0},armorName:ARM[$('armor').value][0]};
 }
 // world <-> local helpers
 function local(b,x,y){const c=Math.cos(b.th),s=Math.sin(b.th),dx=x-b.x,dy=y-b.y;return [dx*c+dy*s,-dx*s+dy*c]}
@@ -479,22 +494,22 @@ function strike(S,att,tgt,key){
   if(d>att.R||d<1e-6)return;
   const nx=dx/d,ny=dy/d,vc=Math.max(0,(att.vx-tgt.vx)*nx+(att.vy-tgt.vy)*ny)+0.25;
   const teeth=2,bite=vc/(teeth*att.ww/(2*Math.PI));                 // metres of tooth engagement
-  const engage=Math.min(1,bite/0.010)*0.75+0.25;
+  const engage=Math.min(1,bite/(0.010*SC))*0.75+0.25;
   const faceK=tgt.def?tgt.def.faces[c.face]:0.8;
   const E=0.5*att.wI*att.ww*att.ww,Ed=E*0.55*engage*faceK;          // energy delivered this hit
-  // tangent of the tooth (bar spins CCW for Mk II, CW for opponent) blended with radial push
-  const sgn=att.me?1:-1,tx=-ny*sgn,ty=nx*sgn,jx=(tx*0.6+nx*0.8),jy=(ty*0.6+ny*0.8),jl=Math.hypot(jx,jy);
+  // tangent of the tooth (our weapon spins CCW, the opponent CW) blended with radial push
+  const sgn=att.me?1:-1,tw=att.wtype==='horiz'?0.6:0.1,tx=-ny*sgn,ty=nx*sgn,jx=(tx*tw+nx*0.8),jy=(ty*tw+ny*0.8),jl=Math.hypot(jx,jy);
   const mEff=att.m*tgt.m/(att.m+tgt.m),J=Math.sqrt(2*Ed*0.35*mEff);
   impulse(tgt,J,jx/jl,jy/jl,c.x,c.y);impulse(att,-J*0.85,jx/jl,jy/jl,wx+nx*att.R,wy+ny*att.R);
   att.ww=Math.sqrt(Math.max(0,2*(E-Ed/0.9)/att.wI));
   const deform=Ed*0.6,dmg=Math.max(0,deform-tgt.armor*0.25)/tgt.armor*38;tgt.hp=Math.max(0,tgt.hp-dmg);tgt.dmgFlash=0.25;
-  if(att.def&&att.def.w&&att.def.w.type!=='horiz'&&Ed>60){tgt.air=Math.min(0.9,Math.sqrt(2*G*Math.min(1.2,Ed/(tgt.m*G)*0.25))/G*2);}
+  if(att.wtype!=='horiz'&&Ed>F.launchE){tgt.air=Math.min(0.9,Math.sqrt(2*G*Math.min(1.2,Ed/(tgt.m*G)*0.25))/G*2);}
   S.cool[key]=Math.PI/att.ww;  // next tooth arrives after half a revolution
   sparks(S,c.x,c.y,Math.min(40,6+Ed/15),att.me?'#ffd27a':'#9ec0e6');
-  if(att.me){S.hits++;S.Etot+=Ed;S.big=Math.max(S.big,Ed)}
-  const what=bite<0.004?'glancing ':'';
-  event(S,'<b>'+(att.me?'Mk II':S.o.n)+'</b> '+what+'hit: '+Math.round(Ed)+' J, bite '+(bite*1000).toFixed(1)+' mm, '+c.face+(dmg>0.5?', '+dmg.toFixed(0)+'% damage':'')+(tgt.air>0&&!att.me?', <b>launched</b>':''),att.me?'me':'op');
-  if(tgt.hp<=0&&!S.over){S.over=true;event(S,'<b>Knockout.</b> '+tgt.name+' is disabled.','ko')}
+  if(att.me){S.hits++;S.Etot+=Ed;S.big=Math.max(S.big,Ed)}else S.ohits++;
+  const what=bite<0.004*SC?'glancing ':'';
+  event(S,'<b>'+(att.me?NM:S.o.n)+'</b> '+what+'hit: '+Math.round(Ed)+' J, bite '+(bite*1000).toFixed(1)+' mm, '+c.face+(dmg>0.5?', '+dmg.toFixed(0)+'% damage':'')+(tgt.air>0&&!att.me?', <b>launched</b>':''),att.me?'me':'op');
+  if(tgt.hp<=0&&!S.over){S.over=true;event(S,'<b>Knockout.</b> '+tgt.name+' is disabled and counted out.','ko')}
 }
 function drive(b,tgt,dt,S){
   // AI: aim weapon side at target, lead the target slightly
@@ -502,40 +517,40 @@ function drive(b,tgt,dt,S){
   let want=Math.atan2(ty-b.y,tx-b.x);
   if(b.skill)want+=(Math.sin(S.t*1.7+3)*b.skill[2]*3);
   let err=Math.atan2(Math.sin(want-b.th),Math.cos(want-b.th));
-  if(b.me&&b.ww<0.6*b.wMax&&Math.hypot(tgt.x-b.x,tgt.y-b.y)<0.6){err=Math.atan2(Math.sin(want+Math.PI-b.th),Math.cos(want+Math.PI-b.th))*0.4;} // back off while spinning up
+  if(b.me&&b.ww<0.6*b.wMax&&Math.hypot(tgt.x-b.x,tgt.y-b.y)<0.6*SC){err=Math.atan2(Math.sin(want+Math.PI-b.th),Math.cos(want+Math.PI-b.th))*0.4;} // back off while spinning up
   const grip=b.air>0?0:(b.lift>0?0.45:1),Fmax=MU*b.m*G*grip;
   // turning: torque limited by traction and track width
-  const yawCmd=Math.max(-7,Math.min(7,err*9));b.w+=Math.max(-1,Math.min(1,(yawCmd-b.w)*0.5))*Fmax*0.07*2/b.I*dt;
+  const yawCmd=Math.max(-7,Math.min(7,err*9));b.w+=Math.max(-1,Math.min(1,(yawCmd-b.w)*0.5))*Fmax*b.hw*2/b.I*dt;
   const fwd=Math.cos(err)>0.6?1:0.25,vx=Math.cos(b.th),vy=Math.sin(b.th),vf=b.vx*vx+b.vy*vy;
   const thrust=Math.max(-Fmax,Math.min(Fmax,(fwd*b.vmax-vf)*b.m*8));b.vx+=thrust/b.m*vx*dt;b.vy+=thrust/b.m*vy*dt;
   // sideways tyre friction
   const lx=-vy,ly=vx,vs=b.vx*lx+b.vy*ly,fs=Math.min(Math.abs(vs),Fmax/b.m*dt)*Math.sign(vs);b.vx-=fs*lx;b.vy-=fs*ly;
   b.w*=1-Math.min(1,grip*6*dt);
-  // gyroscopic wheel lift on Mk II when turning fast with the weapon up
-  if(b.wI){const ratio=b.wI*b.ww*Math.abs(b.w)/(b.m*G*0.07);b.lift=ratio>1?0.1:Math.max(0,b.lift-dt)}
+  // gyroscopic wheel lift on our bot when turning fast with the weapon up
+  if(b.wI){const ratio=b.wI*b.ww*Math.abs(b.w)/(b.m*G*b.hw);b.lift=ratio>1?0.1:Math.max(0,b.lift-dt)}
 }
 function step(S,dt){
   const{me,op}=S;S.t+=dt;for(const k in S.cool)S.cool[k]=Math.max(0,S.cool[k]-dt);
   for(const b of [me,op]){if(b.wI)b.ww+=(b.wMax-b.ww)*(1-Math.exp(-dt/b.tau));if(b.hp<=0){b.ww*=1-dt*2}
     if(b.hp>0)drive(b,b===me?op:me,dt,S);else{b.vx*=1-dt*2;b.vy*=1-dt*2;b.w*=1-dt*3}
-    b.x+=b.vx*dt;b.y+=b.vy*dt;b.th+=b.w*dt;b.air=Math.max(0,b.air-dt);b.dmgFlash=Math.max(0,b.dmgFlash-dt);
+    b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.hp>0){const o2=b===me?op:me,dx=o2.x-b.x,dy=o2.y-b.y,dd=Math.hypot(dx,dy)||1;if((b.vx*dx+b.vy*dy)/dd>0.25*SC)b.agg+=dt}b.th+=b.w*dt;b.air=Math.max(0,b.air-dt);b.dmgFlash=Math.max(0,b.dmgFlash-dt);
     const L=ARENA/2-b.r;for(const ax of ['x','y']){const v='v'+ax;if(Math.abs(b[ax])>L){const sp=Math.abs(b[v]);b[ax]=Math.sign(b[ax])*L;b[v]*=-0.35;
-      if(sp>3.5){const dm=(sp-3.5)*3;b.hp=Math.max(0,b.hp-dm);event(S,'<b>'+(b.me?'Mk II':S.o.n)+'</b> slams the wall at '+sp.toFixed(1)+' m/s'+(dm>0.5?', '+dm.toFixed(0)+'% damage':''),'wall');sparks(S,b.x,b.y,10,'#c9a227')}}}}
+      if(sp>F.wallV){const dm=(sp-F.wallV)*3;b.hp=Math.max(0,b.hp-dm);event(S,'<b>'+(b.me?NM:S.o.n)+'</b> slams the wall at '+sp.toFixed(1)+' m/s'+(dm>0.5?', '+dm.toFixed(0)+'% damage':''),'wall');sparks(S,b.x,b.y,10,'#c9a227')}}}}
   // weapon-to-weapon clash between two horizontal weapons
-  if(op.def.w&&op.def.w.type==='horiz'&&S.cool.clash<=0){const[a,b2]=wpos(me),[c,d]=wpos(op);if(Math.hypot(a-c,b2-d)<me.R+op.R){
+  if(op.def.w&&op.def.w.type===ME.type&&S.cool.clash<=0){const[a,b2]=wpos(me),[c,d]=wpos(op);if(Math.hypot(a-c,b2-d)<me.R+op.R){
     const E1=0.5*me.wI*me.ww*me.ww,E2=0.5*op.wI*op.ww*op.ww,Ex=Math.min(E1,E2)*0.6,nx=(a-c)/Math.hypot(a-c,b2-d),ny=(b2-d)/Math.hypot(a-c,b2-d);
     const J=Math.sqrt(2*Ex*0.5*me.m*op.m/(me.m+op.m));impulse(me,J,nx,ny,a,b2);impulse(op,-J,nx,ny,c,d);
     me.ww=Math.sqrt(Math.max(0,2*(E1-Ex)/me.wI));op.ww=Math.sqrt(Math.max(0,2*(E2-Ex)/op.wI));S.cool.clash=0.3;
     sparks(S,(a+c)/2,(b2+d)/2,40,'#fff2b0');event(S,'<b>Weapon clash</b>: '+Math.round(Ex)+' J each way, both bots thrown apart','clash')}}
   if(!S.over){strike(S,me,op,'me');if(op.wI)strike(S,op,me,'op');
-    if(me.hp<=0&&!S.over){S.over=true;event(S,'<b>Knockout.</b> Mk II is disabled.','ko')}}
+    if(me.hp<=0&&!S.over){S.over=true;event(S,'<b>Knockout.</b> '+NM+' is disabled and counted out.','ko')}}
   // body-body push contact
-  const dx=op.x-me.x,dy=op.y-me.y,dd=Math.hypot(dx,dy),mind=0.15;if(dd<mind&&dd>1e-6){const nx=dx/dd,ny=dy/dd,pen=mind-dd;
+  const dx=op.x-me.x,dy=op.y-me.y,dd=Math.hypot(dx,dy),mind=F.contact;if(dd<mind&&dd>1e-6){const nx=dx/dd,ny=dy/dd,pen=mind-dd;
     me.x-=nx*pen/2;me.y-=ny*pen/2;op.x+=nx*pen/2;op.y+=ny*pen/2;const rv=(op.vx-me.vx)*nx+(op.vy-me.vy)*ny;if(rv<0){const j=-(1.2)*rv/(1/me.m+1/op.m);
     me.vx-=j*nx/me.m;me.vy-=j*ny/me.m;op.vx+=j*nx/op.m;op.vy+=j*ny/op.m;
     if(S.o.wedge){const[f]=local(op,me.x,me.y);if(f>0)me.lift=Math.max(me.lift,0.4)}}}
   for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=0.97;p.vy*=0.97;p.life-=dt}S.parts=S.parts.filter(p=>p.life>0);
-  if(S.t>=30&&!S.over){S.over=true;event(S,'<b>Time.</b> Judges decision on damage.','ko')}
+  if(S.t>=CLK&&!S.over){S.over=true;event(S,'<b>Time.</b> Judges decide on damage, aggression and control.','ko')}
 }
 // ---------- 3D rendering (scene units: mm, z up, floor at z=0) ----------
 const host=$('arena'),H={me:$('fh-me'),op:$('fh-op'),t:$('fh-t'),mer:$('fh-mer'),opr:$('fh-opr'),opn:$('fh-opn'),ban:$('fbanner'),note:$('fnote')};
@@ -550,43 +565,43 @@ function floorTexture(){const c=document.createElement('canvas');c.width=c.heigh
   g.strokeStyle='rgba(235,238,240,.5)';g.lineWidth=4;g.strokeRect(120,120,784,784);g.beginPath();g.arc(512,512,110,0,7);g.stroke();
   g.save();g.beginPath();g.rect(0,0,1024,1024);g.rect(34,34,956,956);g.clip('evenodd');
   for(let i=-1024;i<2048;i+=44){g.fillStyle='#d6a51c';g.beginPath();g.moveTo(i,0);g.lineTo(i+22,0);g.lineTo(i+22-1024,1024);g.lineTo(i-1024,1024);g.fill()}g.restore();
-  g.fillStyle='rgba(235,238,240,.5)';g.font='700 34px "Chakra Petch",sans-serif';g.textAlign='center';g.fillText('UNSKINNY ARENA',512,585);
+  g.fillStyle='rgba(235,238,240,.5)';g.font='700 34px "Chakra Petch",sans-serif';g.textAlign='center';g.fillText(F.arenaName,512,585);
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
 function init3d(){
   if(R3)return true;
   if(!window.THREE){H.note.textContent='3D view could not load.';return true}
-  if(!window.MK2VIEW||!window.MK2BAR)return false;
+  if(!window.BOTVIEW||!window.BOTBAR)return false;
   const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;host.prepend(renderer.domElement);
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0x090b0c);scene.fog=new THREE.Fog(0x090b0c,4200,9000);
-  scene.environment=window.MK2VIEW.makeEnv(renderer);
-  const cam=new THREE.PerspectiveCamera(40,1,10,12000);cam.up.set(0,0,1);
-  const key=new THREE.DirectionalLight(0xfff4e6,3.4);key.position.set(1500,-1400,1500);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
-  Object.assign(key.shadow.camera,{left:-1500,right:1500,top:1500,bottom:-1500,near:100,far:5000});key.shadow.bias=-0.0004;key.shadow.normalBias=1.5;key.shadow.radius=4;scene.add(key);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x090b0c);scene.fog=new THREE.Fog(0x090b0c,4200*F.cam,9000*F.cam);
+  scene.environment=window.BOTVIEW.makeEnv(renderer);
+  const cam=new THREE.PerspectiveCamera(40,1,10,12000*F.cam);cam.up.set(0,0,1);
+  const key=new THREE.DirectionalLight(0xfff4e6,3.4);key.position.set(1500*F.cam,-1400*F.cam,1500*F.cam);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+  Object.assign(key.shadow.camera,{left:-1500*F.cam,right:1500*F.cam,top:1500*F.cam,bottom:-1500*F.cam,near:100,far:5000*F.cam});key.shadow.bias=-0.0004;key.shadow.normalBias=1.5*F.cam;key.shadow.radius=4;scene.add(key);
   scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a1614,0.5));
-  const flash=new THREE.PointLight(0xffc76a,0,1400,2);flash.position.z=120;scene.add(flash);
+  const flash=new THREE.PointLight(0xffc76a,0,1400*F.cam,2);flash.position.z=120*SC;scene.add(flash);
   const A=ARENA*1000,std=(c,m,r,x)=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),metalness:m,roughness:r},x||{}));
   const add=(geo,mat,x,y,z,sh)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=sh!==false;m.receiveShadow=true;scene.add(m);return m};
   add(new THREE.PlaneGeometry(A,A),new THREE.MeshStandardMaterial({map:floorTexture(),metalness:.1,roughness:.7,envMapIntensity:.12}),0,0,0,false);
-  add(new THREE.PlaneGeometry(9000,9000),std(0x0c0e0f,0,.9),0,0,-62,false);
+  add(new THREE.PlaneGeometry(9000*F.cam,9000*F.cam),std(0x0c0e0f,0,.9),0,0,-62,false);
   const steel=std(0x4a4f55,.9,.42),post=std(0x202327,.8,.5),glass=new THREE.MeshPhysicalMaterial({color:0xcfe6f2,metalness:0,roughness:.04,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false,envMapIntensity:.5});
   for(const[sx,sy]of[[1,0],[-1,0],[0,1],[0,-1]]){const L=A+90,w=sx?[45,L]:[L,45];
-    add(new THREE.BoxGeometry(w[0],w[1],70),steel,sx*(A/2+22),sy*(A/2+22),5);                       // kick rail
+    add(new THREE.BoxGeometry(w[0],w[1],70*F.wall),steel,sx*(A/2+22),sy*(A/2+22),5*F.wall);                       // kick rail
     if(sy===-1)continue;                                                                         // camera side is left open, like a broadcast cutaway
-    add(new THREE.BoxGeometry(w[0]*.6,w[1],36),post,sx*(A/2+22),sy*(A/2+22),680);                  // top rail
-    const g=add(new THREE.BoxGeometry(sx?6:A,sx?A:6,640),glass,sx*(A/2+10),sy*(A/2+10),360,false);g.renderOrder=5}
-  for(const[sx,sy]of[[1,1],[-1,1]])add(new THREE.BoxGeometry(60,60,760),post,sx*(A/2+22),sy*(A/2+22),320);
-  // Mk II: share geometry with the viewer model, own materials
-  const mk=new THREE.Group(),inner=new THREE.Group();inner.position.set(100,0,31);mk.add(inner);mk.rotation.order='ZYX';const spin=[];
-  Object.values(window.MK2VIEW.meshes).forEach(gp=>gp.children.forEach(m=>{const mat=m.material.clone();mat.transparent=false;mat.opacity=1;mat.depthWrite=true;mat.vertexColors=false;mat.emissive.setHex(mat.userData.e0||0);
-    if(m.userData.id==='bar'){mat.color.set(0x7d838b).convertSRGBToLinear();mat.metalness=1}
-    const c=new THREE.Mesh(m.geometry,mat);c.castShadow=true;c.receiveShadow=true;inner.add(c);if(window.MK2VIEW.SPIN[m.userData.id])spin.push(c)}));
-  const blur=new THREE.Mesh(new THREE.RingGeometry(20,114.5,64),new THREE.MeshBasicMaterial({color:0xd9dde2,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));inner.add(blur);
+    add(new THREE.BoxGeometry(w[0]*.6,w[1],36*F.wall),post,sx*(A/2+22),sy*(A/2+22),680*F.wall);                  // top rail
+    const g=add(new THREE.BoxGeometry(sx?6*F.wall:A,sx?A:6*F.wall,640*F.wall),glass,sx*(A/2+10),sy*(A/2+10),360*F.wall,false);g.renderOrder=5}
+  for(const[sx,sy]of[[1,1],[-1,1]])add(new THREE.BoxGeometry(60*F.wall,60*F.wall,760*F.wall),post,sx*(A/2+22),sy*(A/2+22),320*F.wall);
+  // our bot: share geometry with the viewer model, own materials
+  const mk=new THREE.Group(),inner=new THREE.Group();inner.position.set(...F.inner);mk.add(inner);mk.rotation.order='ZYX';const spin=[];
+  Object.values(window.BOTVIEW.meshes).forEach(gp=>gp.children.forEach(m=>{const mat=m.material.clone();mat.transparent=false;mat.opacity=1;mat.depthWrite=true;mat.vertexColors=false;mat.emissive.setHex(mat.userData.e0||0);
+    if(m.userData.id==='bar'){mat.color.set(B.barColor).convertSRGBToLinear();mat.metalness=1}
+    const c=new THREE.Mesh(m.geometry,mat);c.castShadow=true;c.receiveShadow=true;inner.add(c);if(window.BOTVIEW.SPIN[m.userData.id])spin.push(c)}));
+  const blur=new THREE.Mesh(new THREE.RingGeometry(B.sweep.r0,B.sweep.r1,64),new THREE.MeshBasicMaterial({color:0xd9dde2,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));if(B.axis==='y')blur.rotation.x=Math.PI/2;inner.add(blur);
   scene.add(mk);
   const N=700,pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));pg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
-  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:16,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));pts.frustumCulled=false;scene.add(pts);
-  R3={renderer,scene,cam,mk,spin,blur,flash,pts,N,opp:null,oppType:null,tgt:new THREE.Vector3(),pos:new THREE.Vector3(0,-1700,1070),shake:0,std};
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:16*F.cam,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));pts.frustumCulled=false;scene.add(pts);
+  R3={renderer,scene,cam,mk,spin,blur,flash,pts,N,opp:null,oppType:null,tgt:new THREE.Vector3(),pos:new THREE.Vector3(0,-1700*F.cam,1070*F.cam),shake:0,std};
   return true}
 function buildOpponent(type){const{scene,std}=R3;if(R3.opp)scene.remove(R3.opp);
   const g=new THREE.Group();g.rotation.order='ZYX';const body=std(0x1d4f9e,.85,.38),plate=std(0xb9bec4,1,.35),rub=std(0x0e0e0f,0,.93),hard=std(0x8a9098,1,.28),acc=std(0xf2c230,.3,.5);
@@ -603,8 +618,8 @@ function buildOpponent(type){const{scene,std}=R3;if(R3.opp)scene.remove(R3.opp);
     w=new THREE.Group();w.position.set(108,0,38);g.add(w);add(new THREE.CylinderGeometry(30,30,148,28),hard,0,0,0,w);for(const[a,y]of[[0,-45],[Math.PI,45],[Math.PI/2,0]]){add(new THREE.BoxGeometry(14,40,12),std(0x2b2d31,1,.3),Math.cos(a)*32,y,Math.sin(a)*32,w)}}
   if(type==='horiz'){axis='z';add(new THREE.BoxGeometry(110,60,4),plate,70,0,22);w=new THREE.Group();w.position.set(100,0,30);g.add(w);
     add(new THREE.BoxGeometry(216,34,6),hard,0,0,0,w);add(new THREE.CylinderGeometry(17,17,22,24).rotateX(Math.PI/2),std(0x2b2d31,1,.3),0,0,0,w)}
-  g.userData={w,axis};scene.add(g);R3.opp=g;R3.oppType=type}
-function pose(g,b,dt){g.position.set(b.x*1000,b.y*1000,b.air>0?260*Math.sin(Math.min(1,b.air/0.9)*Math.PI)*Math.min(1,b.air*3):0);
+  g.scale.setScalar(F.oppScale);g.userData={w,axis};scene.add(g);R3.opp=g;R3.oppType=type}
+function pose(g,b,dt){g.position.set(b.x*1000,b.y*1000,b.air>0?260*SC*Math.sin(Math.min(1,b.air/0.9)*Math.PI)*Math.min(1,b.air*3):0);
   g.rotation.z=b.th;const tx=b.air>0?b.air*2.2:(b.lift>0?0.09:0);g.rotation.x+=(tx-g.rotation.x)*Math.min(1,dt*10)}
 function draw(S){
   if(!init3d())return false;if(!R3)return true;
@@ -612,37 +627,39 @@ function draw(S){
   const{renderer,scene,cam,mk,spin,blur,flash,pts,N}=R3,W=host.clientWidth,Hh=host.clientHeight;
   if(renderer.domElement.width!==Math.round(W*renderer.getPixelRatio())){renderer.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
   const type=$('opp').value;if(R3.oppType!==type)buildOpponent(type);
-  const idle=!S,me=S?S.me:{x:-.75,y:0,th:0,air:0,lift:0,ww:0,wMax:1,hp:100},op=S?S.op:{x:.75,y:0,th:Math.PI,air:0,lift:0,ww:0,wMax:1,hp:100};
+  const idle=!S,me=S?S.me:{x:-F.start,y:0,th:0,air:0,lift:0,ww:0,wMax:1,hp:100},op=S?S.op:{x:F.start,y:0,th:Math.PI,air:0,lift:0,ww:0,wMax:1,hp:100};
   pose(mk,me,dt);pose(R3.opp,op,dt);
-  const d=Math.min(me.ww,55)*dt;spin.forEach(m=>m.rotation.z+=d);blur.material.opacity=0.22*Math.min(1,me.ww/(me.wMax||1));
+  const d=Math.min(me.ww,55)*dt;spin.forEach(m=>m.rotation[B.axis]+=d*(B.axisSign||1));blur.material.opacity=0.22*Math.min(1,me.ww/(me.wMax||1));
   const ow=R3.opp.userData;if(ow.w&&op.wMax){const r=Math.min(op.ww,45)*dt;if(ow.axis==='y')ow.w.rotation.y+=r;else ow.w.rotation.z-=r}
-  if(S&&S.ev.length!==seenEv){const e=S.ev[0];seenEv=S.ev.length;if(e&&/me|op|clash|wall/.test(e.cls||'x')){const k=e.cls==='wall'?.5:1;flash.intensity=7*k;flash.position.set((me.x+op.x)*500,(me.y+op.y)*500,110);R3.shake=k}}
+  if(S&&S.ev.length!==seenEv){const e=S.ev[0];seenEv=S.ev.length;if(e&&/me|op|clash|wall/.test(e.cls||'x')){const k=e.cls==='wall'?.5:1;flash.intensity=7*k;flash.position.set((me.x+op.x)*500,(me.y+op.y)*500,110*SC);R3.shake=k}}
   flash.intensity*=Math.exp(-dt*14);R3.shake*=Math.exp(-dt*9);
   const pa=pts.geometry.attributes.position,ca=pts.geometry.attributes.color,P=S?S.parts:[];let n=0;const col=new THREE.Color();
-  for(const p of P){if(n>=N)break;if(p.zz===undefined){p.zz=45+Math.random()*30;p.vz=600+Math.random()*1600}p.vz-=9810*dt;p.zz=Math.max(2,p.zz+p.vz*dt);if(p.zz<=2)p.vz*=-0.35;
+  for(const p of P){if(n>=N)break;if(p.zz===undefined){p.zz=(45+Math.random()*30)*SC;p.vz=600+Math.random()*1600}p.vz-=9810*dt;p.zz=Math.max(2,p.zz+p.vz*dt);if(p.zz<=2)p.vz*=-0.35;
     pa.setXYZ(n,p.x*1000,p.y*1000,p.zz);col.set(p.col).multiplyScalar(Math.min(1,p.life*3.5)*1.6);ca.setXYZ(n,col.r,col.g,col.b);n++}
   pts.geometry.setDrawRange(0,n);pa.needsUpdate=ca.needsUpdate=true;
   const mx=(me.x+op.x)*500,my=(me.y+op.y)*500,sep=Math.hypot(me.x-op.x,me.y-op.y)*1000,k=idle?1:Math.min(1,dt*2.2);
-  R3.tgt.lerp(new THREE.Vector3(mx*.9,my*.85,25),k);R3.pos.lerp(new THREE.Vector3(mx*.7,-1250-sep*.6+my*.5,700+sep*.4),k);
-  cam.position.copy(R3.pos).add(new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)).multiplyScalar(R3.shake*26));cam.lookAt(R3.tgt);
+  R3.tgt.lerp(new THREE.Vector3(mx*.9,my*.85,25*SC),k);R3.pos.lerp(new THREE.Vector3(mx*.7,-1250*F.cam-sep*.6+my*.5,700*F.cam+sep*.4),k);
+  cam.position.copy(R3.pos).add(new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)).multiplyScalar(R3.shake*26*SC));cam.lookAt(R3.tgt);
   renderer.render(scene,cam);
   const pct=b=>Math.max(0,b.hp)+'%',hc=b=>b.hp>50?'#4cc26a':b.hp>20?'#f2d43c':'#e8532a';
   H.me.style.width=pct(me);H.me.style.background=hc(me);H.op.style.width=pct(op);H.op.style.background=hc(op);
   H.opn.textContent=OPP[type].n.toUpperCase();H.mer.textContent=Math.round(me.ww*60/2/Math.PI).toLocaleString()+' rpm';
   H.opr.textContent=OPP[type].w&&S?Math.round(op.ww*60/2/Math.PI).toLocaleString()+' rpm':'';
-  H.t.textContent=(S?Math.max(0,30-S.t):30).toFixed(1);H.note.textContent=idle?'Press Start match':(slow?'Slow motion ×0.25':'');
+  const rem=S?Math.max(0,CLK-S.t):CLK;H.t.textContent=Math.floor(rem/60)+':'+String(Math.floor(rem%60)).padStart(2,'0');H.note.textContent=idle?'Press Start match':(slow?'Slow motion ×0.25':(F.speed>1?'Match clock runs '+F.speed+'× real time':''));
   H.ban.hidden=!(S&&S.done);if(S&&S.done)H.ban.textContent=S.result;
   return true}
-function finish(S){const{me,op}=S;S.done=true;
-  S.result=op.hp<=0?'MK II WINS BY KO':me.hp<=0?S.o.n.toUpperCase()+' WINS BY KO':(op.hp<me.hp?'MK II WINS ON DAMAGE':op.hp>me.hp?S.o.n.toUpperCase()+' WINS ON DAMAGE':'DRAW');
-  $('verdict').textContent=S.result.charAt(0)+S.result.slice(1).toLowerCase()+'. Opponent armor: '+S.armorName+'. Mk II landed '+S.hits+' hits for '+Math.round(S.Etot)+' J total.';$('fight').textContent='Rematch'}
+function judges(S){const{me,op}=S,T=Math.max(1,S.t),pts=(b,o,hits)=>4*(100-o.hp)/100+3*b.agg/T+3*Math.min(1,hits/Math.max(1,S.hits+S.ohits));
+  return [pts(me,op,S.hits),pts(op,me,S.ohits)]}
+function finish(S){const{me,op}=S;S.done=true;const[jm,jo]=judges(S);S.jm=jm;S.jo=jo;
+  S.result=op.hp<=0?NMU+' WINS BY KO':me.hp<=0?S.o.n.toUpperCase()+' WINS BY KO':(jm>jo?NMU+' WINS ON A JUDGES DECISION':jo>jm?S.o.n.toUpperCase()+' WINS ON A JUDGES DECISION':'DRAW');
+  $('verdict').textContent=S.result.charAt(0)+S.result.slice(1).toLowerCase()+'. Opponent armor: '+S.armorName+'. '+NM+' landed '+S.hits+' hits for '+Math.round(S.Etot)+' J total'+(S.jm!==undefined&&op.hp>0&&me.hp>0?'. Judges: '+S.jm.toFixed(1)+' to '+S.jo.toFixed(1)+' of 10 (damage 4, aggression 3, control 3)':'')+'.';$('fight').textContent='Rematch'}
 function stats(S){const m=S||{hits:0,Etot:0,big:0,me:{hp:100},op:{hp:100},t:0};
-  $('fk').innerHTML='<div><b>'+m.hits+'</b><span>Mk II hits landed</span></div><div><b>'+Math.round(m.big)+' J</b><span>biggest hit</span></div>'+
-   '<div><b>'+Math.round(m.Etot)+' J</b><span>total delivered</span></div><div><b>'+Math.round(m.op.hp)+'% / '+Math.round(m.me.hp)+'%</b><span>opponent / Mk II health</span></div>'}
+  $('fk').innerHTML='<div><b>'+m.hits+'</b><span>'+NM+' hits landed</span></div><div><b>'+Math.round(m.big)+' J</b><span>biggest hit</span></div>'+
+   '<div><b>'+Math.round(m.Etot)+' J</b><span>total delivered</span></div><div><b>'+Math.round(m.op.hp)+'% / '+Math.round(m.me.hp)+'%</b><span>opponent / '+NM+' health</span></div>'}
 function start(){cancelAnimationFrame(raf);log.innerHTML='';sim=setup();seenEv=0;$('verdict').textContent='';$('fight').textContent='Restart';
-  event(sim,'Match start. Mk II spinning up ('+(sim.me.tau*2.303).toFixed(1)+' s to 90%).','');
+  event(sim,'Match start ('+Math.round(CLK/60)+' min). '+NM+' spinning up ('+(sim.me.tau*2.303).toFixed(1)+' s to 90%).','');
   let last=performance.now(),acc=0,endT=null;
-  (function loop(now){const dt=Math.min(0.05,(now-last)/1000)*(slow?0.25:1);last=now;acc+=dt;
+  (function loop(now){const dt=Math.min(0.05,(now-last)/1000)*(slow?0.25:F.speed);last=now;acc+=dt;
     while(acc>DT){step(sim,DT);acc-=DT}
     if(sim.over&&endT===null)endT=sim.t;
     if(endT!==null&&sim.t-endT>1.2&&!sim.done)finish(sim);
@@ -651,7 +668,7 @@ const lbl=()=>{$('armor-v').textContent=ARM[$('armor').value][0];$('skill-v').te
 $('armor').oninput=lbl;$('skill').oninput=lbl;$('opp').onchange=()=>{if(!sim||sim.done){sim=null;$('fbanner').hidden=true;draw(null)}};
 $('fight').onclick=start;$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow)};
 addEventListener('resize',()=>{if(!sim||sim.done)draw(sim)});
-window.MK2FIGHT={setup,step,DT};
+window.BOTFIGHT={setup,step,DT,judges};
 lbl();stats(null);(function boot(n){if(!draw(null)&&n<200)setTimeout(()=>boot(n+1),300)})(0);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('slow').click();
 })();
@@ -662,17 +679,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('slow').click();
   const RAMP=[[0,[44,62,158]],[.2,[31,162,201]],[.4,[76,194,106]],[.6,[242,212,60]],[.8,[232,83,42]],[1,[176,23,42]]];
   function ramp(x){x=Math.max(0,Math.min(1,x));for(let i=1;i<RAMP.length;i++)if(x<=RAMP[i][0]){const[a,ca]=RAMP[i-1],[b,cb]=RAMP[i],f=(x-a)/(b-a);return ca.map((c,j)=>(c+(cb[j]-c)*f)/255)}return RAMP[5][1].map(c=>c/255)}
   // distance (mm) from a point to the nearest hole edge in the bar
-  function holeDist(x,y){let d=Math.hypot(x,y)-4;
-    for(const a of [45,135,225,315]){const r=a*Math.PI/180;d=Math.min(d,Math.hypot(x-15*Math.cos(r),y-15*Math.sin(r))-2.65)}
-    for(const c of [42,-42]){const cx=Math.max(c-8,Math.min(c+8,x));d=Math.min(d,Math.hypot(x-cx,y)-6)}
+  const ST=window.BOT.stress;
+  function holeDist(x,y){let d=1e9;
+    for(const[hx,hy,hr]of ST.holes)d=Math.min(d,Math.hypot(x-hx,y-hy)-hr);
+    for(const[c,hl,hr]of ST.slots){const cx=Math.max(c-hl,Math.min(c+hl,x));d=Math.min(d,Math.hypot(x-cx,y)-hr)}
     return Math.max(0,d)}
   let on=false,orig=null,dirty=true;
-  function apply(){const bar=window.MK2BAR;if(!bar||!window.MK2)return false;
-    const m=window.MK2.current(),w=m.wf,R=229/2/1000,rho=7850,g=bar.geometry,pos=g.attributes.position;
+  function apply(){const bar=window.BOTBAR;if(!bar||!window.BOTLAB)return false;
+    const m=window.BOTLAB.current(),w=m.wf,R=ST.R/1000,rho=ST.rho,g=bar.geometry,pos=g.attributes.position,gv=ST.plane==='xz'?(i=>pos.getZ(i)):(i=>pos.getY(i));
     const sig=new Float32Array(pos.count);let max=0;
-    for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),r=Math.min(R,Math.hypot(x,y)/1000);
+    for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=gv(i),r=Math.min(R,Math.hypot(x,y)/1000);
       const base=rho*w*w*(R*R-r*r)/2/1e6;                 // MPa, rotating-bar tensile stress
-      const kt=1+2*Math.exp(-holeDist(x,y)/2.5);          // stress concentration at hole edges
+      const kt=1+2*Math.exp(-holeDist(x,y)/ST.kd);          // stress concentration at hole edges
       sig[i]=base*kt;if(sig[i]>max)max=sig[i]}
     const col=new Float32Array(pos.count*3);
     for(let i=0;i<pos.count;i++){const c=ramp(sig[i]/max);const l=c.map(v=>Math.pow(v,2.2));col.set(l,i*3)}
@@ -681,9 +699,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('slow').click();
     bar.material.vertexColors=true;bar.material.color.setRGB(1,1,1);bar.material.metalness=0.1;bar.material.needsUpdate=true;
     document.getElementById('s-rpm').textContent=Math.round(m.rpm).toLocaleString();
     document.getElementById('s-max').textContent=Math.round(max)+' MPa';document.getElementById('s-mid').textContent=Math.round(max/2);
-    document.getElementById('s-sf').textContent=(1250/max).toFixed(1)+'× (AR500 yield 1250 MPa)';return true}
-  function clear(){const bar=window.MK2BAR;if(!bar||!orig)return;bar.material.vertexColors=false;bar.material.color.copy(orig.c);bar.material.metalness=orig.m;bar.material.needsUpdate=true}
+    document.getElementById('s-sf').textContent=(ST.yield/max).toFixed(1)+'× ('+ST.yieldLabel+')';return true}
+  function clear(){const bar=window.BOTBAR;if(!bar||!orig)return;bar.material.vertexColors=false;bar.material.color.copy(orig.c);bar.material.metalness=orig.m;bar.material.needsUpdate=true}
   btn.onclick=()=>{on=!on;btn.setAttribute('aria-pressed',on);leg.hidden=!on;if(on){if(!apply())setTimeout(()=>on&&apply(),800)}else clear()};
-  const prev=window.MK2&&window.MK2.onchange;if(window.MK2)window.MK2.onchange=()=>{prev&&prev();if(on)apply()};
+  const prev=window.BOTLAB&&window.BOTLAB.onchange;if(window.BOTLAB)window.BOTLAB.onchange=()=>{prev&&prev();if(on)apply()};
 })();
 </script>

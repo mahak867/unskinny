@@ -73,3 +73,34 @@ def test_spinup_converges_to_no_load_speed():
 
 def test_energy_formula():
     assert models.kinetic_energy(2.0, 3.0) == pytest.approx(9.0)
+
+# ---------- Techfest Robowars 1.5 kg rule checks ----------
+def test_class_weight_limit():
+    assert RULES["weight_limit_g"] == 1500 and models.total_mass_g() <= RULES["weight_limit_g"] - 15
+
+def test_pack_voltage_under_cap():
+    assert models.summary()["pack_full_v"] <= RULES["max_voltage_v"]
+
+def test_brake_stops_weapon_well_inside_rule():
+    """Rules: a spinner must come to a full stop within 60 s. Mk III's active brake should do it in under 10 s."""
+    s = models.summary()
+    assert s["brake_stop_s"] < 10.0 < RULES["spin_down_max_s"]
+
+def test_brake_model_matches_numeric_integration():
+    I, w0 = models.weapon_inertia(), 1200.0
+    Tb = WEAPON_BRAKE_I / (WEAPON_KV * 2 * math.pi / 60); w, t, dt = w0, 0.0, 1e-4
+    while w > 0:
+        w -= (Tb + 2.0e-7 * w * w) / I * dt; t += dt
+    assert models.brake_stop_s(I, w0) == pytest.approx(t, rel=0.01)
+
+def test_safety_systems_declared():
+    for k in ("failsafe", "kill", "main_switch", "terminals", "weapon_lock"):
+        assert SAFETY.get(k)
+    assert "brake" in SAFETY["failsafe"]
+
+def test_twin_wedgelets_reach_floor(solids):
+    f = build.fork()
+    assert len(f) == 2
+    for w in f:
+        bb = w.val().BoundingBox()
+        assert -WHEEL_D / 2 < bb.zmin < -WHEEL_D / 2 + 3

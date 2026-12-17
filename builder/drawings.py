@@ -44,7 +44,7 @@ def title_block(fig, part, no, material, thk, qty, process, notes):
     tb.add_patch(Rectangle((.01, .05), .98, .45, fill=False, lw=.6, color=INK, transform=tb.transAxes))
     tb.text(.015, .42, "PROCESS: " + process, fontsize=7.5, transform=tb.transAxes, va="top")
     tb.text(.015, .26, "NOTES: " + notes, fontsize=7, transform=tb.transAxes, va="top", wrap=True)
-    tb.text(.985, .1, f"UNSKINNY MK II · REV A · {datetime.date.today():%Y-%m-%d} · Drawn: Mahak · Master geometry: STEP/DXF in out/",
+    tb.text(.985, .1, f"UNSKINNY MK III · REV A · {datetime.date.today():%Y-%m-%d} · Drawn: Mahak · Master geometry: STEP/DXF in out/",
             fontsize=6.5, ha="right", transform=tb.transAxes, color="#444")
 
 def sheet(name):
@@ -77,10 +77,10 @@ def bar_drawing(s):
     hdim(ax, 0, 42, -W/2 - 8, "42")
     ax.text(-L/2, -W/2 - 48, "Direction of rotation: counter-clockwise viewed from top. Leading edges = chamfered corners.", fontsize=8)
     ax.set_xlim(-L/2 - 40, L/2 + 30); ax.set_ylim(-W/2 - 60, W/2 + 60)
-    title_block(fig, "Weapon bar", "UMK2-001", "AR500 (or S7 tool steel)", f"{BAR_T} mm", "2 (1 spare)",
-                "Waterjet or laser from bar.dxf. Grind 30° bevel on impact faces. Static + dynamic balance to < 0.5 g·mm.",
-                "General tol ±0.2; bolt holes +0.1/-0; bore concentric to PCD within 0.05. Break all edges 0.3. Mass 304 g ± 5 g.")
-    save(fig, "UMK2-001_weapon_bar")
+    title_block(fig, "Weapon bar", "UMK3-001", BAR_MATERIAL, f"{BAR_T} mm", "2 (1 spare)",
+                "Waterjet or laser from bar.dxf. Harden and temper to 54-56 HRC, then grind 30° bevel on impact faces. Static + dynamic balance to < 0.5 g·mm.",
+                "General tol ±0.2; bolt holes +0.1/-0; bore concentric to PCD within 0.05. Break all edges 0.3. Mass " + f"{s['bar'].val().Volume() * RHO['steel'] / 1000:.0f}" + " g ± 5 g.")
+    save(fig, "UMK3-001_weapon_bar")
 
 def plate_drawing(s, top):
     fig, ax = sheet("plate")
@@ -104,10 +104,10 @@ def plate_drawing(s, top):
     ax.annotate("4× lightening pocket 32 × 22 THRU", (-215, -30), (-250, -PLATE_HALF_W - 22), fontsize=8, color=DIM, arrowprops=dict(arrowstyle="-", color=DIM, lw=.6))
     ax.set_xlim(PLATE_REAR_X - 40, PLATE_FRONT_X + 40); ax.set_ylim(-PLATE_HALF_W - 60, PLATE_HALF_W + 60)
     name = "Top plate" if top else "Bottom plate"
-    title_block(fig, name, "UMK2-002" if top else "UMK2-003", "Ti-6Al-4V (grade 5)", f"{PLATE_T} mm", "1 (+1 spare)",
+    title_block(fig, name, "UMK3-002" if top else "UMK3-003", "Ti-6Al-4V (grade 5)", f"{PLATE_T} mm", "1 (+1 spare)",
                 "Laser or waterjet from " + ("top" if top else "bottom") + "_plate.dxf. Deburr. Motor holes reamed for location.",
                 "Tol ±0.15; corner radii R6; motor PCD true position Ø0.1 to datum A. Bottom plate also carries the fork (drill 2× Ø3.4 per fork drawing).")
-    save(fig, "UMK2-002_top_plate" if top else "UMK2-003_bottom_plate")
+    save(fig, "UMK3-002_top_plate" if top else "UMK3-003_bottom_plate")
 
 def frame_drawing(s):
     fig, ax = sheet("frame")
@@ -124,25 +124,25 @@ def frame_drawing(s):
                 arrowprops=dict(arrowstyle="-", color=DIM, lw=.6))
     ax.text(L0, -PLATE_HALF_W - 62, f"Height {PLATE_GAP:.0f} mm (between plates). x positions measured from weapon axis (datum A).", fontsize=8)
     ax.set_xlim(L0 - 40, -60); ax.set_ylim(-PLATE_HALF_W - 70, PLATE_HALF_W + 60)
-    title_block(fig, "Frame (rear pod)", "UMK2-004", "TPU 95A", f"{PLATE_GAP:.0f} mm tall", "1 (+1 spare)",
+    title_block(fig, "Frame (rear pod)", "UMK3-004", "TPU 95A", f"{PLATE_GAP:.0f} mm tall", "1 (+1 spare)",
                 "FDM print from frame.stl/frame.step: 0.2 mm layers, 5 walls, 45% gyroid, 0.4 nozzle, 230 °C, slow (30 mm/s).",
                 "Install 12× M3 heat-set inserts (6 top, 6 bottom) at plate hole positions. Print flat. Check bores with a drive motor before final assembly.")
-    save(fig, "UMK2-004_frame")
+    save(fig, "UMK3-004_frame")
 
 def fork_drawing(s):
     fig, ax = sheet("fork")
     ax.plot([0, 70], [0, 0], color=INK, lw=1.2)  # flat developed length
-    ax.plot([0, 0, 70, 70, 0], [0, 44, 44, 0, 0], color=INK, lw=1.2)
-    ax.plot([10, 10], [0, 44], color=DIM, lw=.8, ls="--")
-    for y in (12, 32): ax.add_patch(plt.Circle((5, y), 1.7, fill=False, color=INK, lw=1))
-    hdim(ax, 0, 70, 52, "70 (developed)"); vdim(ax, -8, 0, 44, "44")
-    ax.annotate("Bend line, bend down ≈ 9.5°, R ≥ 3t", (10, 22), (25, 60), fontsize=8, color=DIM, arrowprops=dict(arrowstyle="-", color=DIM, lw=.6))
-    ax.annotate("2× Ø3.4 (M3 to bottom plate)", (5, 12), (20, -15), fontsize=8, color=DIM, arrowprops=dict(arrowstyle="-", color=DIM, lw=.6))
+    ax.plot([0, 0, 70, 70, 0], [0, FORK_W, FORK_W, 0, 0], color=INK, lw=1.2)
+    ax.plot([10, 10], [0, FORK_W], color=DIM, lw=.8, ls="--")
+    for y in (FORK_W * .27, FORK_W * .73): ax.add_patch(plt.Circle((5, y), 1.7, fill=False, color=INK, lw=1))
+    hdim(ax, 0, 70, 52, "70 (developed)"); vdim(ax, -8, 0, FORK_W, f"{FORK_W:.0f}")
+    ax.annotate("Bend line, bend down ≈ 9.5°, R ≥ 3t", (10, FORK_W / 2), (25, 60), fontsize=8, color=DIM, arrowprops=dict(arrowstyle="-", color=DIM, lw=.6))
+    ax.annotate("2× Ø3.4 (M3 to bottom plate)", (5, FORK_W * .27), (20, -15), fontsize=8, color=DIM, arrowprops=dict(arrowstyle="-", color=DIM, lw=.6))
     ax.text(0, -30, "Tip must sit 0.5–1.0 mm above the floor with wheels loaded. Sharpen leading edge to 30°.", fontsize=8)
     ax.set_xlim(-25, 110); ax.set_ylim(-40, 75)
-    title_block(fig, "Front fork (wedgelet)", "UMK2-005", "Ti-6Al-4V (or hardened spring steel)", f"{FORK_T} mm", "1 (+2 spares)",
-                "Laser cut flat, bend on brake.", "Fit-check height on a flat surface; shim with washers if needed.")
-    save(fig, "UMK2-005_fork")
+    title_block(fig, "Front wedgelet (twin)", "UMK3-005", "Ti-6Al-4V (or hardened spring steel)", f"{FORK_T} mm", "2 (+2 spares)",
+                "Laser cut flat, bend on brake.", f"Two identical wedgelets, centred at y = {FORK_Y[0]:+.0f} and {FORK_Y[1]:+.0f} mm. Fit-check height on a flat surface; shim with washers if needed.")
+    save(fig, "UMK3-005_fork")
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
