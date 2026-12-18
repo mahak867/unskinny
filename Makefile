@@ -34,4 +34,21 @@ h60-builder:
 	cd h60/builder && python3 -c "import weasyprint; weasyprint.HTML('pack.html', base_url='.').write_pdf('Unskinny_H60_Builder_Package.pdf')"
 clean:
 	rm -rf out/*
-.PHONY: all cad visual sim test renders page builder clean h60 h60-cad h60-sim h60-test h60-renders h60-page h60-builder
+d60: d60-cad d60-sim d60-test
+d60-cad:
+	python3 d60/cad/build.py && python3 d60/cad/visual.py
+d60-sim:
+	python3 d60/sim/plots.py
+d60-test:
+	python3 -m pytest -q d60/tests
+d60-renders:
+	python3 tools/render_vtk.py d60
+d60-page:
+	python3 site/make_page.py d60/site/page.py
+	python3 tools/build_standalone.py $(THREE) d60 d60/unskinny-d60.html docs/d60/index.html
+d60-builder:
+	python3 d60/builder/drawings.py && python3 d60/builder/wiring.py && python3 d60/builder/assembly.py
+	cd d60/builder && python3 -c "import weasyprint; weasyprint.HTML('pack.html', base_url='.').write_pdf('Unskinny_D60_Builder_Package.pdf')"
+clean:
+	rm -rf out/*
+.PHONY: all cad visual sim test renders page builder clean h60 h60-cad h60-sim h60-test h60-renders h60-page h60-builder d60 d60-cad d60-sim d60-test d60-renders d60-page d60-builder

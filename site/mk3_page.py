@@ -133,7 +133,7 @@ def config():
     return {"out": "showcase/index.html", "bot": bot, "TITLE": "Unskinny Mk III",
             "EYEBROW": "Robowars 1.5 kg class · horizontal bar spinner · parametric CAD + simulation + automated rule checks",
             "INTRO": f"Unskinny upgraded for the Techfest IIT Bombay International Robowars 1.5 kg class: an S7 tool-steel bar on a direct-drive brushless hub motor, {s['weapon_energy_J']:,} J at {s['weapon_rpm']:,} rpm, with an active brake and failsafe. One parameter file drives the CadQuery model, the physics simulation and an 18-check test suite. Drag to orbit the model, scroll to zoom.",
-            "HEADER_EXTRA": '<p style="font-size:.9rem">Heavyweight sibling: <a href="h60/" style="color:var(--accent)">Unskinny H60, 60 kg vertical spinner</a></p>',
+            "HEADER_EXTRA": '<p style="font-size:.9rem">Heavyweight sibling: <a href="d60/" style="color:var(--accent)">Unskinny D60, 60 kg drum on a powered arm</a></p>',
             "VIEW_NOTE": f"Spin-up follows the simulated curve: 90% speed in {s['spinup_90pct_s']} s.",
             "FIGHT_INTRO": f"A real-time physics match in 3D under Techfest rules: a {RULES['arena_m']} m (12 ft) arena, a 3 minute match (the clock runs 4× real time) and a judges' decision on damage, aggression and control if nobody is knocked out. It uses the weapon energy, spin-up and mass from the design lab. Both robots drive with traction limits and an AI driver. Hits depend on tooth bite and contact angle, carry recoil and drain the weapon, which then spins back up. It's a simplified model: use it to compare designs, not to predict a real fight.",
             "OPP_OPTIONS": "".join(f'<option value="{k}"{" selected" if sel else ""}>{t}</option>' for k, t, sel in opts),
