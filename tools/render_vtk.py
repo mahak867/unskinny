@@ -109,6 +109,7 @@ def spin(actors, bot, angle):
     ax = {"x": (1, 0, 0), "y": (0, 1, 0), "z": (0, 0, 1)}[bot["axis"]]
     for pid, a in actors.items():
         if bot["spin"].get(pid):
+            if bot.get("spinC"): a.SetOrigin(*bot["spinC"])   # spin about the weapon axis, not the model origin
             a.SetOrientation(0, 0, 0); a.RotateWXYZ(math.degrees(angle) * bot.get("axisSign", 1), *ax)
 
 def shot(ren, win, cam, pos, tgt, path, size=None, zoom=1.0):

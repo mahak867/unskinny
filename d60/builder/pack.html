@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Unskinny D60 Builder Package</title>
+<style>
+@page{size:A4;margin:14mm 12mm}
+@page land{size:A4 landscape;margin:8mm 10mm}
+.sheet{page:land}
+.box{break-inside:avoid}
+body{font:10.5pt/1.45 "Inter","Helvetica Neue",Arial,sans-serif;color:#15191b;margin:0}
+h1{font-size:26pt;margin:0 0 4px} h2{font-size:15pt;margin:22px 0 8px;border-bottom:2px solid #c2410c;padding-bottom:3px;break-after:avoid}
+h3{font-size:11.5pt;margin:14px 0 6px;break-after:avoid}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0 10px;break-inside:auto}
+th,td{border:1px solid #c9cfcc;padding:4px 6px;text-align:left;vertical-align:top} th{background:#eef1ef;font-weight:600}
+tr{break-inside:avoid} td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet{break-before:page;text-align:center} .sheet img{width:100%;max-height:178mm;object-fit:contain}
+.cover img{width:100%;margin:8px 0} .meta{color:#555} .tag{display:inline-block;font:600 8pt monospace;border:1px solid;padding:0 5px;margin-right:4px}
+.p1{color:#b3261e}.p2{color:#b7791f}.p3{color:#2f7d4f}
+.box{border:1px solid #c9cfcc;background:#f7f8f7;padding:8px 10px;margin:8px 0} .warn{border-color:#b3261e;background:#fdecea}
+ol li,ul li{margin-bottom:3px} .cols{columns:2;column-gap:18px}
+code{font-family:"IBM Plex Mono",monospace;font-size:9pt;background:#eef1ef;padding:0 3px}
+.chk li{list-style:none;margin-left:-18px} .chk li::before{content:"☐  "}
+</style></head><body>
+
+<section class="cover">
+<section class="cover">
+<div class="meta">BUILDER PACKAGE · REV A · DECEMBER 2026</div>
+<h1>Unskinny D60</h1>
+<p><b>60 kg heavyweight (Techfest IIT Bombay International Robowars) · wide drum on a powered arm · invertible</b><br>Designer: Mahak · github.com/mahak867/unskinny · lightweight sister: Unskinny Mk III · replaces Unskinny H60</p>
+<img src="../out/render_iso.png" alt="">
+<table><tr><th>Mass</th><td>57,565 g (limit 60,000 g, 2,435 g margin)</td><th>Weapon</th><td>Ø140 S7 drum, 260 mm wide in two halves, 4 teeth, 12.66 kg</td></tr>
+<tr><th>Weapon speed / energy</th><td>7,753 rpm / 18,173 J (70 m/s teeth)</td><th>Spin-up to 90% / brake stop</th><td>3.78 s / 8.6 s</td></tr>
+<tr><th>Arm</th><td>2× gearmotors 196:1, 437 N·m, lifts 156 kg at the drum, 0–60°</td><th>Power</th><td>2× 6S 6000 mAh in series = 12S, 50.4 V full (limit 72 V)</td></tr>
+<tr><th>Drive</th><td>4× brushless gearmotors 10:1, Ø180 wheels, 5.12 m/s, 8.8 m/s²</td><th>Footprint</th><td>940 × 560 × 180 mm, drives both ways up</td></tr></table>
+<div class="box"><b>What's in this package:</b> why a drum on an arm (§1), files list (§2), bought parts (§3), made parts (§4), fasteners and torques (§5), part drawings (§6), wiring (§7), assembly (§8), radio and speed-controller setup (§9), testing (§10), spares and tools (§11), safety (§12).<br>
+<b>Which file wins:</b> where a dimension on a drawing and the STEP/DXF files disagree, the STEP/DXF files are correct.</div>
+</section>
+
+<section style="break-before:page">
+<h2>1 · Why a drum on an arm, and what's next</h2>
+<p>D60 replaces H60 as the team's heavyweight. Mk III stays the lightweight (1.5 kg, horizontal bar). D60 takes the wide, low drum that makes Minotaur-style robots hit so hard, and fixes the three things that beat them.</p>
+<table>
+<tr><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>Wide and low hits everything.</b></td><td>A 260 mm drum 4 mm off the floor meets the opponent across its whole front, so there is no gap to slip past. 18.2 kJ at 7,753 rpm, 15.5 mm bite at 4 m/s.</td></tr>
+<tr><td><b>Fix 1: the arm steers the hit.</b></td><td>Hammer saws and flippers beat fixed drums by going over or under them. D60's two arm gearmotors raise the drum up to 60° to hit high, and pin or lift an opponent (156 kg at the drum).</td></tr>
+<tr><td><b>Fix 2: it rights itself without the drum.</b></td><td>Fixed drums self-right only by spinning. D60 is invertible: nothing stands above the wheels, and the arm alone gives 437 N·m against 89 N·m needed to roll back over.</td></tr>
+<tr><td><b>Fix 3: stronger where drums break.</b></td><td>Dead shaft with bearings inside the drum, belt on the arm away from hits, Hardox bulkhead and rear wall, batteries foam-mounted behind the hatch.</td></tr>
+<tr><td><b>The trade-off, honestly.</b></td><td>The drum is a 0.055 kg·m² gyroscope. Turning at 4 rad/s puts 1.32× the robot's weight on one side; the flat-turn limit is 3.04 rad/s. The arm and its stops take every hit, so check them after each fight.</td></tr>
+</table>
+<h3>Upgrades to consider</h3>
+<table><tr><th>Priority</th><th>Upgrade</th><th>Why</th></tr>
+<tr><td><span class="tag p1">P1</span></td><td><b>Weigh every bought part</b> and update <code>BOUGHT</code> in <code>params.py</code>.</td><td>The 2,435 g margin depends on estimated masses for the motors, ESCs and wiring.</td></tr>
+<tr><td><span class="tag p2">P2</span></td><td><b>Bolt-on hardened teeth.</b></td><td>Swap teeth between fights instead of a whole drum half.</td></tr>
+<tr><td><span class="tag p2">P2</span></td><td><b>Arm position sensor</b> (magnetic encoder on the pivot).</td><td>Lets the transmitter hold the drum at a set height.</td></tr>
+<tr><td><span class="tag p3">P3</span></td><td><b>ELRS telemetry</b> for weapon rpm and pack voltage.</td><td>Checks the real rpm against the model and catches voltage sag.</td></tr></table>
+<div class="box">Update <code>d60/params.py</code> after each change and run <code>make d60</code>. The CAD, simulations and 27 design checks re-run and flag any clash, weight or rules problem.</div>
+</section>
+
+<section style="break-before:page">
+<h2>2 · Files list</h2>
+<table><tr><th>File</th><th>Use</th></tr>
+<tr><td><code>d60/out/unskinny_d60_assembly.step</code></td><td>Full assembly, opens in any CAD program</td></tr>
+<tr><td><code>d60/out/arm_l.dxf</code>, <code>cheek_l.dxf</code>, <code>top_plate.dxf</code>, <code>base_plate.dxf</code></td><td>Waterjet or laser cut files (mm, 1:1)</td></tr>
+<tr><td><code>d60/out/*.step</code></td><td>3D models of each made part, including the drum</td></tr>
+<tr><td><code>d60/builder/drawings/UD60-00x_*.svg/png</code></td><td>Dimensioned part drawings (also in §6)</td></tr>
+<tr><td><code>d60/builder/drawings/UD60-E01_wiring.svg</code></td><td>Wiring diagram (§7)</td></tr>
+<tr><td><code>d60/builder/drawings/UD60-A01_exploded_assembly.png</code></td><td>Exploded assembly with numbered parts (§8)</td></tr>
+<tr><td><code>d60/unskinny-d60.html</code></td><td>Interactive 3D model, weapon lab and fight simulator, works offline</td></tr></table>
+
+<h2>3 · Bought parts</h2>
+<table><tr><th>Item</th><th>Qty</th><th>Part</th><th>Spec to match</th><th class="n">g (budget)</th></tr>
+<tr><td>13</td><td>1 (+1)</td><td>Weapon motor, 80100 outrunner, ~150 kV</td><td>12S rated, 33T HTD 8M pulley; mounts on the arm</td><td class="n">2,050</td></tr>
+<tr><td>17</td><td>1 (+1)</td><td>Weapon ESC, 300 A</td><td>12S, current limit, active brake, ramp</td><td class="n">420</td></tr>
+<tr><td>19</td><td>4 (+1)</td><td>Drive gearmotor, brushless ~170 kV, 10:1</td><td>12S rated, keyed output for the wheel hub</td><td class="n">4,600</td></tr>
+<tr><td>18</td><td>2 (+1)</td><td>Dual drive ESC</td><td>brushless, reversing, 12S, 60 A per channel, 5 V BEC</td><td class="n">360</td></tr>
+<tr><td>20</td><td>4 (+2)</td><td>Wheel Ø180 × 50 + hub</td><td>urethane or foam-filled; stands proud top and bottom</td><td class="n">1,920</td></tr>
+<tr><td>16</td><td>2 (+2)</td><td>LiPo 6S 6000 mAh</td><td>XT90-S, foam tray behind the hatch</td><td class="n">1,800</td></tr>
+<tr><td>11, 12</td><td>1 set</td><td>HTD 8M belt 24 mm + 25T drum pulley</td><td>33/25 ratio, both pulleys keyed</td><td class="n">400</td></tr>
+<tr><td>9</td><td>4 (+2)</td><td>6206-2RS bearings + collars</td><td>30 mm bore, 62 mm OD, in the drum hubs</td><td class="n">640</td></tr>
+<tr><td>21</td><td>2 (+1)</td><td>Arm gearmotor, ~270 kV, 196:1</td><td>12S, ≥ 220 N·m each at the pivot</td><td class="n">2,300</td></tr>
+<tr><td>—</td><td>1</td><td>2 receivers, E-stop contactor, main link</td><td>ELRS; contactor ≥ 200 A continuous</td><td class="n">320</td></tr>
+<tr><td>—</td><td>1 set</td><td>Wire and connectors</td><td>8 AWG bus, 8 AWG weapon phases, 12 AWG drive phases, XT90-S, bullets, heat-shrink</td><td class="n">1,100</td></tr>
+<tr><td>—</td><td>1 set</td><td>Fasteners</td><td>see §5</td><td class="n">1,500</td></tr></table>
+
+<h2>4 · Made parts</h2>
+<table><tr><th>DWG</th><th>Part</th><th>Material</th><th>Process</th><th>Qty</th><th class="n">g</th></tr>
+<tr><td>UD60-001</td><td>Drum half (×2, clocked 90°)</td><td>S7 tool steel, 54–56 HRC</td><td>Turn → mill teeth → harden → grind → balance</td><td>2 + 1</td><td class="n">12,663 both</td></tr>
+<tr><td>UD60-002</td><td>Weapon arm (L/R)</td><td>7075-T6, 20 mm</td><td>CNC mill, bore both together</td><td>2 + 1</td><td class="n">613 ea</td></tr>
+<tr><td>UD60-003</td><td>Pivot cheek (L/R)</td><td>7075-T6, 20 mm</td><td>CNC mill, line-ream after fitting</td><td>2</td><td class="n">414 ea</td></tr>
+<tr><td>UD60-004</td><td>Top plate + hatch</td><td>Ti-6Al-4V, 2.5 mm</td><td>Laser/waterjet → deburr</td><td>1 + 1</td><td class="n">3,380</td></tr>
+<tr><td>UD60-005</td><td>Base plate</td><td>7075-T6, 4 mm</td><td>Waterjet → drill → countersink</td><td>1</td><td class="n">3,452</td></tr>
+<tr><td>UD60-006</td><td>Wedgelet</td><td>Hardox 500, 10 mm</td><td>Laser → brake bend</td><td>2 + 2</td><td class="n">853 ea</td></tr>
+<tr><td>—</td><td>Front bulkhead / rear wall</td><td>Hardox 500, 8 mm</td><td>Laser → drill</td><td>1 + 1</td><td class="n">3,903 / 5,047</td></tr>
+<tr><td>—</td><td>Side rails</td><td>7075-T6, 8 mm</td><td>Waterjet → tap</td><td>1 set</td><td class="n">3,843</td></tr>
+<tr><td>—</td><td>Drum hubs, dead shaft, pivot shaft, motor cradle</td><td>7075 / 4140 steel</td><td>Turn, mill</td><td>1 set</td><td class="n">3,946</td></tr></table>
+
+<h2>5 · Fasteners and torques</h2>
+<table><tr><th>Fastener</th><th>Qty</th><th>Joins</th><th>Torque</th><th>Threadlocker</th></tr>
+<tr><td>M12 dead-shaft nuts, grade 10 + washers</td><td>2 (+2)</td><td>Dead shaft through both arms</td><td>80 N·m</td><td>Loctite 243</td></tr>
+<tr><td>M8 socket head, grade 12.9</td><td>12 + 6</td><td>Cheeks through the bulkhead; wedgelets to bulkhead</td><td>25 N·m</td><td>Loctite 243</td></tr>
+<tr><td>M6 socket head, grade 10.9</td><td>20</td><td>Drive gearmotors, weapon motor to cradle, drum hubs</td><td>10 N·m</td><td>Loctite 243</td></tr>
+<tr><td>M5 countersunk, grade 10.9</td><td>~56</td><td>Base and top plates to the rails, 60 mm pitch</td><td>6 N·m</td><td>Loctite 243</td></tr>
+<tr><td>M12 weapon lock pin</td><td>1</td><td>Through both arm plates and a drum hub, for transport</td><td>hand</td><td>—</td></tr></table>
+<h2>6 · Part drawings</h2><p>The next 6 landscape sheets: UD60-001 drum, UD60-002 arm, UD60-003 pivot cheek, UD60-004 top plate, UD60-005 base plate, UD60-006 wedgelet.</p>
+</section>
+<section class="sheet"><img src="drawings/UD60-001_drum.png" alt=""></section>
+<section class="sheet"><img src="drawings/UD60-002_arm.png" alt=""></section>
+<section class="sheet"><img src="drawings/UD60-003_cheek.png" alt=""></section>
+<section class="sheet"><img src="drawings/UD60-004_top_plate.png" alt=""></section>
+<section class="sheet"><img src="drawings/UD60-005_base_plate.png" alt=""></section>
+<section class="sheet"><img src="drawings/UD60-006_wedgelet.png" alt=""></section>
+
+<section class="sheet"><h2 style="text-align:left">7 · Wiring</h2><img src="drawings/UD60-E01_wiring.png" alt="" style="max-height:170mm"></section>
+<section style="break-before:page">
+<h3>Wire list</h3>
+<table><tr><th>From</th><th>To</th><th>Wire</th><th>Connector</th></tr>
+<tr><td>Pack A − / Pack B +</td><td>each other (series link)</td><td>8 AWG silicone</td><td>XT90-S</td></tr>
+<tr><td>Pack A + / Pack B −</td><td>Main link / GND bus</td><td>8 AWG</td><td>XT90-S</td></tr>
+<tr><td>Main link</td><td>E-stop contactor → + bus</td><td>8 AWG</td><td>ring terminals, covered</td></tr>
+<tr><td>+ bus / GND bus</td><td>Weapon ESC, both drive ESCs, arm ESC</td><td>8 / 10 / 10 / 12 AWG</td><td>solder splice, heat-shrink</td></tr>
+<tr><td>Weapon ESC A/B/C</td><td>80100 motor on the arm</td><td>3 × 8 AWG, looped through the pivot with slack for 60°</td><td>8 mm bullets</td></tr>
+<tr><td>Drive ESCs</td><td>4 drive gearmotors</td><td>12 × 12 AWG</td><td>5.5 mm bullets</td></tr>
+<tr><td>Arm ESC</td><td>2 arm gearmotors</td><td>6 × 12 AWG</td><td>5.5 mm bullets</td></tr>
+<tr><td>Receiver 1 CH1–CH4</td><td>Drive ESCs, weapon ESC, arm ESC</td><td>26 AWG servo</td><td>3-pin</td></tr>
+<tr><td>Receiver 2 CH1</td><td>Contactor coil driver</td><td>22 AWG</td><td>3-pin</td></tr></table>
+<h3>Receiver channels</h3>
+<table><tr><th>Channel</th><th>Function</th><th>Transmitter setting</th></tr>
+<tr><td>RX1 CH1 / CH2</td><td>Left / right drive</td><td>Arcade mix on the transmitter; invert both when upside down (switch)</td></tr>
+<tr><td>RX1 CH3</td><td>Weapon</td><td>On a slider; low = off; never on a sprung stick</td></tr>
+<tr><td>RX1 CH4</td><td>Arm up / down</td><td>Sprung stick, centre = stop</td></tr>
+<tr><td>RX2 CH1</td><td>Kill (E-stop)</td><td>Own bind on a second model; failsafe = kill</td></tr></table>
+</section>
+
+<section class="sheet"><h2 style="text-align:left">8 · Assembly</h2><img src="drawings/UD60-A01_exploded_assembly.png" alt="" style="max-height:170mm"></section>
+<section style="break-before:page">
+<ol>
+<li><b>Frame (5, 6, 7, 23):</b> bolt the rails, Hardox bulkhead and rear wall to the base plate (M5, 6 N·m). Check the frame sits flat within 0.5 mm.</li>
+<li><b>Drive (19, 20):</b> fit the four gearmotors (M6, 10 N·m) and the wheels. Check each wheel stands proud of both plates.</li>
+<li><b>Wedgelets (8):</b> bolt both to the bulkhead (M8, 25 N·m). On a flat floor, shim so each tip sits 1 mm above it.</li>
+<li><b>Electronics (16, 17, 18):</b> wire per §7, heat-shrink every joint, foam-mount the ESCs and packs, fit both receivers with antennas away from the phase wires.</li>
+<li><b>Cheeks (22):</b> bolt both through the bulkhead (M8, 25 N·m), then line-ream the pivot bores together.</li>
+<li><b>Pivot and arm drive (15, 21):</b> fit the arm gearmotors, slide the pivot shaft through the cheeks and arm gear.</li>
+<li><b>Arms and cradle (2, 14):</b> key both arms to the pivot shaft and bolt the motor cradle between them. Check both arms rest on the lower stops with &lt; 1.5 mm gap.</li>
+<li><b>Drum (9, 1, 10):</b> press hubs and bearings into both drum halves, fit the pulley between them, slide the dead shaft through arms and drum, nuts at 80 N·m. Fit the M12 weapon lock pin now and keep it in for everything that follows.</li>
+<li><b>Belt drive (13, 11, 12):</b> mount the motor on the cradle, fit the pulleys and belt, tension to 3 mm deflection at 30 N.</li>
+<li><b>Top plate and hatch (3, 4).</b> Swing the arm 0–60° by hand: nothing may touch.</li>
+<li><b>Weigh it.</b> It must be ≤ 60,000 g ready to fight. Record the actual weight of every bought part in <code>params.py</code>.</li>
+</ol>
+</section>
+
+<section style="break-before:page">
+<h2>9 · Radio and speed-controller setup</h2>
+<ol>
+<li>Bind receiver 1 and receiver 2 to separate models. Receiver 1 failsafe: drive and arm stop, weapon ESC <b>actively brakes</b>. Receiver 2 failsafe: contactor opens.</li>
+<li><b>Weapon ESC:</b> direction so the teeth at the front move <b>up</b> (see UD60-001); current limit 260 A; ramp-up about 3 s; brake on stop ON at about 90 A; low-voltage cutoff OFF for matches.</li>
+<li>Calibrate the weapon ESC throttle range to the transmitter.</li>
+<li><b>Drive ESCs:</b> reversing mode ON, 60 A per channel. Check left and right directions and the mix. Swap two phase wires to reverse a motor.</li>
+<li><b>Arm ESC:</b> current limit 45 A per motor so the arm stalls safely on the stops; set travel so it stops at 60°.</li>
+<li><b>Failsafe test:</b> with the belt off, run the weapon and switch transmitter 1 off. Drive and arm must stop within 1 s and the weapon must brake. Repeat with the kill switch on transmitter 2: the contactor must open.</li>
+<li><b>Brake test:</b> with the drum fitted and the robot in a test box, spin to full speed and cut the throttle. It must stop in under 60 s (rule). The model gives 8.6 s.</li>
+</ol>
+
+<h2>10 · Testing and quality checks</h2>
+<table><tr><th>Test</th><th>Pass condition</th><th>Expected (simulated)</th></tr>
+<tr><td>Weight</td><td>≤ 60,000 g</td><td>57,565 g</td></tr>
+<tr><td>Drum balance</td><td>No visible wobble at 20% throttle</td><td>CoM on the axis</td></tr>
+<tr><td>Failsafe and kill</td><td>Drive and arm stop &lt; 1 s, weapon brakes, contactor opens</td><td>—</td></tr>
+<tr><td>Weapon brake stop</td><td>&lt; 60 s (rule)</td><td>8.6 s</td></tr>
+<tr><td>Spin-up (test box)</td><td>90% speed in &lt; 4 s</td><td>3.78 s</td></tr>
+<tr><td>Weapon rpm</td><td>≥ 7,000 rpm</td><td>7,753 rpm</td></tr>
+<tr><td>Drive speed</td><td>≥ 4 m/s over 5 m</td><td>5.12 m/s</td></tr>
+<tr><td>Self-righting</td><td>Back on its wheels from upside down with the drum stopped, &lt; 5 s</td><td>437 N·m vs 89 N·m needed (also drives inverted)</td></tr>
+<tr><td>Arm lift</td><td>Lifts a 60 kg dummy at the drum</td><td>156 kg</td></tr>
+<tr><td>3-minute run</td><td>ESCs and motors &lt; 80 °C, packs &gt; 3.6 V/cell at rest</td><td>164.7 of 213.1 Wh used</td></tr></table>
+<h3>Before every match</h3>
+<ul class="chk cols">
+<li>Both packs charged and balanced</li><li>Dead-shaft nuts at 80 N·m, teeth not cracked</li><li>Belt tension</li><li>Wedgelets 1 mm off the floor</li>
+<li>Failsafe and kill tested</li><li>Main link reachable, out</li><li>Weapon lock pin in until the arena</li><li>Arm moves freely 0–60°, stops intact</li></ul>
+
+<h2>11 · Spares and tools</h2>
+<div class="cols"><b>Spares:</b> drum half ×1, arm ×1, wedgelets ×2, top plate and hatch, belt ×2, bearings ×2, weapon ESC, drive ESC, arm gearmotor ×1, drive gearmotor ×1, wheels ×2, packs ×2, full screw set.<br><br>
+<b>Tools:</b> hex keys 3–14 mm, torque wrench (5–100 N·m), Loctite 243, 100 W soldering iron, heat gun, multimeter, balance charger and fireproof bag, platform scale (10 g), tachometer, belt tension gauge, lifting strap for the 60 kg robot.</div>
+
+<h2>12 · Safety</h2>
+<div class="box warn"><b>This robot stores about 18 kJ in a 12.7 kg steel drum with teeth moving at 70 m/s.</b> That is enough to kill. Only spin the weapon inside a closed test box or the arena. Keep the M12 weapon lock pin in whenever the robot is outside the arena. Remove the main link whenever it is carried or worked on. Keep hands clear of the arm and cheeks: the arm gearmotors can crush. Lift it with two people or a strap. Charge LiPos in a fireproof bag and never leave them unattended. Follow the Robowars safety rules (radio failsafe, kill switch, accessible main switch, covered terminals, weapon lock, brake within 60 s) and pass the tech inspection.</div>
+</section>
+</body></html>

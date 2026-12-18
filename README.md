@@ -1,6 +1,6 @@
 # Unskinny Mk III
 
-**A 1.5 kg horizontal bar spinner built to the Techfest IIT Bombay International Robowars rules: designed in code, simulated and checked automatically.** Unskinny is the team's lightweight. The heavyweight partner, [Unskinny H60](#unskinny-h60-heavyweight), is a 60 kg vertical spinner in [`h60/`](h60).
+**A 1.5 kg horizontal bar spinner built to the Techfest IIT Bombay International Robowars rules: designed in code, simulated and checked automatically.** Unskinny is the team's lightweight. The heavyweight partner, [Unskinny D60](#unskinny-d60-heavyweight), is a 60 kg wide drum on a powered arm in [`d60/`](d60). It replaces the earlier H60 vertical spinner, kept in [`h60/`](h60).
 
 **Live demo (with the 3D fight arena):** https://raw.githack.com/mahak867/unskinny/main/unskinny-mk3.html · GitHub Pages copy: https://mahak867.github.io/unskinny/
 
@@ -125,7 +125,7 @@ The rules come from the Techfest 2026 International Robowars rulebooks (classes 
 
 ## Interactive demo
 
-The demo page ([`showcase/index.html`](showcase/index.html), bundled as [`unskinny-mk3.html`](unskinny-mk3.html)) has five parts. Mk III and H60 share one page template ([`site/template.html`](site/template.html)), filled from each bot's own parameters:
+The demo page ([`showcase/index.html`](showcase/index.html), bundled as [`unskinny-mk3.html`](unskinny-mk3.html)) has five parts. Mk III, H60 and D60 share one page template ([`site/template.html`](site/template.html)), filled from each bot's own parameters:
 
 | Section | What it does |
 |---|---|
@@ -320,7 +320,7 @@ sim/models.py              physics models (spin-up ODE, energy, stress, bite, dr
 sim/plots.py               plots, 3D renders, spinning demo GIF
 tests/test_design.py       18 automated design and rules checks (geometry + physics + Robowars rules)
 site/template.html         shared interactive page (3D viewer, stress map, design lab, fight simulator)
-site/make_page.py          fills the template from a bot's config (site/mk3_page.py, h60/site/page.py)
+site/make_page.py          fills the template from a bot's config (site/mk3_page.py, h60/site/page.py, d60/site/page.py)
 showcase/index.html        Mk III's interactive page (generated)
 showcase/model.json        meshes and part info for the viewer
 showcase/build-pack.html   build checklists, weight budget, weapon calculator
@@ -328,7 +328,8 @@ tools/build_standalone.py  bundles the page into one offline HTML file
 tools/render_vtk.py        studio renders and turntable GIF (VTK physically based rendering, no browser needed)
 tools/render_views.js      README screenshots of the page (Playwright)
 builder/                   builder package: drawings, wiring, assembly, PDF
-h60/                       Unskinny H60, the 60 kg heavyweight
+d60/                       Unskinny D60, the 60 kg heavyweight
+h60/                       Unskinny H60, the replaced 60 kg vertical spinner
 unskinny-mk3.html          the bundled offline page
 unskinny-mk2.html          redirect to the Mk III page
 docs/index.html            same page, served by GitHub Pages
@@ -394,26 +395,27 @@ Requires Python 3.10+, CadQuery 2.8, NumPy, SciPy, Matplotlib, trimesh and pytes
 - Weapon design: [Ask Aaron: spinner weapon Q&A](https://runamok.tech/AskAaron/weapon.html)
 - Tools: [CadQuery](https://github.com/CadQuery/cadquery) · [three.js](https://threejs.org/) · [SciPy](https://scipy.org/) · [trimesh](https://trimesh.org/)
 
-## Unskinny H60 heavyweight
+## Unskinny D60 heavyweight
 
-The team's 60 kg entry is a vertical bar spinner, built with the same code-first pipeline and to the same level of detail as Mk III. Everything is in [`h60/`](h60).
+The team's 60 kg entry is a wide drum on a powered arm, built with the same code-first pipeline and to the same level of detail as Mk III. Everything is in [`d60/`](d60).
 
-**Live page:** https://mahak867.github.io/unskinny/h60/ · [details and numbers](h60/README.md) · [builder package PDF](h60/builder/Unskinny_H60_Builder_Package.pdf)
+**Live page:** https://mahak867.github.io/unskinny/d60/ · [details and numbers](d60/README.md) · [builder package PDF](d60/builder/Unskinny_D60_Builder_Package.pdf)
 
-![H60 render](h60/out/render_iso.png)
+![D60 render](d60/out/render_iso.png)
 
-| | Mk III (lightweight) | H60 (heavyweight) |
-|---|---|---|
-| Class | 1.5 kg | 60 kg |
-| Weapon | Horizontal S7 bar on a hub motor | Vertical S7 bar, 80100 motor, belt drive |
-| Mass | 1,462 g | 58,433 g |
-| Energy | 1,393 J | 12,165 J |
-| Weapon speed | 11,174 rpm | 3,896 rpm |
-| Brake stop | 5.3 s | 6.0 s |
-| Drive | 3.3 m/s | 4.74 m/s |
-| Checks | 18 pass | 23 pass |
+| | Mk III (lightweight) | H60 (replaced) | D60 (heavyweight) |
+|---|---|---|---|
+| Class | 1.5 kg | 60 kg | 60 kg |
+| Weapon | Horizontal S7 bar on a hub motor | Vertical S7 bar | 260 mm S7 drum on a powered arm |
+| Mass | 1,462 g | 58,433 g | 57,565 g |
+| Energy | 1,393 J | 12,165 J | 18,173 J |
+| Weapon speed | 11,174 rpm | 3,896 rpm | 7,753 rpm |
+| Brake stop | 5.3 s | 6.0 s | 8.6 s |
+| Drive | 3.3 m/s | 4.74 m/s | 5.12 m/s |
+| Self-righting | — | Ti arm, 218 N·m | Invertible + arm, 437 N·m |
+| Checks | 18 pass | 23 pass | 27 pass |
 
-Run `make h60` for the CAD, simulations and checks, and `make h60-page` / `make h60-builder` for the page and the package.
+Run `make d60` for the CAD, simulations and checks, and `make d60-page` / `make d60-builder` for the page and the package. H60 ([`h60/`](h60), https://mahak867.github.io/unskinny/h60/) is kept for reference.
 
 ## Author
 

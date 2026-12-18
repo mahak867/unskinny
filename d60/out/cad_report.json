@@ -1,0 +1,34 @@
+{
+  "masses_g": {
+    "drum": 12663.1,
+    "drum_hubs": 826.1,
+    "dead_shaft": 1328.2,
+    "pulley": 161.6,
+    "arm_l": 612.6,
+    "arm_r": 612.6,
+    "motor_mount": 394.4,
+    "pivot_shaft": 1397.6,
+    "cheek_l": 414.0,
+    "cheek_r": 414.0,
+    "base_plate": 3451.8,
+    "top_plate": 3218.9,
+    "hatch": 161.3,
+    "rails": 3843.3,
+    "rear_wall": 5046.6,
+    "bulkhead": 3903.1,
+    "fork_l": 852.8,
+    "fork_r": 852.8
+  },
+  "drum_Iyy_kgm2": 0.0543368314092977,
+  "rotating_I_kgm2": {
+    "drum": 0.052636,
+    "drum_hubs": 0.001599,
+    "pulley": 0.000101
+  },
+  "com_mm": [
+    -127.9,
+    3.4,
+    -5.5
+  ],
+  "total_g": 57564.8
+}

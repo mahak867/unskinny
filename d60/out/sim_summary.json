@@ -1,0 +1,33 @@
+{
+  "total_mass_g": 57564.8,
+  "weight_margin_g": 2435.2,
+  "weapon_inertia_kgm2": 0.05514,
+  "weapon_rpm": 7753,
+  "spinup_90pct_s": 3.78,
+  "weapon_energy_J": 18173,
+  "tip_speed_mps": 69.8,
+  "drum_peak_stress_mpa": 37.6,
+  "drum_safety_factor": 41.3,
+  "brake_stop_s": 8.6,
+  "pack_full_v": 50.4,
+  "bite_mm_at_4mps": 15.5,
+  "drive_top_speed_mps": 5.12,
+  "drive_accel_mps2": 8.8,
+  "drive_traction_limited": true,
+  "gyro_tilt_ratio_4rad_s_turn": 1.32,
+  "max_flat_turn_rate_rad_s": 3.04,
+  "match_energy_wh": 164.7,
+  "battery_usable_wh": 213.1,
+  "com_mm": [
+    -127.9,
+    3.4,
+    -5.5
+  ],
+  "com_ahead_of_rear_axle_mm": 392.1,
+  "com_behind_front_axle_mm": 57.9,
+  "arm_torque_nm": 436.7,
+  "srimech_needed_nm": 89.3,
+  "arm_lift_kg": 155.7,
+  "drum_width_mm": 260.0,
+  "floor_clear_mm": 4.0
+}
