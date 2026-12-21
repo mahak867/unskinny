@@ -35,7 +35,13 @@ ARM_GEAR_X, ARM_GEAR_HALF_L = -58.0, 62.0                          # arm gearmot
 # ---------------- chassis ----------------
 CH_FRONT_X, CH_REAR_X, CH_HALF_W = -17.0, -500.0, 218.0
 CH_BOT_Z, CH_TOP_Z = -58.0, 58.0             # 12 mm clearance either way up
-BASE_T, TOP_T, RAIL_T, REAR_T, BULK_T = 3.5, 2.0, 6.0, 6.0, 6.0     # bulkhead and rear wall are Hardox 500
+BASE_T, TOP_T, RAIL_T, REAR_T, BULK_T = 3.5, 2.0, 4.5, 6.0, 6.0     # bulkhead and rear wall are Hardox 500
+# fight-sim upgrade (sim/fights.py): Ti rails beat 6 mm 7075 for the same weight class of hit,
+# hinged forks skim the floor, Ti guard over the ESC bay and hatch, guarded Kevlar-cord belt
+RAIL_MAT = "ti"                              # Ti-6Al-4V side rails (were 6 mm 7075)
+FORK_SKIM = True                             # forks hinge on the bulkhead and rest on UHMW skids, tips 0.3 mm off the floor
+TOP_GUARD_T = 1.0                            # extra Ti over the ESC bay and on the hatch
+BELT_GUARD = True                            # 7075 belt guard + Kevlar-cord belt
 WHEEL_D, WHEEL_W = 140.0, 40.0
 WHEEL_X = (-55.0, -405.0)                    # front wheels stand proud of the nose, flanking the arm: keeps the CoM inside the wheelbase
 WHEEL_Y = CH_HALF_W - RAIL_T - 5.0 - WHEEL_W / 2
@@ -56,7 +62,7 @@ DRUM_YIELD_MPA, HARDOX_YIELD_MPA = 1550.0, 1400.0
 
 BOUGHT = {"weapon_motor_6374": 860, "weapon_esc_200a": 200, "drive_motors_gearboxes_x4": 4 * 560,
           "wheels_hubs_x4": 4 * 260, "drive_escs_x2": 2 * 120, "lipo_6s_4000_x2": 2 * 600, "belt_pulleys": 220,
-          "bearings_collars": 320, "arm_gearmotor": 900, "rx_estop_switch": 300, "wiring": 650, "fasteners": 800}
+          "bearings_collars": 320, "fork_hinges_skids": 90, "belt_guard_kevlar_belt": 70, "arm_gearmotor": 900, "rx_estop_switch": 300, "wiring": 650, "fasteners": 800}
 
 WEIGHT_LIMIT_G = 30000.0
 CELLS, V_CELL, BATT_AH = 12, 3.7, 4.0

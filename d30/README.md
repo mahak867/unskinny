@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| Mass | 28,761 g (limit 30,000 g, 1,239 g margin) |
+| Mass | 29,467 g (limit 30,000 g, 533 g margin) |
 | Weapon | Ø110 S7 drum, 180 mm of drum in two halves clocked 90°, 15 mm wall, 4 block teeth, 6.94 kg, on a dead shaft |
 | Weapon speed and energy | 9,682 rpm, 9,114 J, 68 m/s at the teeth |
 | Spin-up and brake | 90% speed in 3.11 s; active brake stops it in 6.5 s (rule: under 60 s) |
@@ -65,3 +65,11 @@ make d30-builder    # drawings, wiring, assembly and the PDF
 ## Assumptions
 
 The arena size and the bought-part masses are estimates; weigh the real parts and update `BOUGHT` in `params.py`. The physics are first-order models, good for comparing designs, not for predicting exact match results.
+
+## Fight simulation and upgrade (modelled, not a physical test)
+
+`sim/fights.py` runs 2,000 seeded three-minute fights against each of eight 30 kg opponent archetypes (horizontal bar, vertical drum, vertical disc + wedge, pneumatic flipper, lifter/control wedge, hammer saw, and two Indian Techfest-style bots), built from published heavyweight designs and scaled to 30 kg. The as-merged D30 won 71% on average; it lost mostly to wedges and flippers getting under its 1 mm forks, horizontal spinners breaching its 7075 rails, overhead saws on the top and belts snapping in weapon clashes. Four upgrades (4.5 mm Ti rails, hinged floor-skimming forks, a 1 mm Ti guard over the ESC bay and hatch, a belt guard and Kevlar belt) raise that to 77% with no losing matchup, at 29,467 g. Results: `out/fight_results.json`, `out/fight_results.png`. No D30 has been built or fought; treat these as rankings of weaknesses, not predictions.
+
+## Team pitch
+
+`pitch/Unskinny_D30_Team_Pitch.pdf` (built by `pitch/make_deck.py`): the event, the robot, why it wins, the fight simulation, cost (four checked prices, the rest estimates), a 16-week build plan, five team roles, risks, what is already done and a draft Techfest abstract.

@@ -123,7 +123,7 @@ def weapon_motor():
 def chassis(solids):
     parts = {}
     for n, mat, sz in (("cheek_l", "anodOrange", 2.0), ("cheek_r", "anodOrange", 2.0), ("base_plate", "anodBlack", 1.0),
-                       ("top_plate", "titanium", 0.8), ("hatch", "titaniumDark", 0.8), ("rails", "aluMachined", 1.5),
+                       ("top_plate", "titanium", 0.8), ("hatch", "titaniumDark", 0.8), ("rails", "titanium", 1.5), ("top_guard", "titaniumDark", 0.8),
                        ("rear_wall", "steelDark", 1.5), ("bulkhead", "steelDark", 1.5), ("fork_l", "steelHard", 1.2), ("fork_r", "steelHard", 1.2)):
         sel = ("|Y",) if n.startswith(("cheek", "fork")) else ("|Z",)
         parts[n] = (mesh(finish(solids[n], sz, sel)), mat)
@@ -262,7 +262,8 @@ def info(masses):
          "base_plate": ("Base plate", f"7075-T6, {BASE_T:.0f} mm", kg(masses["base_plate"])),
          "top_plate": ("Top plate", f"Ti-6Al-4V, {TOP_T} mm, laser marked", kg(masses["top_plate"])),
          "hatch": ("Battery hatch", f"Ti-6Al-4V, {TOP_T} mm", kg(masses["hatch"])),
-         "rails": ("Side rails", f"7075-T6, {RAIL_T:.0f} mm", kg(masses["rails"])),
+         "rails": ("Side rails", f"Ti-6Al-4V, {RAIL_T:g} mm", kg(masses["rails"])),
+         "top_guard": ("ESC bay + hatch guard", f"Ti-6Al-4V, {TOP_GUARD_T:g} mm doubler", kg(masses["top_guard"])),
          "rear_wall": ("Rear wall", f"Hardox 500, {REAR_T:.0f} mm (also ballast to balance the drum)", kg(masses["rear_wall"])),
          "bulkhead": ("Front bulkhead", f"Hardox 500, {BULK_T:.0f} mm", kg(masses["bulkhead"])),
          "fork_l": ("Fork", f"Hardox 500, {FORK_T:.0f} mm, swappable", kg(masses["fork_l"])),
