@@ -62,7 +62,7 @@ def config():
                     ["Arm rests on the hard stops, not the gearbox", "< 1.5 mm gap", "on the stops"],
                     ["Drum clears the floor, either way up", f"{FLOOR_CLEAR:.0f} mm", "≥ 3 mm"],
                     ["Invertible: nothing static above the wheels", "0 parts", "0 parts"],
-                    ["Forks reach the floor and lead the drum", "1 mm gap", "< 3 mm"],
+                    ["Forks reach the floor and lead the drum", f"{0.3 if FORK_SKIM else 1.0:g} mm gap", "< 3 mm"],
                     ["Centre of mass between the axles", f"{s['com_behind_front_axle_mm']:.0f} mm behind front axle", "inside wheelbase"],
                     ["Arm torque for self-righting", f"{s['arm_torque_nm']:.0f} N·m", f"≥ 1.5 × {s['srimech_needed_nm']:.0f} N·m"],
                     ["Drum balanced", "0.00 mm", "< 0.05 mm"],
@@ -169,15 +169,15 @@ def config():
     <tr><td>Drum hubs, pulley, dead shaft</td><td>7075 hubs and pulley, 4140 shaft</td><td>Turned</td><td class="r">{kg(tot("drum_hubs","pulley","dead_shaft"))}</td></tr>
     <tr><td>Arm plates ×2, motor cradle</td><td>7075-T6, {ARM_T:.0f} mm</td><td>CNC from DXF</td><td class="r">{kg(tot("arm_l","arm_r","motor_mount"))}</td></tr>
     <tr><td>Pivot shaft, cheeks and hard stops</td><td>4140 shaft, 7075 cheeks</td><td>Turned, CNC</td><td class="r">{kg(tot("pivot_shaft","cheek_l","cheek_r"))}</td></tr>
-    <tr><td>Side rails</td><td>7075-T6, {RAIL_T:.0f} mm</td><td>CNC</td><td class="r">{kg(M["rails"])}</td></tr>
+    <tr><td>Side rails</td><td>{"Ti-6Al-4V" if RAIL_MAT=="ti" else "7075-T6"}, {RAIL_T:g} mm</td><td>CNC</td><td class="r">{kg(M["rails"])}</td></tr>
     <tr><td>Bulkhead + rear wall</td><td>Hardox 500, {BULK_T:.0f} mm</td><td>Laser cut</td><td class="r">{kg(tot("bulkhead","rear_wall"))}</td></tr>
-    <tr><td>Top plate + hatch</td><td>Ti-6Al-4V, {TOP_T} mm</td><td>Laser from DXF</td><td class="r">{kg(tot("top_plate","hatch"))}</td></tr>
+    <tr><td>Top plate, hatch + ESC-bay guard</td><td>Ti-6Al-4V, {TOP_T} mm + {TOP_GUARD_T:g} mm doubler</td><td>Laser from DXF</td><td class="r">{kg(tot("top_plate","hatch","top_guard"))}</td></tr>
     <tr><td>Base plate</td><td>7075-T6, {BASE_T:g} mm</td><td>Laser from DXF</td><td class="r">{kg(M["base_plate"])}</td></tr>
-    <tr><td>Forks ×2</td><td>Hardox 500, {FORK_T:.0f} mm</td><td>Cut and bend</td><td class="r">{kg(tot("fork_l","fork_r"))}</td></tr>
+    <tr><td>Forks ×2, hinges, UHMW skids</td><td>Hardox 500, {FORK_T:.0f} mm, hinged</td><td>Cut and bend</td><td class="r">{kg(tot("fork_l","fork_r")+BOUGHT.get("fork_hinges_skids",0))}</td></tr>
     <tr><td>Weapon motor + ESC</td><td>6374 outrunner {WEAPON_KV:.0f} kV, 200 A ESC</td><td>Bought</td><td class="r">{kg(BOUGHT["weapon_motor_6374"]+BOUGHT["weapon_esc_200a"])}</td></tr>
     <tr><td>Drive ×4 + wheels + ESCs</td><td>Brushless, {DRIVE_GEAR:.0f}:1 planetary, {WHEEL_D:.0f} mm wheels</td><td>Bought</td><td class="r">{kg(BOUGHT["drive_motors_gearboxes_x4"]+BOUGHT["wheels_hubs_x4"]+BOUGHT["drive_escs_x2"])}</td></tr>
     <tr><td>Batteries</td><td>2 × 6S {BATT_AH:.0f} Ah in series</td><td>Bought</td><td class="r">{kg(BOUGHT["lipo_6s_4000_x2"])}</td></tr>
-    <tr><td>Arm gearmotor, belt, bearings</td><td>1× {ARM_GEAR:.0f}:1 gearmotor, HTD 5M belt, 6204 bearings</td><td>Bought</td><td class="r">{kg(BOUGHT["arm_gearmotor"]+BOUGHT["belt_pulleys"]+BOUGHT["bearings_collars"])}</td></tr>
+    <tr><td>Arm gearmotor, belt, bearings</td><td>1× {ARM_GEAR:.0f}:1 gearmotor, Kevlar HTD 5M belt + guard, 6204 bearings</td><td>Bought</td><td class="r">{kg(BOUGHT["arm_gearmotor"]+BOUGHT["belt_pulleys"]+BOUGHT["bearings_collars"]+BOUGHT.get("belt_guard_kevlar_belt",0))}</td></tr>
     <tr><td>Radio, E-stop, wiring, fasteners</td><td>Grade 12.9, 8–10 AWG</td><td>Bought</td><td class="r">{kg(BOUGHT["rx_estop_switch"]+BOUGHT["wiring"]+BOUGHT["fasteners"])}</td></tr>
     <tr class="tot"><td>Total</td><td colspan="2">Limit 30 kg, margin {(WEIGHT_LIMIT_G-mass)/1000:.2f} kg</td><td class="r">{mass/1000:.2f}</td></tr>
     </tbody></table></div>
