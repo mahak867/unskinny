@@ -55,7 +55,9 @@ d30: d30-cad d30-sim d30-test
 d30-cad:
 	python3 d30/cad/build.py && python3 d30/cad/visual.py
 d30-sim:
-	python3 d30/sim/plots.py
+	python3 d30/sim/plots.py && python3 d30/sim/fights.py
+d30-pitch:
+	python3 d30/pitch/make_deck.py && cp d30/pitch/Unskinny_D30_Team_Pitch.pdf docs/d30/
 d30-test:
 	python3 -m pytest -q d30/tests
 d30-renders:

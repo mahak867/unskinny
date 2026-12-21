@@ -17,7 +17,9 @@ s = s.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128
 s = s.replace('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>',
               '<script>' + orbit + '</script>')
 assert 'cdnjs' not in s and 'cdn.jsdelivr' not in s
-for img, mt in [('sim_results.png', 'image/png'), ('weight_budget.png', 'image/png'), ('demo_spin.gif', 'image/gif')]:
+for img, mt in [('sim_results.png', 'image/png'), ('weight_budget.png', 'image/png'), ('demo_spin.gif', 'image/gif'), ('fight_results.png', 'image/png')]:
+    if not os.path.exists(os.path.join(BOT, 'out', img)):
+        continue
     s = s.replace(f'src="{img}"', f'src="data:{mt};base64,' + base64.b64encode(open(os.path.join(BOT, 'out', img), 'rb').read()).decode() + '"')
 s = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
      '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'

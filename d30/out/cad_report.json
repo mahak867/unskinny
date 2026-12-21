@@ -13,11 +13,12 @@
     "base_plate": 1820.0,
     "top_plate": 1549.9,
     "hatch": 80.0,
-    "rails": 1737.8,
+    "rails": 2054.8,
+    "top_guard": 228.5,
     "rear_wall": 2269.2,
     "bulkhead": 1714.1,
-    "fork_l": 424.4,
-    "fork_r": 424.4
+    "fork_l": 424.6,
+    "fork_r": 424.6
   },
   "drum_Iyy_kgm2": 0.017430705069569875,
   "rotating_I_kgm2": {
@@ -26,9 +27,9 @@
     "pulley": 3.4e-05
   },
   "com_mm": [
-    -99.3,
-    2.3,
-    -5.0
+    -102.2,
+    2.2,
+    -4.4
   ],
-  "total_g": 28761.2
+  "total_g": 29467.1
 }

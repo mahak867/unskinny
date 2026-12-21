@@ -89,6 +89,22 @@ def config():
     d60 = json.load(open(os.path.join(os.path.dirname(ROOT), "d60", "out", "sim_summary.json")))
     length = DRUM_X + TOOTH_R - CH_REAR_X
     research = open(os.path.join(ROOT, "site", "research.html")).read()
+    fr = json.load(open(os.path.join(ROOT, "out", "fight_results.json")))
+    rows = "".join(f'<tr><td>{n}</td><td>{fr["before"]["by_opponent"][n]["win_rate"] * 100:.0f}%</td>'
+                   f'<td><b>{fr["after"]["by_opponent"][n]["win_rate"] * 100:.0f}%</b> ±{fr["after"]["by_opponent"][n]["ci95"] * 100:.0f}</td>'
+                   f'<td>{next(iter(fr["after"]["by_opponent"][n]["losses_by"]), "–")}</td></tr>' for n in fr["after"]["by_opponent"])
+    nfights = fr["after"]["n_per_opponent"] * len(fr["after"]["by_opponent"])
+    upg = "".join(f"<li>{u}</li>" for u in fr["upgrades"])
+    fights = f'''<h2>Fight simulation: what beats D30, and the upgrade</h2>
+  <p><b>Modelled, not a real test.</b> No D30 has been built or fought. This is a seeded Monte Carlo simulation: {nfights:,} three-minute fights per version against eight 30 kg opponent types, built from published heavyweight designs (see the research above) and scaled to 30 kg. It ranks weaknesses; it does not predict a bracket.</p>
+  <p>Before the upgrade D30 won {fr["before"]["mean_win_rate"] * 100:.0f}% of simulated fights. Its main losses: pushed into hazards by wedges and flippers that got under its 1 mm forks, side rails breached by horizontal spinners, the top breached by an overhead saw, and drum belts snapping in weapon clashes. Four changes fix those within 30 kg and 72 V, and D30 now wins <b>{fr["after"]["mean_win_rate"] * 100:.0f}%</b> on average, with no losing matchup.</p>
+  <ol>{upg}</ol>
+  <img src="fight_results.png" alt="D30 simulated win rate by opponent, before and after the upgrade" style="width:100%;border-radius:8px">
+  <div class="tbl"><table>
+    <thead><tr><th>Opponent (30 kg archetype)</th><th>Before</th><th>After (95% range)</th><th>Main way D30 still loses</th></tr></thead>
+    <tbody>{rows}</tbody></table></div>
+  <p style="font-size:.85rem">Model inputs that matter most, and are unmeasured: armour breach energy per material, ground-game height, hit-zone odds, hazard odds and the stuck rate. Code: <code>d30/sim/fights.py</code>. The first real test is a sparring session against a wedge and a horizontal spinner; update the inputs from what breaks.</p>
+  <p><b>Team pitch:</b> a 12-slide deck with cost, build plan, roles, risks and a draft Techfest abstract: <a href="Unskinny_D30_Team_Pitch.pdf">Unskinny_D30_Team_Pitch.pdf</a>. Builder package: <a href="Unskinny_D30_Builder_Package.pdf">Unskinny_D30_Builder_Package.pdf</a>.</p>'''
     sections = f'''<section>
   <h2>Why D30 is not just a smaller D60</h2>
   <p>D30 brings the D60 idea, a wide drum on a powered arm, to the Techfest 30 kg class. Same rules as the 60 kg class (72 V, 3 minutes, a 60 s spinner stop, 50 bar), half the weight, a ₹1.3 lakh prize pool. Shrinking every part by the same amount would lose most of the weapon, so five things changed.</p>
@@ -103,6 +119,10 @@ def config():
 
 <section id="research">
 {research}
+</section>
+
+<section id="fights">
+  {fights}
 </section>
 
 <section>

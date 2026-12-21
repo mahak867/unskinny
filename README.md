@@ -422,13 +422,15 @@ Run `make d60` for the CAD, simulations and checks, and `make d60-page` / `make 
 
 The D60 idea rethought for the Techfest 30 kg class: a 202 mm wide S7 drum on a powered arm, retuned rather than just shrunk. Everything is in [`d30/`](d30).
 
-**Live page:** https://mahak867.github.io/unskinny/d30/ · [details, numbers and the 30 kg research](d30/README.md) · [builder package PDF](d30/builder/Unskinny_D30_Builder_Package.pdf)
+**Live page:** https://mahak867.github.io/unskinny/d30/ · [details, numbers and the 30 kg research](d30/README.md) · [builder package PDF](d30/builder/Unskinny_D30_Builder_Package.pdf) · [team pitch deck](d30/pitch/Unskinny_D30_Team_Pitch.pdf)
+
+A fight simulator (`d30/sim/fights.py`, modelled, not a physical test) ran 16,000 fights per version against eight 30 kg opponent types; four armour and drive upgrades took D30 from a 71% to a 77% simulated win rate.
 
 ![D30 render](d30/out/render_iso.png)
 
 | | D30 (30 kg) | D60 (60 kg) |
 |---|---|---|
-| Mass | 28.76 kg | 57.57 kg |
+| Mass | 29.47 kg | 57.57 kg |
 | Weapon energy | 9,114 J | 18,173 J |
 | Weapon speed | 9,682 rpm, 68 m/s teeth | 7,753 rpm, 70 m/s teeth |
 | Spin-up to 90% | 3.11 s | 3.78 s |

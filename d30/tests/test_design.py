@@ -163,3 +163,11 @@ def test_safety_systems_declared():
     for k in ("failsafe", "kill", "main_switch", "terminals", "weapon_lock", "brake"):
         assert SAFETY.get(k)
     assert "brake" in SAFETY["failsafe"]
+
+
+def test_fight_sim_upgrade_beats_baseline():
+    """Modelled, not measured: the fight-sim upgrade must raise D30's mean simulated win rate."""
+    from sim import fights as F
+    b, a = F.run(F.baseline_config(), n=400), F.run(F.d30_config(), n=400)
+    assert a["mean_win_rate"] >= b["mean_win_rate"] + 0.03
+    assert min(v["win_rate"] for v in a["by_opponent"].values()) > 0.5, "no opponent archetype should be a losing matchup"

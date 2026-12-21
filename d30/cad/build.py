@@ -115,6 +115,13 @@ def top_plate():
 def hatch():
     return box(HATCH_X[0] + 3, HATCH_X[1] - 3, -52, 52, CH_TOP_Z - TOP_T, CH_TOP_Z).edges("|Z").fillet(12)
 
+def top_guard():
+    """Fight-sim upgrade: Ti doubler over the ESC bay, plus one bonded to the hatch (both bolt on top)."""
+    z0, z1 = CH_TOP_Z, CH_TOP_Z + TOP_GUARD_T
+    bay = box(-385.0, -215.0, -130.0, 130.0, z0, z1).edges("|Z").fillet(10)
+    dbl = box(HATCH_X[0] + 6, HATCH_X[1] - 6, -46, 46, z0, z1).edges("|Z").fillet(10)
+    return bay.union(dbl)
+
 def rails():
     zi0, zi1 = CH_BOT_Z + BASE_T, CH_TOP_Z - TOP_T
     l = box(CH_REAR_X + REAR_T, CH_FRONT_X - BULK_T, CH_HALF_W - RAIL_T, CH_HALF_W, zi0, zi1)
@@ -139,11 +146,11 @@ def bulkhead():
     return b
 
 def fork(y):
-    A, B = np.array([FORK_TIP_X, FLOOR_Z + 1.0]), np.array([CH_FRONT_X, CH_BOT_Z + 23.0])
+    A, B = np.array([FORK_TIP_X, FLOOR_Z + (0.3 if FORK_SKIM else 1.0)]), np.array([CH_FRONT_X, CH_BOT_Z + 23.0])
     d = (B - A) / np.linalg.norm(B - A); n = np.array([d[1], -d[0]])
     if n[1] > 0: n = -n
     A2, B2 = A + n * FORK_T, B + n * FORK_T
-    lift = (FLOOR_Z + 1.0) - min(A[1], A2[1]); A, A2, B, B2 = A + [0, lift], A2 + [0, lift], B + [0, lift], B2 + [0, lift]
+    lift = (FLOOR_Z + (0.3 if FORK_SKIM else 1.0)) - min(A[1], A2[1]); A, A2, B, B2 = A + [0, lift], A2 + [0, lift], B + [0, lift], B2 + [0, lift]
     ramp = slab_y([tuple(A), tuple(B), tuple(B2), tuple(A2)], y - FORK_W / 2, y + FORK_W / 2)
     flange = box(CH_FRONT_X, CH_FRONT_X + FORK_T, y - FORK_W / 2, y + FORK_W / 2, CH_BOT_Z + 2, B[1] + 8)
     return ramp.union(flange).intersect(box(CH_FRONT_X, 400, y - FORK_W, y + FORK_W, -400, 0))
@@ -192,7 +199,7 @@ PARTS = {  # made parts: name -> (builder, material)
     "arm_l": (lambda: arm(1), "al7075"), "arm_r": (lambda: arm(-1), "al7075"), "motor_mount": (motor_mount, "al7075"),
     "pivot_shaft": (pivot_shaft, "steel"), "cheek_l": (lambda: cheek(1), "al7075"), "cheek_r": (lambda: cheek(-1), "al7075"),
     "base_plate": (base_plate, "al7075"), "top_plate": (top_plate, "ti"), "hatch": (hatch, "ti"),
-    "rails": (rails, "al7075"), "rear_wall": (rear_wall, "hardox"), "bulkhead": (bulkhead, "hardox"),
+    "rails": (rails, RAIL_MAT), "top_guard": (top_guard, "ti"), "rear_wall": (rear_wall, "hardox"), "bulkhead": (bulkhead, "hardox"),
     "fork_l": (lambda: fork(FORK_Y[0]), "hardox"), "fork_r": (lambda: fork(FORK_Y[1]), "hardox"),
 }
 ROTATING = ("drum", "drum_hubs", "pulley")
