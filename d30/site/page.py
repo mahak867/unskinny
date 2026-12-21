@@ -89,28 +89,17 @@ def config():
     d60 = json.load(open(os.path.join(os.path.dirname(ROOT), "d60", "out", "sim_summary.json")))
     length = DRUM_X + TOOTH_R - CH_REAR_X
     research = open(os.path.join(ROOT, "site", "research.html")).read()
-    fr = json.load(open(os.path.join(ROOT, "out", "fight_results.json")))
-    rows = "".join(f'<tr><td>{n}</td><td>{fr["before"]["by_opponent"][n]["win_rate"] * 100:.0f}%</td>'
-                   f'<td><b>{fr["after"]["by_opponent"][n]["win_rate"] * 100:.0f}%</b> ±{fr["after"]["by_opponent"][n]["ci95"] * 100:.0f}</td>'
-                   f'<td>{next(iter(fr["after"]["by_opponent"][n]["losses_by"]), "–")}</td></tr>' for n in fr["after"]["by_opponent"])
-    nfights = fr["after"]["n_per_opponent"] * len(fr["after"]["by_opponent"])
-    upg = "".join(f"<li>{u}</li>" for u in fr["upgrades"])
-    fights = f'''<h2>Fight simulation: what beats D30, and the upgrade</h2>
-  <p><b>Modelled, not a real test.</b> No D30 has been built or fought. This is a seeded Monte Carlo simulation: {nfights:,} three-minute fights per version against eight 30 kg opponent types, built from published heavyweight designs (see the research above) and scaled to 30 kg. It ranks weaknesses; it does not predict a bracket.</p>
-  <p>Before the upgrade D30 won {fr["before"]["mean_win_rate"] * 100:.0f}% of simulated fights. Its main losses: pushed into hazards by wedges and flippers that got under its 1 mm forks, side rails breached by horizontal spinners, the top breached by an overhead saw, and drum belts snapping in weapon clashes. Four changes fix those within 30 kg and 72 V, and D30 now wins <b>{fr["after"]["mean_win_rate"] * 100:.0f}%</b> on average, with no losing matchup.</p>
-  <ol>{upg}</ol>
-  <img src="fight_results.png" alt="D30 simulated win rate by opponent, before and after the upgrade" style="width:100%;border-radius:8px">
-  <div class="tbl"><table>
-    <thead><tr><th>Opponent (30 kg archetype)</th><th>Before</th><th>After (95% range)</th><th>Main way D30 still loses</th></tr></thead>
-    <tbody>{rows}</tbody></table></div>
-  <p style="font-size:.85rem">Model inputs that matter most, and are unmeasured: armour breach energy per material, ground-game height, hit-zone odds, hazard odds and the stuck rate. Code: <code>d30/sim/fights.py</code>. The first real test is a sparring session against a wedge and a horizontal spinner; update the inputs from what breaks.</p>
-  <p><b>Team pitch:</b> a 12-slide deck with cost, build plan, roles, risks and a draft Techfest abstract: <a href="Unskinny_D30_Team_Pitch.pdf">Unskinny_D30_Team_Pitch.pdf</a>. Builder package: <a href="Unskinny_D30_Builder_Package.pdf">Unskinny_D30_Builder_Package.pdf</a>.</p>'''
+    sys.path.insert(0, ROOT)
+    from sim.report import load, fight_html
+    fr = load()
+    fights = fight_html(fr) + '''
+  <p><b>Team pitch:</b> a 13-slide deck with cost, build plan, roles, risks and a draft Techfest abstract: <a href="Unskinny_D30_Team_Pitch.pdf">Unskinny_D30_Team_Pitch.pdf</a>. Builder package: <a href="Unskinny_D30_Builder_Package.pdf">Unskinny_D30_Builder_Package.pdf</a>.</p>'''
     sections = f'''<section>
   <h2>Why D30 is not just a smaller D60</h2>
   <p>D30 brings the D60 idea, a wide drum on a powered arm, to the Techfest 30 kg class. Same rules as the 60 kg class (72 V, 3 minutes, a 60 s spinner stop, 50 bar), half the weight, a ₹1.3 lakh prize pool. Shrinking every part by the same amount would lose most of the weapon, so five things changed.</p>
   <div class="find">
     <div><b>Speed kept, not just size.</b> Drum inertia drops with the fifth power of size, so a straight half-weight D60 would store about 5 kJ. D30 runs a {WEAPON_KV:.0f} kV motor to {s["weapon_rpm"]:,} rpm, keeping the {s["tip_speed_mps"]:.0f} m/s tooth speed, and stores {s["weapon_energy_J"]:,} J, {s["weapon_energy_J"] / d60["weapon_energy_J"] * 100:.0f}% of D60 at {s["total_mass_g"] / d60["total_mass_g"] * 100:.0f}% of the weight.</div>
-    <div><b>One arm motor, not two.</b> At 30 kg a single {ARM_GEAR:.0f}:1 gearmotor gives {s["arm_torque_nm"]:.0f} N·m, {s["arm_torque_nm"] / s["srimech_needed_nm"]:.1f}× what self-righting needs. The weight saved went into a {(DRUM_OD - DRUM_ID) / 2:.0f} mm drum wall.</div>
+    <div><b>One arm motor, not two.</b> At 30 kg a single gearmotor, {ARM_GEAR_INTERNAL:.0f}:1 plus a {ARM_BELT_RATIO:.0f}:1 belt stage that slips under shock, gives {s["arm_torque_nm"]:.0f} N·m, {s["arm_torque_nm"] / s["srimech_needed_nm"]:.1f}× what self-righting needs. The weight saved went into a {(DRUM_OD - DRUM_ID) / 2:.0f} mm drum wall.</div>
     <div><b>Faster to full speed.</b> {s["spinup_90pct_s"]} s to 90%, against {d60["spinup_90pct_s"]} s for D60. The rulebook allows a 12 × 12 ft arena as well as 32 × 32 ft, and in the small one every second of spin-up counts.</div>
     <div><b>Same pack voltage as D60.</b> 12S, {CELLS * 4.2:.1f} V full, with {BATT_AH:.0f} Ah packs, so chargers, ESC families and the wiring plan carry over between the two robots.</div>
     <div><b>Still beats the three ways drums lose.</b> It can't be beached (arm self-rights with the drum stopped), it's invertible ({CH_TOP_Z - CH_BOT_Z:.0f} mm tall, drum {FLOOR_CLEAR:.0f} mm off the floor either way up), and the arm sits on hard stops so hits go into the chassis, not the gearbox.</div>
@@ -173,11 +162,11 @@ def config():
     <tr><td>Bulkhead + rear wall</td><td>Hardox 500, {BULK_T:.0f} mm</td><td>Laser cut</td><td class="r">{kg(tot("bulkhead","rear_wall"))}</td></tr>
     <tr><td>Top plate, hatch + ESC-bay guard</td><td>Ti-6Al-4V, {TOP_T} mm + {TOP_GUARD_T:g} mm doubler</td><td>Laser from DXF</td><td class="r">{kg(tot("top_plate","hatch","top_guard"))}</td></tr>
     <tr><td>Base plate</td><td>7075-T6, {BASE_T:g} mm</td><td>Laser from DXF</td><td class="r">{kg(M["base_plate"])}</td></tr>
-    <tr><td>Forks ×2, hinges, UHMW skids</td><td>Hardox 500, {FORK_T:.0f} mm, hinged</td><td>Cut and bend</td><td class="r">{kg(tot("fork_l","fork_r")+BOUGHT.get("fork_hinges_skids",0))}</td></tr>
+    <tr><td>Forks ×2, hinges, UHMW skids</td><td>Hardox 500, tapered {FORK_T:.0f} to {FORK_T_TIP:.0f} mm, hinged, spare pair</td><td>Cut and bend</td><td class="r">{kg(tot("fork_l","fork_r")+BOUGHT.get("fork_hinges_skids",0))}</td></tr>
     <tr><td>Weapon motor + ESC</td><td>6374 outrunner {WEAPON_KV:.0f} kV, 200 A ESC</td><td>Bought</td><td class="r">{kg(BOUGHT["weapon_motor_6374"]+BOUGHT["weapon_esc_200a"])}</td></tr>
     <tr><td>Drive ×4 + wheels + ESCs</td><td>Brushless, {DRIVE_GEAR:.0f}:1 planetary, {WHEEL_D:.0f} mm wheels</td><td>Bought</td><td class="r">{kg(BOUGHT["drive_motors_gearboxes_x4"]+BOUGHT["wheels_hubs_x4"]+BOUGHT["drive_escs_x2"])}</td></tr>
     <tr><td>Batteries</td><td>2 × 6S {BATT_AH:.0f} Ah in series</td><td>Bought</td><td class="r">{kg(BOUGHT["lipo_6s_4000_x2"])}</td></tr>
-    <tr><td>Arm gearmotor, belt, bearings</td><td>1× {ARM_GEAR:.0f}:1 gearmotor, Kevlar HTD 5M belt + guard, 6204 bearings</td><td>Bought</td><td class="r">{kg(BOUGHT["arm_gearmotor"]+BOUGHT["belt_pulleys"]+BOUGHT["bearings_collars"]+BOUGHT.get("belt_guard_kevlar_belt",0))}</td></tr>
+    <tr><td>Arm gearmotor, belt, bearings</td><td>1× {ARM_GEAR_INTERNAL:.0f}:1 gearmotor + {ARM_BELT_RATIO:.0f}:1 slipping poly-V stage, Kevlar HTD 5M belt + guard, 6204 bearings</td><td>Bought</td><td class="r">{kg(BOUGHT["arm_gearmotor"]+BOUGHT.get("arm_belt_slip_stage",0)+BOUGHT["belt_pulleys"]+BOUGHT["bearings_collars"]+BOUGHT.get("belt_guard_kevlar_belt",0))}</td></tr>
     <tr><td>Radio, E-stop, wiring, fasteners</td><td>Grade 12.9, 8–10 AWG</td><td>Bought</td><td class="r">{kg(BOUGHT["rx_estop_switch"]+BOUGHT["wiring"]+BOUGHT["fasteners"])}</td></tr>
     <tr class="tot"><td>Total</td><td colspan="2">Limit 30 kg, margin {(WEIGHT_LIMIT_G-mass)/1000:.2f} kg</td><td class="r">{mass/1000:.2f}</td></tr>
     </tbody></table></div>

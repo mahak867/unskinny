@@ -39,6 +39,7 @@ BASE_T, TOP_T, RAIL_T, REAR_T, BULK_T = 3.5, 2.0, 4.5, 6.0, 6.0     # bulkhead a
 # fight-sim upgrade (sim/fights.py): Ti rails beat 6 mm 7075 for the same weight class of hit,
 # hinged forks skim the floor, Ti guard over the ESC bay and hatch, guarded Kevlar-cord belt
 RAIL_MAT = "ti"                              # Ti-6Al-4V side rails (were 6 mm 7075)
+SPARE_FORKS = True                           # spare fork pair in the pit kit: 10-minute swap between rounds
 FORK_SKIM = True                             # forks hinge on the bulkhead and rest on UHMW skids, tips 0.3 mm off the floor
 TOP_GUARD_T = 1.0                            # extra Ti over the ESC bay and on the hatch
 BELT_GUARD = True                            # 7075 belt guard + Kevlar-cord belt
@@ -53,7 +54,8 @@ ESC_W = (-234.0, 117.0)
 ESC_D = ((-234.0, -117.0), (-367.0, 0.0))
 RX_XY = (-180.0, 0.0)
 HATCH_X = (-490.0, -396.0)
-FORK_T, FORK_W, FORK_Y, FORK_TIP_X = 8.0, 24.0, (152.0, -152.0), 234.0  # Hardox forks between cheek and wheel, swappable for a wedge plate
+FORK_T, FORK_W, FORK_Y, FORK_TIP_X = 10.0, 24.0, (152.0, -152.0), 234.0  # Hardox forks between cheek and wheel, swappable for a wedge plate
+FORK_T_TIP = 6.0                             # forks taper 10 mm at the root (most bending) to 6 mm at the tip: 1.56x root strength of the old 8 mm fork for the same mass
 
 # ---------------- materials ----------------
 RHO = {"steel": 7.85, "s7": 7.83, "hardox": 7.85, "al7075": 2.81, "ti": 4.43}   # g/cm^3
@@ -62,7 +64,7 @@ DRUM_YIELD_MPA, HARDOX_YIELD_MPA = 1550.0, 1400.0
 
 BOUGHT = {"weapon_motor_6374": 860, "weapon_esc_200a": 200, "drive_motors_gearboxes_x4": 4 * 560,
           "wheels_hubs_x4": 4 * 260, "drive_escs_x2": 2 * 120, "lipo_6s_4000_x2": 2 * 600, "belt_pulleys": 220,
-          "bearings_collars": 320, "fork_hinges_skids": 90, "belt_guard_kevlar_belt": 70, "arm_gearmotor": 900, "rx_estop_switch": 300, "wiring": 650, "fasteners": 800}
+          "bearings_collars": 320, "fork_hinges_skids": 90, "belt_guard_kevlar_belt": 70, "arm_gearmotor": 760, "arm_belt_slip_stage": 140, "rx_estop_switch": 300, "wiring": 650, "fasteners": 800}
 
 WEIGHT_LIMIT_G = 30000.0
 CELLS, V_CELL, BATT_AH = 12, 3.7, 4.0
@@ -77,7 +79,11 @@ DRIVE_MOTORS, DRIVE_KV, DRIVE_GEAR, DRIVE_R_OHM, DRIVE_I_LIMIT = 4, 205.0, 10.0,
 HALF_TRACK = WHEEL_Y / 1000
 
 # arm: one brushless gearmotor driving the pivot gear, two-stage planetary
-ARM_KV, ARM_I, ARM_GEAR, ARM_EFF, ARM_MOTORS = 270.0, 45.0, 100.0, 0.7, 1
+# Evidence pass: 25:1 gearmotor + external 4:1 poly-V belt stage set to slip (Ask Aaron lifter FAQ:
+# an external 4:1 stage cuts the shock reaching the gearbox 4x, a slipping belt is the torque limiter;
+# Colossal Avian (UIUC) broke its arm gearboxes without one). Total still 100:1.
+ARM_SLIP_CLUTCH, ARM_GEAR_INTERNAL, ARM_BELT_RATIO = True, 25.0, 4.0
+ARM_KV, ARM_I, ARM_GEAR, ARM_EFF, ARM_MOTORS = 270.0, 45.0, ARM_GEAR_INTERNAL * ARM_BELT_RATIO, 0.7 * 0.95, 1
 
 RULES = {"event": "Techfest IIT Bombay International Robowars", "class": "30 kg",
          "weight_limit_g": WEIGHT_LIMIT_G, "max_voltage_v": 72.0, "voltage_cap_assumed": False,

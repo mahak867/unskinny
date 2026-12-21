@@ -171,3 +171,22 @@ def test_fight_sim_upgrade_beats_baseline():
     b, a = F.run(F.baseline_config(), n=400), F.run(F.d30_config(), n=400)
     assert a["mean_win_rate"] >= b["mean_win_rate"] + 0.03
     assert min(v["win_rate"] for v in a["by_opponent"].values()) > 0.5, "no opponent archetype should be a losing matchup"
+
+
+def test_evidence_upgrades_cut_carried_damage():
+    """Modelled: the arm slip stage and tapered forks must cut arm and fork damage carried between rounds."""
+    from sim import fights as F
+    import params as P
+    assert P.ARM_SLIP_CLUTCH and P.ARM_GEAR_INTERNAL * P.ARM_BELT_RATIO == P.ARM_GEAR
+    assert P.FORK_T >= 10 and P.FORK_T_TIP < P.FORK_T and P.SPARE_FORKS
+    m, a = F.tournament(F.pr9_config(), n=800), F.tournament(F.d30_config(), n=800)
+    assert a["damage_carried"].get("arm", 0) < 0.5 * m["damage_carried"].get("arm", 1)
+    assert a["damage_carried"].get("fork", 0) < m["damage_carried"].get("fork", 1)
+
+
+def test_model_stays_in_real_record_band():
+    """Calibration check: D30's simulated win rate must not beat the best real 30 lb record (80 %)."""
+    from sim import fights as F
+    a = F.run(F.d30_config(), n=400)
+    assert 0.6 <= a["mean_win_rate"] <= 0.80
+    assert all(r["real_record"] for r in F.benchmark(n=200))

@@ -149,7 +149,7 @@ def fork(y):
     A, B = np.array([FORK_TIP_X, FLOOR_Z + (0.3 if FORK_SKIM else 1.0)]), np.array([CH_FRONT_X, CH_BOT_Z + 23.0])
     d = (B - A) / np.linalg.norm(B - A); n = np.array([d[1], -d[0]])
     if n[1] > 0: n = -n
-    A2, B2 = A + n * FORK_T, B + n * FORK_T
+    A2, B2 = A + n * FORK_T_TIP, B + n * FORK_T
     lift = (FLOOR_Z + (0.3 if FORK_SKIM else 1.0)) - min(A[1], A2[1]); A, A2, B, B2 = A + [0, lift], A2 + [0, lift], B + [0, lift], B2 + [0, lift]
     ramp = slab_y([tuple(A), tuple(B), tuple(B2), tuple(A2)], y - FORK_W / 2, y + FORK_W / 2)
     flange = box(CH_FRONT_X, CH_FRONT_X + FORK_T, y - FORK_W / 2, y + FORK_W / 2, CH_BOT_Z + 2, B[1] + 8)
