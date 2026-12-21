@@ -424,7 +424,7 @@ The D60 idea rethought for the Techfest 30 kg class: a 202 mm wide S7 drum on a 
 
 **Live page:** https://mahak867.github.io/unskinny/d30/ · [details, numbers and the 30 kg research](d30/README.md) · [builder package PDF](d30/builder/Unskinny_D30_Builder_Package.pdf) · [team pitch deck](d30/pitch/Unskinny_D30_Team_Pitch.pdf)
 
-A fight simulator (`d30/sim/fights.py`, modelled, not a physical test) ran 16,000 fights per version against eight 30 kg opponent types; four armour and drive upgrades took D30 from a 71% to a 77% simulated win rate.
+A fight simulator (`d30/sim/fights.py`, modelled, not a physical test) ran 16,000 fights per version against eight 30 kg opponent types; six upgrades took D30 from a 70% to a 76% simulated win rate, checked against public NHRL 30 lb records.
 
 ![D30 render](d30/out/render_iso.png)
 

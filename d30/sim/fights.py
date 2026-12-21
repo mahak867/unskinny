@@ -53,15 +53,26 @@ def d30_config(upgrade=None):
         "belt_guard": getattr(P, "BELT_GUARD", False),
         "drive": "belt", "invertible": True, "self_right": 0.96, "self_right_no_weapon": True,
         "push": 0.9, "pin_ability": 0.35,
+        "fork_t": P.FORK_T, "arm_clutch": getattr(P, "ARM_SLIP_CLUTCH", False),
+        "spare_forks": getattr(P, "SPARE_FORKS", False),
     }
     return cfg
+
+
+def pr9_config():
+    """D30 after the first fight-sim upgrade (PR 9), before the evidence pass:
+    8 mm forks, arm gearbox driven directly with no slip stage."""
+    c = d30_config()
+    c.update(fork_t=8.0, arm_clutch=False, spare_forks=False, mass=29.467)
+    return c
 
 
 def baseline_config():
     """D30 as merged before the fight-sim upgrade (PR 8): 6 mm 7075 rails, fixed forks
     1 mm off the floor, no top guard, unguarded belt, 28.76 kg."""
     c = d30_config()
-    c.update(name="D30", mass=28.761, ground=1.0, side_strip=0.0, top_guard=0.0, belt_guard=False)
+    c.update(name="D30", mass=28.761, ground=1.0, side_strip=0.0, top_guard=0.0, belt_guard=False,
+             fork_t=8.0, arm_clutch=False, spare_forks=False)
     c["zones"] = dict(c["zones"]); c["zones"]["side"] = ("al7075", 6.0)
     return c
 
@@ -109,6 +120,21 @@ for o in OPPONENTS:
     o.setdefault("accel", 6.0 + o["speed"])
     o.setdefault("side_strip", 0.0); o.setdefault("top_guard", 0.0); o.setdefault("belt_guard", False)
     o.setdefault("self_right_no_weapon", o["weapon"] in ("flipper", "lifter"))
+    o.setdefault("fork_t", 10.0); o.setdefault("arm_clutch", True)
+
+# Unforced failures: radio, ESC, wiring, driver error. Same for every robot, so it
+# shifts the field rather than any one matchup. CALIBRATED, not measured: chosen so
+# the archetype win rates below land in the band of real NHRL 30 lb records
+# (top-30 robots 511-298, 63 %; best, MegatRON, 52-13, 80 %), see REAL_RECORDS.
+UNFORCED_PER_FIGHT = 0.07
+
+# Public 30 lb (13.6 kg) records used to check the model, NHRL all-time stats wiki.
+REAL_RECORDS = {
+    "Hammer saw + wedge (SawBlaze-type)": ("MegatRON, articulated hammer saw", 52, 13),
+    "Vertical drum (Minotaur-type)": ("ARES, S7 vertical beater, belt drive", 34, 16),
+    "Lifter / control wedge": ("Red Storm, grappler / control", 25, 12),
+    "Vertical disc + wedge (Bite Force-type)": ("Synthesis 30, vertical spinner", 36, 36),
+}
 
 SPINNERS = ("drum_arm", "drum", "vdisc", "hbar", "toprotor")
 # where an attacker's weapon lands on the target: zone weights
@@ -128,6 +154,7 @@ class Bot:
         self.c, self.rng = cfg, rng
         self.dmg = Counter(); self.breached = set()
         self.weapon_ok, self.drive_ok, self.alive = True, 1.0, True
+        self.arm_ok, self.fork_ok = True, True
         self.spin_t = 0.0        # seconds of spin since last spin-down
         self.upside = False; self.score = Counter(); self.why = None
 
@@ -181,7 +208,7 @@ def resolve_flip(t, rng):
     if c["invertible"]:
         t.upside = not t.upside
         if c["weapon"] in ("drum_arm",):     # arm self-rights to keep the drum the right way up
-            if rng.random() < (c["self_right"] if (t.weapon_ok or c["self_right_no_weapon"]) else 0.0):
+            if t.arm_ok and rng.random() < (c["self_right"] if (t.weapon_ok or c["self_right_no_weapon"]) else 0.0):
                 t.upside = False
         return None
     ok = c["self_right"] if (t.weapon_ok or c["self_right_no_weapon"]) else 0.0
@@ -190,11 +217,15 @@ def resolve_flip(t, rng):
     return "flipped, could not self-right"
 
 
+def gnd(bot):
+    return bot.c["ground"] if bot.fork_ok else max(bot.c["ground"], 3.0)
+
+
 def engagement(a, b, rng, log):
     """One exchange between a (D30) and b. Returns KO reason for the loser or None."""
     ca, cb = a.c, b.c
     # ground game: lower leading edge gets under the other (logistic on mm difference)
-    g = 1 / (1 + math.exp(-(cb["ground"] - ca["ground"]) / 1.2))   # P(a's edge under b's)
+    g = 1 / (1 + math.exp(-(gnd(b) - gnd(a)) / 1.2))   # P(a's edge under b's)
     spd = ca["speed"] / (ca["speed"] + cb["speed"])
     ea, eb = a.stored(), b.stored()
     wa = (ea / (ea + eb + 1)) if (ea + eb) > 0 else 0.5
@@ -225,7 +256,7 @@ def strike(att, tgt, rng, log):
         w = "push"
     if w in ("flipper", "lifter", "push"):
         # gets under, then flips/lifts and pushes
-        under = 1 / (1 + math.exp(-(ct["ground"] - ca["ground"]) / 1.0))
+        under = 1 / (1 + math.exp(-(gnd(tgt) - gnd(att)) / 1.0))
         if rng.random() < under:
             att.score["ctrl"] += 2
             if w == "flipper" and rng.random() < 0.55:
@@ -271,6 +302,15 @@ def strike(att, tgt, rng, log):
                 return ko
         E *= 0.35
     att.score["dmg"] += E / 1000
+    if z == "front" and ct["weapon"] == "drum_arm":
+        # shock through the drum into the arm gearbox: Colossal Avian (UIUC) broke its arm
+        # chain and gearboxes this way; a slipping stage limits the torque that gets through
+        if tgt.arm_ok and rng.random() < 0.20 * E / 8000 * (0.25 if ct.get("arm_clutch") else 1.0):
+            tgt.arm_ok = False; log["arm_drive_broken"] += 1
+    if z in ("front", "bottom") and tgt.fork_ok and ct.get("ground", 9) < 2:
+        # bent forks lose the ground game (Colossal Avian thickened its forks after V1)
+        if rng.random() < 0.12 * E / 8000 * (8.0 / ct.get("fork_t", 8.0)) ** 2:
+            tgt.fork_ok = False; log["forks_bent"] += 1
     ko = take_hit(tgt, E, z, rng, log)
     if ko:
         return ko
@@ -280,9 +320,11 @@ def strike(att, tgt, rng, log):
     return None
 
 
-def fight(cfg_a, cfg_b, seed):
+def fight(cfg_a, cfg_b, seed, state=None):
     rng = random.Random(seed)
     a, b = Bot(cfg_a, rng), Bot(cfg_b, rng)
+    if state:                      # damage carried in from the previous fight
+        a.arm_ok, a.fork_ok = state["arm_ok"], state["fork_ok"]
     log = Counter()
     t = 0.0
     while t < 180:
@@ -291,8 +333,10 @@ def fight(cfg_a, cfg_b, seed):
         for bot in (a, b):
             bot.spin_t += dt
             # random stuck / high-centred chance, lower with an arm to unbeach
-            if rng.random() < (0.004 if bot.c["weapon"] == "drum_arm" else 0.012):
+            if rng.random() < (0.004 if bot.c["weapon"] == "drum_arm" and bot.arm_ok else 0.012):
                 return (b if bot is a else a), "stuck / high-centred", log, t
+            if rng.random() < 1 - (1 - bot.c.get("unforced", UNFORCED_PER_FIGHT)) ** (dt / 180):
+                return (b if bot is a else a), "unforced failure: radio, ESC, wiring or driver", log, t
         res = engagement(a, b, rng, log)
         if res:
             reason, loser = res
@@ -304,13 +348,13 @@ def fight(cfg_a, cfg_b, seed):
     return (a if sa >= 5.5 else b), "judges decision", log, t
 
 
-def run(cfg, n=2000, seed0=0):
+def run(cfg, n=2000, seed0=0, field=None):
     out = {}
-    for o in OPPONENTS:
+    for o in (field or OPPONENTS):
         wins, causes, how = 0, Counter(), Counter()
         for i in range(n):
             w, reason, log, t = fight(cfg, o, seed0 + i)
-            if w.c["name"] == "D30":
+            if w.c is cfg:
                 wins += 1; how[reason] += 1
             else:
                 causes[reason] += 1
@@ -329,13 +373,65 @@ def ci95(p, n):
     return round(1.96 * math.sqrt(p * (1 - p) / n), 3)
 
 
+def tournament(cfg, n=4000, rounds=5, seed0=90000):
+    """Knockout run of `rounds` fights against random opponents. Arm-drive and fork damage
+    carry over unless fixed in the pit: a spare fork pair is a 10-minute swap; a broken arm
+    gearbox is rarely fixed between rounds (MODELLED repair odds)."""
+    rng = random.Random(seed0)
+    wins, broke = 0, Counter()
+    for k in range(n):
+        st = {"arm_ok": True, "fork_ok": True}
+        for r in range(rounds):
+            o = rng.choice(OPPONENTS)
+            w, reason, log, t = fight(cfg, o, seed0 + k * 10 + r, st)
+            if w.c is not cfg:
+                break
+            a_bot = w
+            st = {"arm_ok": a_bot.arm_ok or rng.random() < 0.3,
+                  "fork_ok": a_bot.fork_ok or rng.random() < (0.95 if cfg.get("spare_forks") else 0.5)}
+            if not a_bot.arm_ok: broke["arm"] += 1
+            if not a_bot.fork_ok: broke["fork"] += 1
+        else:
+            wins += 1
+    return {"rounds": rounds, "n": n, "p_win_all": round(wins / n, 3), "damage_carried": dict(broke)}
+
+
+def reliability_sensitivity(n=1000):
+    """What a well-tested robot gains: D30 with unforced failures cut from the field rate
+    to 3 % per fight (only D30 changes). MODELLED."""
+    cfg = d30_config(); cfg["unforced"] = 0.03
+    r, t = run(cfg, n, seed0=70000), tournament(cfg, n=2000)
+    return {"unforced_per_fight": 0.03, "mean_win_rate": r["mean_win_rate"], "p_win_5": t["p_win_all"]}
+
+
+def benchmark(n=1000):
+    """Run four opponent archetypes as the subject against the field and set the model's
+    win rate beside the real 30 lb record of a robot of that type."""
+    import copy
+    rows = []
+    for o in OPPONENTS:
+        if o["name"] not in REAL_RECORDS:
+            continue
+        r = run(copy.deepcopy(o), n, seed0=50000)
+        bot, w, l = REAL_RECORDS[o["name"]]
+        rows.append({"type": o["name"], "model_win_rate": r["mean_win_rate"], "real_robot": bot,
+                     "real_record": f"{w}-{l}", "real_win_rate": round(w / (w + l), 3)})
+    return rows
+
+
 def before_after(n=2000):
-    b, a = run(baseline_config(), n), run(d30_config(), n)
-    for r in (b, a):
+    b, m, a = run(baseline_config(), n), run(pr9_config(), n), run(d30_config(), n)
+    for r in (b, m, a):
         for v in r["by_opponent"].values():
             v["ci95"] = ci95(v["win_rate"], n)
     return {"label": "MODELLED: Monte Carlo simulation, not a physical test",
-            "before": b, "after": a,
+            "before": b, "pr9": m, "after": a, "benchmark": benchmark(),
+            "tournament": {"before": tournament(baseline_config()), "pr9": tournament(pr9_config()),
+                           "after": tournament(d30_config())},
+            "well_tested": reliability_sensitivity(),
+            "unforced_per_fight": UNFORCED_PER_FIGHT, "mass_g": round(d30_config()["mass"] * 1000),
+            "evidence_upgrades": ["arm drive: 25:1 gearmotor plus a 4:1 belt stage set to slip (was 100:1 gearmotor straight onto the pivot)",
+                                  "Hardox forks tapered 10 mm at the root to 6 mm at the tip (were 8 mm flat): 1.56x the root strength for the same mass, with a spare pair in the pit kit"],
             "upgrades": ["Ti-6Al-4V side rails 4.5 mm (were 7075 6 mm)",
                          "hinged floor-skimming forks on UHMW skids, tips 0.3 mm (were fixed, 1 mm)",
                          "Ti doubler 1.0 mm over the ESC bay and on the hatch",
@@ -351,8 +447,8 @@ def plot(res, path):
     aw = [res["after"]["by_opponent"][n]["win_rate"] * 100 for n in names]
     fig, ax = plt.subplots(1, 2, figsize=(13, 5), gridspec_kw={"width_ratios": [1.6, 1]})
     y = range(len(names))
-    ax[0].barh([i + 0.2 for i in y], bw, 0.38, color="#9aa3ad", label="before upgrade")
-    ax[0].barh([i - 0.2 for i in y], aw, 0.38, color="#e2632a", label="after upgrade")
+    ax[0].barh([i + 0.2 for i in y], bw, 0.38, color="#9aa3ad", label="first draft")
+    ax[0].barh([i - 0.2 for i in y], aw, 0.38, color="#e2632a", label="now")
     ax[0].set_yticks(list(y)); ax[0].set_yticklabels(short, fontsize=9); ax[0].invert_yaxis()
     ax[0].axvline(50, color="#444", lw=0.8, ls=":"); ax[0].set_xlim(0, 100)
     ax[0].set_xlabel("D30 win rate, % of 2,000 simulated fights"); ax[0].legend(loc="lower right", fontsize=9)
@@ -373,7 +469,10 @@ if __name__ == "__main__":
     out = os.path.join(ROOT, "out")
     json.dump(res, open(os.path.join(out, "fight_results.json"), "w"), indent=1)
     plot(res, os.path.join(out, "fight_results.png"))
-    print("before", res["before"]["mean_win_rate"], "after", res["after"]["mean_win_rate"])
+    print("before", res["before"]["mean_win_rate"], "pr9", res["pr9"]["mean_win_rate"], "after", res["after"]["mean_win_rate"])
+    for r in res["benchmark"]:
+        print(r)
+    print(res["tournament"]); print(res["well_tested"])
     for n in res["before"]["by_opponent"]:
         print(f'{res["before"]["by_opponent"][n]["win_rate"]:.3f} -> {res["after"]["by_opponent"][n]["win_rate"]:.3f}  {n}')
     print(list(res["after"]["loss_causes_total"].items())[:6])

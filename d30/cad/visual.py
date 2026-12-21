@@ -258,7 +258,7 @@ def info(masses):
          "motor_mount": ("Motor cradle", "7075-T6, ties the arm plates together", kg(masses["motor_mount"])),
          "cheek_l": ("Pivot cheek and hard stop", "7075-T6, 20 mm: impacts go into the chassis, not the gearbox", kg(masses["cheek_l"])),
          "cheek_r": ("Pivot cheek and hard stop", "7075-T6, 20 mm: impacts go into the chassis, not the gearbox", kg(masses["cheek_r"])),
-         "arm_gearmotor": ("Arm gearmotor", f"1× brushless, {ARM_GEAR:.0f}:1 planetary, spur gear to the pivot", f"{BOUGHT['arm_gearmotor'] / 1000:.2f} kg"),
+         "arm_gearmotor": ("Arm gearmotor", f"1× brushless, {ARM_GEAR_INTERNAL:.0f}:1 planetary + {ARM_BELT_RATIO:.0f}:1 poly-V stage that slips under shock, to the pivot", f"{(BOUGHT['arm_gearmotor'] + BOUGHT.get('arm_belt_slip_stage', 0)) / 1000:.2f} kg"),
          "base_plate": ("Base plate", f"7075-T6, {BASE_T:.0f} mm", kg(masses["base_plate"])),
          "top_plate": ("Top plate", f"Ti-6Al-4V, {TOP_T} mm, laser marked", kg(masses["top_plate"])),
          "hatch": ("Battery hatch", f"Ti-6Al-4V, {TOP_T} mm", kg(masses["hatch"])),

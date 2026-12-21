@@ -146,10 +146,10 @@ def fork_drawing(s):
     ang = math.degrees(math.atan2(CH_BOT_Z - (FLOOR_Z + 1), CH_FRONT_X - FORK_TIP_X))
     note(ax, (-110, -190), (-60, -120), f"Ramp ≈ {abs(180 - abs(ang)):.0f}° to the floor; tip sharpened to 30°")
     note(ax, (CH_FRONT_X + 4, -180), (CH_FRONT_X + 30, -90), "Flange: 3× M8 through the bulkhead")
-    ax.text(CH_FRONT_X - 20, FLOOR_Z - 40, f"Width {FORK_W:.0f} mm. Two per robot at y = {FORK_Y[0]:+.0f} and {FORK_Y[1]:+.0f} mm. Tip 1 mm above the floor with the robot on its wheels.", fontsize=8)
+    ax.text(CH_FRONT_X - 20, FLOOR_Z - 40, f"Width {FORK_W:.0f} mm. Two per robot at y = {FORK_Y[0]:+.0f} and {FORK_Y[1]:+.0f} mm. Hinged; tip rides 0.3 mm above the floor on UHMW skids.", fontsize=8)
     ax.set_xlim(CH_FRONT_X - 60, FORK_TIP_X + 90); ax.set_ylim(FLOOR_Z - 55, bbx.zmax + 50)
-    title_block(fig, "Front wedgelet (side profile)", "UD30-006", "Hardox 500 wear plate", f"{FORK_T:.0f} mm", "2 + 2 spares",
-                "Laser cut flat pattern, brake bend (R ≥ 3t), weld gussets optional; do not heat the edge more than needed.",
+    title_block(fig, "Front wedgelet (side profile)", "UD30-006", "Hardox 500 wear plate", f"{FORK_T:.0f}→{FORK_T_TIP:.0f} mm taper", "2 + 2 spares",
+                f"Water-jet from {FORK_T:.0f} mm plate, grind the ramp face to taper to {FORK_T_TIP:.0f} mm at the tip (keep full thickness at the root, where it bends); do not heat the edge more than needed.",
                 f"Shim at the flange to set the tip height. Mass {mass_g(s, 'fork_l', 'hardox') / 1000:.2f} kg each.")
     save(fig, "UD30-006_wedgelet")
 

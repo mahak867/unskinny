@@ -80,7 +80,7 @@ wire([(10.6, 11.2), (10.6, 0.6), (SX + 1.2, 0.6), (SX + 1.2, SY + 1.8)], RED); d
 wire([(SX + 0.4, SY), (SX + 0.4, GB)], BLK); dot(SX + 0.4, GB, BLK)
 phases(SX + 3.0, (SY + 1.2, SY + 0.9, SY + 0.6), 8.2, lw=1.6)
 ax.add_patch(Circle((9.1, SY + 0.9), 0.4, fc="white", ec=PH, lw=2)); ax.text(9.1, SY + 0.9, "M\n3~", ha="center", va="center", fontsize=8, color=PH, weight="bold")
-ax.text(9.6, SY + 0.9, f"ARM MOTORS ×2\n{ARM_KV:.0f} kV · {ARM_GEAR:.0f}:1", fontsize=8, color=PH, va="center")
+ax.text(9.6, SY + 0.9, f"ARM MOTOR ×{ARM_MOTORS}\n{ARM_KV:.0f} kV · {ARM_GEAR_INTERNAL:.0f}:1 + {ARM_BELT_RATIO:.0f}:1 belt", fontsize=8, color=PH, va="center")
 
 # --- Receivers: drive, weapon and srimech on RX1; kill on RX2 ---
 RX = 0.4

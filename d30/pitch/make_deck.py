@@ -29,7 +29,8 @@ CHECKED = [  # item, qty note, low, high, source
 ESTIMATES = [
     ("Drive gearmotors, brushless 10:1 (+1 spare)", "5", 40000, 75000),
     ("Drive ESCs, dual channel (+1 spare)", "3", 15000, 30000),
-    ("Arm gearmotor 100:1 (+1 spare)", "2", 15000, 30000),
+    ("Arm gearmotor 25:1 (+1 spare)", "2", 15000, 30000),
+    ("Arm slip stage: 4:1 poly-V belt, pulleys, tensioner", "1 set", 1500, 3000),
     ("Wheels Ø140 + hubs", "6", 6000, 12000),
     ("S7 drum: stock, CNC, heat treatment", "1", 20000, 40000),
     ("Hardox 500 laser cutting (bulkhead, rear wall, forks)", "1 set", 8000, 15000),
@@ -117,6 +118,19 @@ slides.append(f'''<section><h2>Simulated fights: what beat D30, and the fix</h2>
 <p class="foot">Modelled, not measured: seeded Monte Carlo, {A["n_per_opponent"]:,} fights per opponent, ±2 points. Opponents are archetypes built from published designs, not copies of real robots.</p></div></div></section>''')
 
 upg = "".join(f"<li>{u}</li>" for u in fr["upgrades"])
+T, BM, WT = fr["tournament"], fr["benchmark"], fr["well_tested"]
+bench_rows = "".join(f'<tr><td>{r["real_robot"].split(",")[0]}</td><td>{r["type"].split(" (")[0]}</td><td class="n">{r["real_record"]}</td><td class="n">{pct(r["model_win_rate"])}</td></tr>' for r in BM)
+slides.append(f'''<section><h2>Checked against real robots</h2>
+<div class="cols c2"><div>
+<p class="lead">The best real 30 lb robot ever is 52–13 (80%). The top 30 average 63%. D30's simulated <b>{pct(A["mean_win_rate"])}</b> sits inside that band, not above it.</p>
+<table class="mini"><tr><th>Real robot</th><th>Type in our model</th><th class="n">Real record</th><th class="n">Model</th></tr>{bench_rows}</table>
+<p>The model gets the order of threats right: a hammer saw is D30's hardest fight, and a hammer saw holds the best real record.</p></div><div>
+<div class="cards">
+<div style="width:100%"><b>Two fixes from real failures</b><p>UIUC's Colossal Avian broke its arm gearbox and bent its forks. D30 now drives its arm through a belt stage that slips under shock, and tapers its forks 10 to 6 mm, with a spare pair.</p></div>
+<div style="width:100%"><b>Five fights in a row</b><p>Arm damage carried between rounds falls by about 70%, bent forks by about half. Chance of winning a five-fight bracket: {pct(T["before"]["p_win_all"])} first draft, {pct(T["after"]["p_win_all"])} now.</p></div>
+<div style="width:100%"><b>The biggest lever is testing</b><p>Real top robots lose to their own failures. Cutting unforced failures from {pct(fr["unforced_per_fight"])} to {pct(WT["unforced_per_fight"])} a fight gives {pct(WT["mean_win_rate"])} per fight and {pct(WT["p_win_5"])} for five straight wins, with no extra weight.</p></div></div></div></div>
+<p class="foot">Real records: NHRL all-time 30 lb statistics (wiki.nhrl.io); Colossal Avian (Illinois Robotics); Ask Aaron lifter FAQ. Model: modelled, not measured.</p></section>''')
+
 slides.append(f'''<section><h2>The upgrade, and where D30 is still weakest</h2><div class="cols"><div>
 <h3>Four changes, still under 30 kg</h3><ol>{upg}</ol>
 <p>Mass went from 28,761 g to {s["total_mass_g"]:,.0f} g, leaving {30000 - s["total_mass_g"]:,.0f} g for wiring and paint.</p></div><div>
@@ -169,7 +183,7 @@ slides.append('''<section><h2>What's already done</h2><div class="cols"><div><ul
 </ul></div><div><img class="big" src="../out/render_weapon_closeup.png"></div></div></section>''')
 
 slides.append(f'''<section><h2>Draft abstract for Techfest shortlisting</h2>
-<div class="abstract"><p><b>Unskinny D30</b> is a 30 kg combat robot built around a 202 mm wide S7 tool-steel drum on a powered arm. The drum stores about {s["weapon_energy_J"] / 1000:.1f} kJ at {s["weapon_rpm"]:,} rpm and reaches 90% speed in {s["spinup_90pct_s"]} s on a 12S (50.4 V) pack, and its own brake stops it in under 7 s. The arm, driven by a 100:1 gearmotor, raises the drum to meet attacks from above, lifts opponents and rights the robot even with the drum stopped; the chassis is invertible. Armour is Hardox 500 at the front and rear and Ti-6Al-4V on the sides and top. We designed D30 in code: full CAD, a physics model and a fight simulator that tested it against eight opponent types and drove four armour and drive upgrades before any metal was cut. Safety: radio E-stop, a reachable main switch, a weapon lock pin and foam-mounted packs.</p></div>
+<div class="abstract"><p><b>Unskinny D30</b> is a 30 kg combat robot built around a 202 mm wide S7 tool-steel drum on a powered arm. The drum stores about {s["weapon_energy_J"] / 1000:.1f} kJ at {s["weapon_rpm"]:,} rpm and reaches 90% speed in {s["spinup_90pct_s"]} s on a 12S (50.4 V) pack, and its own brake stops it in under 7 s. The arm, driven by a gearmotor through a belt stage that slips under shock, raises the drum to meet attacks from above, lifts opponents and rights the robot even with the drum stopped; the chassis is invertible. Armour is Hardox 500 at the front and rear and Ti-6Al-4V on the sides and top. We designed D30 in code: full CAD, a physics model and a fight simulator that tested it against eight opponent types and drove six armour and drive upgrades before any metal was cut, checked against the published records of real 30 lb robots. Safety: radio E-stop, a reachable main switch, a weapon lock pin and foam-mounted packs.</p></div>
 <p class="foot">Draft only: update the numbers from the built robot and the video before submitting.</p></section>''')
 
 css = '''@page{size:338.67mm 190.5mm;margin:0}

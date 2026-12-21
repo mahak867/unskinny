@@ -1,464 +1,808 @@
 {
  "label": "MODELLED: Monte Carlo simulation, not a physical test",
  "before": {
-  "mean_win_rate": 0.708,
+  "mean_win_rate": 0.698,
   "n_per_opponent": 2000,
   "by_opponent": {
    "Horizontal bar (Tombstone-type)": {
-    "win_rate": 0.589,
+    "win_rate": 0.599,
     "wins_by": {
-     "flipped, could not self-right": 484,
-     "pushed into arena hazard": 190,
-     "stuck / high-centred": 189,
-     "bottom armour breached: battery or power hit": 133,
-     "judges decision": 69,
-     "side armour breached: battery or power hit": 59,
-     "rear armour breached: battery or power hit": 24,
-     "bottom armour breached: drive destroyed": 14,
-     "side armour breached: drive destroyed": 11,
-     "rear armour breached: drive destroyed": 4
+     "flipped, could not self-right": 481,
+     "stuck / high-centred": 220,
+     "pushed into arena hazard": 179,
+     "bottom armour breached: battery or power hit": 114,
+     "unforced failure: radio, ESC, wiring or driver": 60,
+     "side armour breached: battery or power hit": 51,
+     "judges decision": 48,
+     "rear armour breached: battery or power hit": 17,
+     "bottom armour breached: drive destroyed": 13,
+     "side armour breached: drive destroyed": 12,
+     "rear armour breached: drive destroyed": 2
     },
     "losses_by": {
-     "side armour breached: battery or power hit": 422,
-     "judges decision": 153,
-     "side armour breached: drive destroyed": 107,
-     "stuck / high-centred": 66,
-     "rear armour breached: battery or power hit": 50,
+     "side armour breached: battery or power hit": 389,
+     "judges decision": 126,
+     "side armour breached: drive destroyed": 90,
+     "stuck / high-centred": 83,
+     "unforced failure: radio, ESC, wiring or driver": 50,
+     "rear armour breached: battery or power hit": 41,
      "rear armour breached: drive destroyed": 16,
      "front armour breached: battery or power hit": 6,
-     "front armour breached: drive destroyed": 3
+     "front armour breached: drive destroyed": 2
     },
     "source": "Tombstone listed as horizontal bar spinner [6]; energy density from [4]",
-    "ci95": 0.022
+    "ci95": 0.021
    },
    "Vertical drum (Minotaur-type)": {
-    "win_rate": 0.771,
+    "win_rate": 0.73,
     "wins_by": {
-     "judges decision": 320,
-     "stuck / high-centred": 293,
-     "side armour breached: battery or power hit": 220,
-     "pushed into arena hazard": 197,
-     "bottom armour breached: battery or power hit": 179,
-     "rear armour breached: battery or power hit": 78,
-     "top armour breached: battery or power hit": 71,
-     "side armour breached: drive destroyed": 62,
-     "bottom armour breached: drive destroyed": 37,
-     "top armour breached: drive destroyed": 28,
-     "rear armour breached: drive destroyed": 23,
-     "front armour breached: battery or power hit": 18,
-     "front armour breached: drive destroyed": 16
+     "judges decision": 260,
+     "stuck / high-centred": 253,
+     "side armour breached: battery or power hit": 206,
+     "bottom armour breached: battery or power hit": 183,
+     "pushed into arena hazard": 155,
+     "unforced failure: radio, ESC, wiring or driver": 91,
+     "rear armour breached: battery or power hit": 76,
+     "top armour breached: battery or power hit": 69,
+     "side armour breached: drive destroyed": 61,
+     "bottom armour breached: drive destroyed": 33,
+     "rear armour breached: drive destroyed": 22,
+     "front armour breached: battery or power hit": 22,
+     "top armour breached: drive destroyed": 20,
+     "front armour breached: drive destroyed": 8
     },
     "losses_by": {
+     "stuck / high-centred": 127,
      "judges decision": 127,
-     "bottom armour breached: battery or power hit": 115,
-     "stuck / high-centred": 105,
-     "side armour breached: battery or power hit": 72,
-     "bottom armour breached: drive destroyed": 15,
-     "side armour breached: drive destroyed": 11,
-     "pushed into arena hazard": 9,
-     "top armour breached: drive destroyed": 2,
-     "top armour breached: battery or power hit": 1,
-     "front armour breached: battery or power hit": 1
+     "bottom armour breached: battery or power hit": 106,
+     "unforced failure: radio, ESC, wiring or driver": 74,
+     "side armour breached: battery or power hit": 62,
+     "side armour breached: drive destroyed": 20,
+     "top armour breached: battery or power hit": 10,
+     "pushed into arena hazard": 7,
+     "bottom armour breached: drive destroyed": 6,
+     "top armour breached: drive destroyed": 2
     },
     "source": "Minotaur record and failures [2]",
-    "ci95": 0.018
+    "ci95": 0.019
    },
    "Vertical disc + wedge (Bite Force-type)": {
-    "win_rate": 0.635,
+    "win_rate": 0.612,
     "wins_by": {
-     "flipped, could not self-right": 415,
-     "stuck / high-centred": 279,
-     "bottom armour breached: battery or power hit": 171,
-     "pushed into arena hazard": 163,
-     "judges decision": 161,
+     "flipped, could not self-right": 394,
+     "stuck / high-centred": 271,
+     "bottom armour breached: battery or power hit": 176,
+     "judges decision": 121,
+     "pushed into arena hazard": 106,
+     "unforced failure: radio, ESC, wiring or driver": 83,
      "side armour breached: battery or power hit": 39,
-     "bottom armour breached: drive destroyed": 23,
-     "front armour breached: battery or power hit": 7,
-     "side armour breached: drive destroyed": 7,
-     "rear armour breached: battery or power hit": 3,
-     "rear armour breached: drive destroyed": 1,
-     "front armour breached: drive destroyed": 1
+     "bottom armour breached: drive destroyed": 20,
+     "front armour breached: battery or power hit": 5,
+     "side armour breached: drive destroyed": 5,
+     "rear armour breached: battery or power hit": 4
     },
     "losses_by": {
-     "judges decision": 211,
-     "bottom armour breached: battery or power hit": 175,
-     "side armour breached: battery or power hit": 157,
-     "stuck / high-centred": 89,
-     "pushed into arena hazard": 35,
-     "side armour breached: drive destroyed": 22,
-     "bottom armour breached: drive destroyed": 21,
+     "judges decision": 182,
+     "bottom armour breached: battery or power hit": 146,
+     "side armour breached: battery or power hit": 137,
+     "stuck / high-centred": 134,
+     "unforced failure: radio, ESC, wiring or driver": 66,
+     "side armour breached: drive destroyed": 30,
+     "pushed into arena hazard": 29,
+     "bottom armour breached: drive destroyed": 22,
+     "top armour breached: battery or power hit": 12,
      "front armour breached: battery or power hit": 12,
-     "top armour breached: battery or power hit": 3,
-     "top armour breached: drive destroyed": 3,
-     "front armour breached: drive destroyed": 2
+     "front armour breached: drive destroyed": 4,
+     "top armour breached: drive destroyed": 2
     },
     "source": "Bite Force vertical spinner redesign (2018) [7]",
     "ci95": 0.021
    },
    "Pneumatic flipper (Bronco-type)": {
-    "win_rate": 0.738,
+    "win_rate": 0.727,
     "wins_by": {
-     "judges decision": 586,
-     "stuck / high-centred": 365,
-     "bottom armour breached: battery or power hit": 141,
-     "side armour breached: battery or power hit": 120,
-     "rear armour breached: battery or power hit": 104,
-     "flipped, could not self-right": 74,
-     "side armour breached: drive destroyed": 30,
-     "bottom armour breached: drive destroyed": 30,
+     "judges decision": 500,
+     "stuck / high-centred": 332,
+     "side armour breached: battery or power hit": 141,
+     "bottom armour breached: battery or power hit": 136,
+     "unforced failure: radio, ESC, wiring or driver": 99,
+     "rear armour breached: battery or power hit": 93,
+     "flipped, could not self-right": 70,
+     "bottom armour breached: drive destroyed": 28,
+     "side armour breached: drive destroyed": 24,
      "rear armour breached: drive destroyed": 17,
-     "front armour breached: battery or power hit": 6,
+     "front armour breached: battery or power hit": 10,
      "front armour breached: drive destroyed": 3
     },
     "losses_by": {
-     "pushed into arena hazard": 426,
-     "stuck / high-centred": 98
+     "pushed into arena hazard": 342,
+     "stuck / high-centred": 112,
+     "unforced failure: radio, ESC, wiring or driver": 93
     },
     "source": "flipper archetype (Bombshell flipped Minotaur [2]); no specs opened",
-    "ci95": 0.019
+    "ci95": 0.02
    },
    "Lifter / control wedge": {
-    "win_rate": 0.634,
+    "win_rate": 0.642,
     "wins_by": {
-     "judges decision": 670,
-     "stuck / high-centred": 324,
-     "bottom armour breached: battery or power hit": 132,
-     "flipped, could not self-right": 70,
-     "side armour breached: battery or power hit": 49,
-     "bottom armour breached: drive destroyed": 13,
-     "side armour breached: drive destroyed": 8,
-     "rear armour breached: battery or power hit": 3
+     "judges decision": 557,
+     "stuck / high-centred": 336,
+     "bottom armour breached: battery or power hit": 142,
+     "unforced failure: radio, ESC, wiring or driver": 87,
+     "side armour breached: battery or power hit": 71,
+     "flipped, could not self-right": 67,
+     "bottom armour breached: drive destroyed": 15,
+     "side armour breached: drive destroyed": 5,
+     "rear armour breached: battery or power hit": 4,
+     "rear armour breached: drive destroyed": 1
     },
     "losses_by": {
-     "pushed into arena hazard": 625,
-     "stuck / high-centred": 106
+     "pushed into arena hazard": 502,
+     "unforced failure: radio, ESC, wiring or driver": 108,
+     "stuck / high-centred": 105
     },
     "source": "control-bot archetype",
     "ci95": 0.021
    },
    "Hammer saw + wedge (SawBlaze-type)": {
-    "win_rate": 0.571,
+    "win_rate": 0.585,
     "wins_by": {
-     "stuck / high-centred": 269,
-     "bottom armour breached: battery or power hit": 245,
-     "flipped, could not self-right": 221,
-     "judges decision": 175,
-     "side armour breached: battery or power hit": 95,
-     "bottom armour breached: drive destroyed": 42,
-     "pushed into arena hazard": 36,
-     "side armour breached: drive destroyed": 24,
+     "stuck / high-centred": 272,
+     "bottom armour breached: battery or power hit": 234,
+     "flipped, could not self-right": 203,
+     "judges decision": 158,
+     "unforced failure: radio, ESC, wiring or driver": 90,
+     "side armour breached: battery or power hit": 86,
+     "pushed into arena hazard": 45,
+     "bottom armour breached: drive destroyed": 26,
+     "side armour breached: drive destroyed": 23,
      "rear armour breached: battery or power hit": 14,
-     "front armour breached: battery or power hit": 13,
-     "front armour breached: drive destroyed": 4,
-     "rear armour breached: drive destroyed": 4
+     "front armour breached: battery or power hit": 14,
+     "front armour breached: drive destroyed": 3,
+     "rear armour breached: drive destroyed": 2
     },
     "losses_by": {
-     "top armour breached: battery or power hit": 516,
-     "judges decision": 124,
-     "top armour breached: drive destroyed": 103,
-     "stuck / high-centred": 78,
-     "pushed into arena hazard": 35,
-     "side armour breached: battery or power hit": 2
+     "top armour breached: battery or power hit": 481,
+     "judges decision": 108,
+     "top armour breached: drive destroyed": 88,
+     "stuck / high-centred": 77,
+     "unforced failure: radio, ESC, wiring or driver": 53,
+     "pushed into arena hazard": 21,
+     "side armour breached: battery or power hit": 1,
+     "side armour breached: drive destroyed": 1
     },
     "source": "SawBlaze listed as overhead saw, hammer or cutting [9]; beat Minotaur [2]",
     "ci95": 0.022
    },
    "Top rotor, Indian Techfest-type": {
-    "win_rate": 0.807,
+    "win_rate": 0.801,
     "wins_by": {
-     "flipped, could not self-right": 741,
-     "stuck / high-centred": 227,
-     "bottom armour breached: battery or power hit": 169,
-     "judges decision": 144,
-     "pushed into arena hazard": 123,
-     "side armour breached: battery or power hit": 105,
-     "rear armour breached: battery or power hit": 30,
-     "side armour breached: drive destroyed": 26,
-     "bottom armour breached: drive destroyed": 25,
-     "front armour breached: battery or power hit": 15,
-     "front armour breached: drive destroyed": 6,
-     "rear armour breached: drive destroyed": 3
+     "flipped, could not self-right": 718,
+     "stuck / high-centred": 216,
+     "bottom armour breached: battery or power hit": 155,
+     "judges decision": 134,
+     "pushed into arena hazard": 124,
+     "side armour breached: battery or power hit": 99,
+     "unforced failure: radio, ESC, wiring or driver": 65,
+     "side armour breached: drive destroyed": 34,
+     "bottom armour breached: drive destroyed": 19,
+     "rear armour breached: battery or power hit": 16,
+     "front armour breached: battery or power hit": 16,
+     "rear armour breached: drive destroyed": 4,
+     "front armour breached: drive destroyed": 2
     },
     "losses_by": {
-     "side armour breached: battery or power hit": 184,
-     "judges decision": 90,
-     "stuck / high-centred": 88,
-     "side armour breached: drive destroyed": 24
+     "side armour breached: battery or power hit": 179,
+     "stuck / high-centred": 69,
+     "unforced failure: radio, ESC, wiring or driver": 63,
+     "judges decision": 61,
+     "side armour breached: drive destroyed": 26
     },
     "source": "Bramhaputra, Techfest 2019: top rotor, e-bike motor, steel armour [8]",
     "ci95": 0.017
    },
    "Vertical disc, DC drive, Indian Techfest-type": {
-    "win_rate": 0.916,
+    "win_rate": 0.889,
     "wins_by": {
-     "flipped, could not self-right": 855,
-     "stuck / high-centred": 231,
-     "bottom armour breached: battery or power hit": 189,
-     "side armour breached: battery or power hit": 140,
-     "judges decision": 140,
-     "pushed into arena hazard": 77,
-     "front armour breached: battery or power hit": 46,
-     "rear armour breached: battery or power hit": 45,
-     "side armour breached: drive destroyed": 38,
-     "bottom armour breached: drive destroyed": 31,
-     "front armour breached: drive destroyed": 22,
-     "rear armour breached: drive destroyed": 19
+     "flipped, could not self-right": 796,
+     "stuck / high-centred": 206,
+     "bottom armour breached: battery or power hit": 173,
+     "side armour breached: battery or power hit": 150,
+     "judges decision": 120,
+     "pushed into arena hazard": 99,
+     "unforced failure: radio, ESC, wiring or driver": 65,
+     "rear armour breached: battery or power hit": 42,
+     "front armour breached: battery or power hit": 38,
+     "bottom armour breached: drive destroyed": 33,
+     "side armour breached: drive destroyed": 31,
+     "front armour breached: drive destroyed": 17,
+     "rear armour breached: drive destroyed": 9
     },
     "losses_by": {
-     "stuck / high-centred": 63,
-     "judges decision": 53,
-     "bottom armour breached: battery or power hit": 34,
-     "side armour breached: battery or power hit": 13,
-     "side armour breached: drive destroyed": 3,
-     "bottom armour breached: drive destroyed": 1
+     "stuck / high-centred": 80,
+     "unforced failure: radio, ESC, wiring or driver": 57,
+     "judges decision": 38,
+     "bottom armour breached: battery or power hit": 35,
+     "side armour breached: battery or power hit": 7,
+     "pushed into arena hazard": 3,
+     "side armour breached: drive destroyed": 1
     },
     "source": "inferred: brushed DC drive, mild steel, common at Indian events; no published specs",
-    "ci95": 0.012
+    "ci95": 0.014
    }
   },
   "loss_causes_total": {
-   "pushed into arena hazard": 1130,
-   "side armour breached: battery or power hit": 850,
-   "judges decision": 758,
-   "stuck / high-centred": 693,
-   "top armour breached: battery or power hit": 520,
-   "bottom armour breached: battery or power hit": 324,
-   "side armour breached: drive destroyed": 167,
-   "top armour breached: drive destroyed": 108,
-   "rear armour breached: battery or power hit": 50,
-   "bottom armour breached: drive destroyed": 37,
-   "front armour breached: battery or power hit": 19,
+   "pushed into arena hazard": 904,
+   "stuck / high-centred": 787,
+   "side armour breached: battery or power hit": 775,
+   "judges decision": 642,
+   "unforced failure: radio, ESC, wiring or driver": 564,
+   "top armour breached: battery or power hit": 503,
+   "bottom armour breached: battery or power hit": 287,
+   "side armour breached: drive destroyed": 168,
+   "top armour breached: drive destroyed": 92,
+   "rear armour breached: battery or power hit": 41,
+   "bottom armour breached: drive destroyed": 28,
+   "front armour breached: battery or power hit": 18,
    "rear armour breached: drive destroyed": 16,
-   "front armour breached: drive destroyed": 5
+   "front armour breached: drive destroyed": 6
   }
  },
- "after": {
-  "mean_win_rate": 0.774,
+ "pr9": {
+  "mean_win_rate": 0.755,
   "n_per_opponent": 2000,
   "by_opponent": {
    "Horizontal bar (Tombstone-type)": {
     "win_rate": 0.691,
     "wins_by": {
-     "flipped, could not self-right": 619,
-     "stuck / high-centred": 208,
-     "bottom armour breached: battery or power hit": 187,
-     "pushed into arena hazard": 122,
-     "side armour breached: battery or power hit": 87,
-     "judges decision": 78,
-     "bottom armour breached: drive destroyed": 26,
-     "rear armour breached: battery or power hit": 26,
-     "side armour breached: drive destroyed": 21,
-     "rear armour breached: drive destroyed": 7
+     "flipped, could not self-right": 647,
+     "stuck / high-centred": 205,
+     "bottom armour breached: battery or power hit": 147,
+     "pushed into arena hazard": 110,
+     "side armour breached: battery or power hit": 80,
+     "unforced failure: radio, ESC, wiring or driver": 69,
+     "judges decision": 61,
+     "rear armour breached: battery or power hit": 28,
+     "side armour breached: drive destroyed": 16,
+     "bottom armour breached: drive destroyed": 13,
+     "rear armour breached: drive destroyed": 5,
+     "front armour breached: battery or power hit": 1
     },
     "losses_by": {
-     "side armour breached: battery or power hit": 301,
-     "judges decision": 123,
-     "stuck / high-centred": 72,
-     "side armour breached: drive destroyed": 70,
-     "rear armour breached: battery or power hit": 36,
-     "rear armour breached: drive destroyed": 12,
-     "front armour breached: battery or power hit": 3,
-     "front armour breached: drive destroyed": 2
+     "side armour breached: battery or power hit": 287,
+     "judges decision": 102,
+     "stuck / high-centred": 73,
+     "side armour breached: drive destroyed": 59,
+     "unforced failure: radio, ESC, wiring or driver": 50,
+     "rear armour breached: battery or power hit": 38,
+     "rear armour breached: drive destroyed": 6,
+     "front armour breached: battery or power hit": 3
     },
     "source": "Tombstone listed as horizontal bar spinner [6]; energy density from [4]",
     "ci95": 0.02
    },
    "Vertical drum (Minotaur-type)": {
-    "win_rate": 0.833,
+    "win_rate": 0.775,
     "wins_by": {
-     "judges decision": 348,
-     "stuck / high-centred": 301,
-     "side armour breached: battery or power hit": 270,
-     "bottom armour breached: battery or power hit": 226,
-     "pushed into arena hazard": 106,
-     "rear armour breached: battery or power hit": 99,
-     "top armour breached: battery or power hit": 86,
-     "side armour breached: drive destroyed": 76,
-     "bottom armour breached: drive destroyed": 47,
-     "top armour breached: drive destroyed": 42,
-     "front armour breached: battery or power hit": 26,
-     "rear armour breached: drive destroyed": 23,
-     "front armour breached: drive destroyed": 16
+     "judges decision": 292,
+     "stuck / high-centred": 263,
+     "side armour breached: battery or power hit": 245,
+     "bottom armour breached: battery or power hit": 212,
+     "pushed into arena hazard": 102,
+     "unforced failure: radio, ESC, wiring or driver": 91,
+     "rear armour breached: battery or power hit": 86,
+     "top armour breached: battery or power hit": 80,
+     "side armour breached: drive destroyed": 69,
+     "bottom armour breached: drive destroyed": 38,
+     "rear armour breached: drive destroyed": 28,
+     "front armour breached: battery or power hit": 20,
+     "top armour breached: drive destroyed": 17,
+     "front armour breached: drive destroyed": 7
     },
     "losses_by": {
-     "bottom armour breached: battery or power hit": 104,
-     "stuck / high-centred": 99,
-     "judges decision": 79,
-     "side armour breached: battery or power hit": 29,
-     "bottom armour breached: drive destroyed": 12,
-     "pushed into arena hazard": 6,
-     "top armour breached: battery or power hit": 2,
-     "side armour breached: drive destroyed": 2,
-     "front armour breached: battery or power hit": 1
+     "stuck / high-centred": 131,
+     "bottom armour breached: battery or power hit": 102,
+     "judges decision": 85,
+     "unforced failure: radio, ESC, wiring or driver": 84,
+     "side armour breached: battery or power hit": 27,
+     "pushed into arena hazard": 8,
+     "side armour breached: drive destroyed": 7,
+     "bottom armour breached: drive destroyed": 4,
+     "top armour breached: drive destroyed": 1,
+     "top armour breached: battery or power hit": 1
     },
     "source": "Minotaur record and failures [2]",
-    "ci95": 0.016
+    "ci95": 0.018
    },
    "Vertical disc + wedge (Bite Force-type)": {
-    "win_rate": 0.732,
+    "win_rate": 0.701,
     "wins_by": {
-     "flipped, could not self-right": 508,
-     "stuck / high-centred": 279,
-     "bottom armour breached: battery or power hit": 232,
-     "judges decision": 204,
-     "pushed into arena hazard": 99,
-     "side armour breached: battery or power hit": 77,
-     "bottom armour breached: drive destroyed": 33,
-     "side armour breached: drive destroyed": 11,
-     "front armour breached: battery or power hit": 9,
+     "flipped, could not self-right": 485,
+     "stuck / high-centred": 242,
+     "bottom armour breached: battery or power hit": 218,
+     "judges decision": 153,
+     "unforced failure: radio, ESC, wiring or driver": 86,
+     "pushed into arena hazard": 80,
+     "side armour breached: battery or power hit": 79,
+     "bottom armour breached: drive destroyed": 32,
+     "side armour breached: drive destroyed": 12,
      "rear armour breached: battery or power hit": 9,
-     "front armour breached: drive destroyed": 2
+     "front armour breached: battery or power hit": 5,
+     "front armour breached: drive destroyed": 1
     },
     "losses_by": {
-     "bottom armour breached: battery or power hit": 151,
-     "judges decision": 149,
-     "stuck / high-centred": 94,
-     "side armour breached: battery or power hit": 79,
-     "pushed into arena hazard": 25,
-     "bottom armour breached: drive destroyed": 16,
-     "side armour breached: drive destroyed": 13,
+     "judges decision": 139,
+     "bottom armour breached: battery or power hit": 131,
+     "stuck / high-centred": 128,
+     "unforced failure: radio, ESC, wiring or driver": 72,
+     "side armour breached: battery or power hit": 54,
+     "pushed into arena hazard": 28,
+     "top armour breached: battery or power hit": 16,
+     "side armour breached: drive destroyed": 15,
+     "bottom armour breached: drive destroyed": 8,
      "front armour breached: battery or power hit": 6,
-     "top armour breached: battery or power hit": 2,
-     "front armour breached: drive destroyed": 2
+     "front armour breached: drive destroyed": 1
     },
     "source": "Bite Force vertical spinner redesign (2018) [7]",
-    "ci95": 0.019
+    "ci95": 0.02
    },
    "Pneumatic flipper (Bronco-type)": {
-    "win_rate": 0.793,
+    "win_rate": 0.776,
     "wins_by": {
-     "judges decision": 622,
-     "stuck / high-centred": 335,
-     "bottom armour breached: battery or power hit": 168,
-     "side armour breached: battery or power hit": 154,
-     "rear armour breached: battery or power hit": 113,
-     "flipped, could not self-right": 84,
-     "bottom armour breached: drive destroyed": 37,
-     "side armour breached: drive destroyed": 33,
-     "rear armour breached: drive destroyed": 26,
-     "front armour breached: battery or power hit": 13,
+     "judges decision": 555,
+     "stuck / high-centred": 326,
+     "bottom armour breached: battery or power hit": 157,
+     "side armour breached: battery or power hit": 153,
+     "rear armour breached: battery or power hit": 100,
+     "unforced failure: radio, ESC, wiring or driver": 89,
+     "flipped, could not self-right": 75,
+     "side armour breached: drive destroyed": 34,
+     "bottom armour breached: drive destroyed": 33,
+     "front armour breached: battery or power hit": 16,
+     "rear armour breached: drive destroyed": 13,
      "front armour breached: drive destroyed": 2
     },
     "losses_by": {
-     "pushed into arena hazard": 303,
-     "stuck / high-centred": 110
+     "pushed into arena hazard": 242,
+     "stuck / high-centred": 112,
+     "unforced failure: radio, ESC, wiring or driver": 93
     },
     "source": "flipper archetype (Bombshell flipped Minotaur [2]); no specs opened",
     "ci95": 0.018
    },
    "Lifter / control wedge": {
-    "win_rate": 0.69,
+    "win_rate": 0.705,
     "wins_by": {
-     "judges decision": 678,
-     "stuck / high-centred": 340,
-     "bottom armour breached: battery or power hit": 169,
-     "flipped, could not self-right": 77,
-     "side armour breached: battery or power hit": 76,
-     "bottom armour breached: drive destroyed": 24,
-     "side armour breached: drive destroyed": 12,
-     "rear armour breached: battery or power hit": 4
+     "judges decision": 627,
+     "stuck / high-centred": 338,
+     "bottom armour breached: battery or power hit": 148,
+     "unforced failure: radio, ESC, wiring or driver": 97,
+     "side armour breached: battery or power hit": 83,
+     "flipped, could not self-right": 78,
+     "bottom armour breached: drive destroyed": 21,
+     "side armour breached: drive destroyed": 16,
+     "rear armour breached: battery or power hit": 2
     },
     "losses_by": {
-     "pushed into arena hazard": 495,
-     "stuck / high-centred": 125
+     "pushed into arena hazard": 383,
+     "unforced failure: radio, ESC, wiring or driver": 104,
+     "stuck / high-centred": 103
     },
     "source": "control-bot archetype",
     "ci95": 0.02
    },
    "Hammer saw + wedge (SawBlaze-type)": {
-    "win_rate": 0.646,
+    "win_rate": 0.625,
     "wins_by": {
-     "stuck / high-centred": 278,
-     "bottom armour breached: battery or power hit": 269,
-     "judges decision": 242,
-     "flipped, could not self-right": 237,
-     "side armour breached: battery or power hit": 102,
-     "pushed into arena hazard": 50,
-     "bottom armour breached: drive destroyed": 36,
-     "side armour breached: drive destroyed": 29,
-     "front armour breached: battery or power hit": 23,
-     "rear armour breached: battery or power hit": 14,
-     "rear armour breached: drive destroyed": 7,
-     "front armour breached: drive destroyed": 6
+     "stuck / high-centred": 271,
+     "bottom armour breached: battery or power hit": 244,
+     "flipped, could not self-right": 235,
+     "judges decision": 179,
+     "side armour breached: battery or power hit": 93,
+     "unforced failure: radio, ESC, wiring or driver": 84,
+     "pushed into arena hazard": 48,
+     "bottom armour breached: drive destroyed": 31,
+     "front armour breached: battery or power hit": 25,
+     "side armour breached: drive destroyed": 22,
+     "rear armour breached: battery or power hit": 11,
+     "front armour breached: drive destroyed": 5,
+     "rear armour breached: drive destroyed": 3
     },
     "losses_by": {
-     "top armour breached: battery or power hit": 453,
-     "top armour breached: drive destroyed": 90,
-     "stuck / high-centred": 80,
-     "judges decision": 61,
-     "pushed into arena hazard": 23
+     "top armour breached: battery or power hit": 448,
+     "top armour breached: drive destroyed": 87,
+     "stuck / high-centred": 84,
+     "judges decision": 62,
+     "unforced failure: radio, ESC, wiring or driver": 55,
+     "pushed into arena hazard": 13
     },
     "source": "SawBlaze listed as overhead saw, hammer or cutting [9]; beat Minotaur [2]",
     "ci95": 0.021
    },
    "Top rotor, Indian Techfest-type": {
-    "win_rate": 0.875,
+    "win_rate": 0.86,
     "wins_by": {
-     "flipped, could not self-right": 869,
-     "stuck / high-centred": 232,
-     "bottom armour breached: battery or power hit": 196,
-     "judges decision": 129,
-     "side armour breached: battery or power hit": 122,
-     "pushed into arena hazard": 52,
-     "rear armour breached: battery or power hit": 40,
-     "side armour breached: drive destroyed": 39,
-     "bottom armour breached: drive destroyed": 32,
-     "front armour breached: battery or power hit": 21,
-     "front armour breached: drive destroyed": 11,
-     "rear armour breached: drive destroyed": 6
+     "flipped, could not self-right": 835,
+     "stuck / high-centred": 223,
+     "bottom armour breached: battery or power hit": 166,
+     "side armour breached: battery or power hit": 128,
+     "judges decision": 110,
+     "unforced failure: radio, ESC, wiring or driver": 68,
+     "pushed into arena hazard": 63,
+     "bottom armour breached: drive destroyed": 35,
+     "side armour breached: drive destroyed": 34,
+     "rear armour breached: battery or power hit": 25,
+     "front armour breached: battery or power hit": 23,
+     "rear armour breached: drive destroyed": 6,
+     "front armour breached: drive destroyed": 4
     },
     "losses_by": {
-     "stuck / high-centred": 90,
-     "side armour breached: battery or power hit": 79,
-     "judges decision": 71,
-     "side armour breached: drive destroyed": 10,
-     "pushed into arena hazard": 1
+     "side armour breached: battery or power hit": 93,
+     "stuck / high-centred": 65,
+     "unforced failure: radio, ESC, wiring or driver": 64,
+     "judges decision": 51,
+     "side armour breached: drive destroyed": 7
     },
     "source": "Bramhaputra, Techfest 2019: top rotor, e-bike motor, steel armour [8]",
-    "ci95": 0.014
+    "ci95": 0.015
    },
    "Vertical disc, DC drive, Indian Techfest-type": {
-    "win_rate": 0.934,
+    "win_rate": 0.907,
     "wins_by": {
-     "flipped, could not self-right": 909,
-     "stuck / high-centred": 220,
-     "bottom armour breached: battery or power hit": 200,
-     "side armour breached: battery or power hit": 150,
-     "judges decision": 122,
-     "rear armour breached: battery or power hit": 58,
-     "front armour breached: battery or power hit": 49,
-     "side armour breached: drive destroyed": 46,
-     "pushed into arena hazard": 37,
-     "bottom armour breached: drive destroyed": 32,
-     "front armour breached: drive destroyed": 24,
-     "rear armour breached: drive destroyed": 21
+     "flipped, could not self-right": 871,
+     "stuck / high-centred": 204,
+     "bottom armour breached: battery or power hit": 188,
+     "side armour breached: battery or power hit": 161,
+     "judges decision": 86,
+     "unforced failure: radio, ESC, wiring or driver": 62,
+     "rear armour breached: battery or power hit": 48,
+     "front armour breached: battery or power hit": 48,
+     "pushed into arena hazard": 44,
+     "side armour breached: drive destroyed": 38,
+     "bottom armour breached: drive destroyed": 35,
+     "front armour breached: drive destroyed": 18,
+     "rear armour breached: drive destroyed": 11
     },
     "losses_by": {
-     "stuck / high-centred": 67,
-     "judges decision": 34,
-     "bottom armour breached: battery or power hit": 30,
-     "side armour breached: drive destroyed": 1
+     "stuck / high-centred": 75,
+     "unforced failure: radio, ESC, wiring or driver": 58,
+     "bottom armour breached: battery or power hit": 34,
+     "judges decision": 18,
+     "side armour breached: battery or power hit": 1
     },
     "source": "inferred: brushed DC drive, mild steel, common at Indian events; no published specs",
-    "ci95": 0.011
+    "ci95": 0.013
    }
   },
   "loss_causes_total": {
-   "pushed into arena hazard": 853,
-   "stuck / high-centred": 737,
-   "judges decision": 517,
-   "side armour breached: battery or power hit": 488,
-   "top armour breached: battery or power hit": 457,
-   "bottom armour breached: battery or power hit": 285,
-   "side armour breached: drive destroyed": 96,
-   "top armour breached: drive destroyed": 90,
-   "rear armour breached: battery or power hit": 36,
-   "bottom armour breached: drive destroyed": 28,
-   "rear armour breached: drive destroyed": 12,
-   "front armour breached: battery or power hit": 10,
-   "front armour breached: drive destroyed": 4
+   "stuck / high-centred": 771,
+   "pushed into arena hazard": 674,
+   "unforced failure: radio, ESC, wiring or driver": 580,
+   "top armour breached: battery or power hit": 465,
+   "side armour breached: battery or power hit": 462,
+   "judges decision": 457,
+   "bottom armour breached: battery or power hit": 267,
+   "side armour breached: drive destroyed": 88,
+   "top armour breached: drive destroyed": 88,
+   "rear armour breached: battery or power hit": 38,
+   "bottom armour breached: drive destroyed": 12,
+   "front armour breached: battery or power hit": 9,
+   "rear armour breached: drive destroyed": 6,
+   "front armour breached: drive destroyed": 1
   }
  },
+ "after": {
+  "mean_win_rate": 0.758,
+  "n_per_opponent": 2000,
+  "by_opponent": {
+   "Horizontal bar (Tombstone-type)": {
+    "win_rate": 0.697,
+    "wins_by": {
+     "flipped, could not self-right": 646,
+     "stuck / high-centred": 204,
+     "bottom armour breached: battery or power hit": 147,
+     "pushed into arena hazard": 117,
+     "side armour breached: battery or power hit": 83,
+     "unforced failure: radio, ESC, wiring or driver": 70,
+     "judges decision": 65,
+     "rear armour breached: battery or power hit": 28,
+     "side armour breached: drive destroyed": 16,
+     "bottom armour breached: drive destroyed": 13,
+     "rear armour breached: drive destroyed": 3,
+     "front armour breached: battery or power hit": 1
+    },
+    "losses_by": {
+     "side armour breached: battery or power hit": 286,
+     "judges decision": 99,
+     "stuck / high-centred": 62,
+     "side armour breached: drive destroyed": 59,
+     "unforced failure: radio, ESC, wiring or driver": 52,
+     "rear armour breached: battery or power hit": 37,
+     "rear armour breached: drive destroyed": 8,
+     "front armour breached: drive destroyed": 2,
+     "front armour breached: battery or power hit": 2
+    },
+    "source": "Tombstone listed as horizontal bar spinner [6]; energy density from [4]",
+    "ci95": 0.02
+   },
+   "Vertical drum (Minotaur-type)": {
+    "win_rate": 0.782,
+    "wins_by": {
+     "judges decision": 297,
+     "stuck / high-centred": 265,
+     "side armour breached: battery or power hit": 245,
+     "bottom armour breached: battery or power hit": 213,
+     "pushed into arena hazard": 106,
+     "rear armour breached: battery or power hit": 91,
+     "unforced failure: radio, ESC, wiring or driver": 86,
+     "top armour breached: battery or power hit": 78,
+     "side armour breached: drive destroyed": 72,
+     "bottom armour breached: drive destroyed": 39,
+     "rear armour breached: drive destroyed": 30,
+     "front armour breached: battery or power hit": 19,
+     "top armour breached: drive destroyed": 17,
+     "front armour breached: drive destroyed": 6
+    },
+    "losses_by": {
+     "stuck / high-centred": 115,
+     "bottom armour breached: battery or power hit": 104,
+     "unforced failure: radio, ESC, wiring or driver": 87,
+     "judges decision": 79,
+     "side armour breached: battery or power hit": 31,
+     "side armour breached: drive destroyed": 7,
+     "pushed into arena hazard": 7,
+     "bottom armour breached: drive destroyed": 5,
+     "top armour breached: battery or power hit": 1
+    },
+    "source": "Minotaur record and failures [2]",
+    "ci95": 0.018
+   },
+   "Vertical disc + wedge (Bite Force-type)": {
+    "win_rate": 0.71,
+    "wins_by": {
+     "flipped, could not self-right": 482,
+     "stuck / high-centred": 244,
+     "bottom armour breached: battery or power hit": 229,
+     "judges decision": 161,
+     "pushed into arena hazard": 91,
+     "unforced failure: radio, ESC, wiring or driver": 82,
+     "side armour breached: battery or power hit": 74,
+     "bottom armour breached: drive destroyed": 30,
+     "side armour breached: drive destroyed": 13,
+     "rear armour breached: battery or power hit": 9,
+     "front armour breached: battery or power hit": 5
+    },
+    "losses_by": {
+     "judges decision": 144,
+     "bottom armour breached: battery or power hit": 132,
+     "stuck / high-centred": 109,
+     "unforced failure: radio, ESC, wiring or driver": 69,
+     "side armour breached: battery or power hit": 64,
+     "pushed into arena hazard": 26,
+     "side armour breached: drive destroyed": 14,
+     "bottom armour breached: drive destroyed": 9,
+     "top armour breached: battery or power hit": 6,
+     "front armour breached: battery or power hit": 6,
+     "front armour breached: drive destroyed": 1
+    },
+    "source": "Bite Force vertical spinner redesign (2018) [7]",
+    "ci95": 0.02
+   },
+   "Pneumatic flipper (Bronco-type)": {
+    "win_rate": 0.776,
+    "wins_by": {
+     "judges decision": 555,
+     "stuck / high-centred": 326,
+     "bottom armour breached: battery or power hit": 157,
+     "side armour breached: battery or power hit": 153,
+     "rear armour breached: battery or power hit": 100,
+     "unforced failure: radio, ESC, wiring or driver": 89,
+     "flipped, could not self-right": 75,
+     "side armour breached: drive destroyed": 34,
+     "bottom armour breached: drive destroyed": 33,
+     "front armour breached: battery or power hit": 16,
+     "rear armour breached: drive destroyed": 13,
+     "front armour breached: drive destroyed": 2
+    },
+    "losses_by": {
+     "pushed into arena hazard": 242,
+     "stuck / high-centred": 112,
+     "unforced failure: radio, ESC, wiring or driver": 93
+    },
+    "source": "flipper archetype (Bombshell flipped Minotaur [2]); no specs opened",
+    "ci95": 0.018
+   },
+   "Lifter / control wedge": {
+    "win_rate": 0.705,
+    "wins_by": {
+     "judges decision": 627,
+     "stuck / high-centred": 338,
+     "bottom armour breached: battery or power hit": 148,
+     "unforced failure: radio, ESC, wiring or driver": 97,
+     "side armour breached: battery or power hit": 83,
+     "flipped, could not self-right": 78,
+     "bottom armour breached: drive destroyed": 21,
+     "side armour breached: drive destroyed": 16,
+     "rear armour breached: battery or power hit": 2
+    },
+    "losses_by": {
+     "pushed into arena hazard": 383,
+     "unforced failure: radio, ESC, wiring or driver": 104,
+     "stuck / high-centred": 103
+    },
+    "source": "control-bot archetype",
+    "ci95": 0.02
+   },
+   "Hammer saw + wedge (SawBlaze-type)": {
+    "win_rate": 0.625,
+    "wins_by": {
+     "stuck / high-centred": 271,
+     "bottom armour breached: battery or power hit": 244,
+     "flipped, could not self-right": 235,
+     "judges decision": 179,
+     "side armour breached: battery or power hit": 93,
+     "unforced failure: radio, ESC, wiring or driver": 84,
+     "pushed into arena hazard": 48,
+     "bottom armour breached: drive destroyed": 31,
+     "front armour breached: battery or power hit": 25,
+     "side armour breached: drive destroyed": 22,
+     "rear armour breached: battery or power hit": 11,
+     "front armour breached: drive destroyed": 5,
+     "rear armour breached: drive destroyed": 3
+    },
+    "losses_by": {
+     "top armour breached: battery or power hit": 448,
+     "top armour breached: drive destroyed": 87,
+     "stuck / high-centred": 84,
+     "judges decision": 62,
+     "unforced failure: radio, ESC, wiring or driver": 55,
+     "pushed into arena hazard": 13
+    },
+    "source": "SawBlaze listed as overhead saw, hammer or cutting [9]; beat Minotaur [2]",
+    "ci95": 0.021
+   },
+   "Top rotor, Indian Techfest-type": {
+    "win_rate": 0.86,
+    "wins_by": {
+     "flipped, could not self-right": 833,
+     "stuck / high-centred": 223,
+     "bottom armour breached: battery or power hit": 166,
+     "side armour breached: battery or power hit": 128,
+     "judges decision": 109,
+     "unforced failure: radio, ESC, wiring or driver": 68,
+     "pushed into arena hazard": 66,
+     "bottom armour breached: drive destroyed": 36,
+     "side armour breached: drive destroyed": 33,
+     "rear armour breached: battery or power hit": 25,
+     "front armour breached: battery or power hit": 22,
+     "rear armour breached: drive destroyed": 6,
+     "front armour breached: drive destroyed": 4
+    },
+    "losses_by": {
+     "side armour breached: battery or power hit": 95,
+     "unforced failure: radio, ESC, wiring or driver": 64,
+     "stuck / high-centred": 62,
+     "judges decision": 50,
+     "side armour breached: drive destroyed": 10
+    },
+    "source": "Bramhaputra, Techfest 2019: top rotor, e-bike motor, steel armour [8]",
+    "ci95": 0.015
+   },
+   "Vertical disc, DC drive, Indian Techfest-type": {
+    "win_rate": 0.907,
+    "wins_by": {
+     "flipped, could not self-right": 876,
+     "stuck / high-centred": 202,
+     "bottom armour breached: battery or power hit": 189,
+     "side armour breached: battery or power hit": 160,
+     "judges decision": 87,
+     "unforced failure: radio, ESC, wiring or driver": 62,
+     "front armour breached: battery or power hit": 48,
+     "rear armour breached: battery or power hit": 46,
+     "pushed into arena hazard": 40,
+     "side armour breached: drive destroyed": 40,
+     "bottom armour breached: drive destroyed": 35,
+     "front armour breached: drive destroyed": 18,
+     "rear armour breached: drive destroyed": 11
+    },
+    "losses_by": {
+     "stuck / high-centred": 71,
+     "unforced failure: radio, ESC, wiring or driver": 59,
+     "bottom armour breached: battery or power hit": 35,
+     "judges decision": 20,
+     "side armour breached: battery or power hit": 1
+    },
+    "source": "inferred: brushed DC drive, mild steel, common at Indian events; no published specs",
+    "ci95": 0.013
+   }
+  },
+  "loss_causes_total": {
+   "stuck / high-centred": 718,
+   "pushed into arena hazard": 671,
+   "unforced failure: radio, ESC, wiring or driver": 583,
+   "side armour breached: battery or power hit": 477,
+   "top armour breached: battery or power hit": 455,
+   "judges decision": 454,
+   "bottom armour breached: battery or power hit": 271,
+   "side armour breached: drive destroyed": 90,
+   "top armour breached: drive destroyed": 87,
+   "rear armour breached: battery or power hit": 37,
+   "bottom armour breached: drive destroyed": 14,
+   "rear armour breached: drive destroyed": 8,
+   "front armour breached: battery or power hit": 8,
+   "front armour breached: drive destroyed": 3
+  }
+ },
+ "benchmark": [
+  {
+   "type": "Vertical drum (Minotaur-type)",
+   "model_win_rate": 0.512,
+   "real_robot": "ARES, S7 vertical beater, belt drive",
+   "real_record": "34-16",
+   "real_win_rate": 0.68
+  },
+  {
+   "type": "Vertical disc + wedge (Bite Force-type)",
+   "model_win_rate": 0.59,
+   "real_robot": "Synthesis 30, vertical spinner",
+   "real_record": "36-36",
+   "real_win_rate": 0.5
+  },
+  {
+   "type": "Lifter / control wedge",
+   "model_win_rate": 0.512,
+   "real_robot": "Red Storm, grappler / control",
+   "real_record": "25-12",
+   "real_win_rate": 0.676
+  },
+  {
+   "type": "Hammer saw + wedge (SawBlaze-type)",
+   "model_win_rate": 0.572,
+   "real_robot": "MegatRON, articulated hammer saw",
+   "real_record": "52-13",
+   "real_win_rate": 0.8
+  }
+ ],
+ "tournament": {
+  "before": {
+   "rounds": 5,
+   "n": 4000,
+   "p_win_all": 0.164,
+   "damage_carried": {
+    "arm": 664,
+    "fork": 460
+   }
+  },
+  "pr9": {
+   "rounds": 5,
+   "n": 4000,
+   "p_win_all": 0.238,
+   "damage_carried": {
+    "arm": 711,
+    "fork": 454
+   }
+  },
+  "after": {
+   "rounds": 5,
+   "n": 4000,
+   "p_win_all": 0.249,
+   "damage_carried": {
+    "fork": 239,
+    "arm": 211
+   }
+  }
+ },
+ "well_tested": {
+  "unforced_per_fight": 0.03,
+  "mean_win_rate": 0.777,
+  "p_win_5": 0.27
+ },
+ "unforced_per_fight": 0.07,
+ "mass_g": 29473,
+ "evidence_upgrades": [
+  "arm drive: 25:1 gearmotor plus a 4:1 belt stage set to slip (was 100:1 gearmotor straight onto the pivot)",
+  "Hardox forks tapered 10 mm at the root to 6 mm at the tip (were 8 mm flat): 1.56x the root strength for the same mass, with a spare pair in the pit kit"
+ ],
  "upgrades": [
   "Ti-6Al-4V side rails 4.5 mm (were 7075 6 mm)",
   "hinged floor-skimming forks on UHMW skids, tips 0.3 mm (were fixed, 1 mm)",
