@@ -1,6 +1,6 @@
 # Unskinny Mk III
 
-**A 1.5 kg horizontal bar spinner built to the Techfest IIT Bombay International Robowars rules: designed in code, simulated and checked automatically.** Unskinny is the team's lightweight. The heavyweight partner, [Unskinny D60](#unskinny-d60-heavyweight), is a 60 kg wide drum on a powered arm in [`d60/`](d60). It replaces the earlier H60 vertical spinner, kept in [`h60/`](h60).
+**A 1.5 kg horizontal bar spinner built to the Techfest IIT Bombay International Robowars rules: designed in code, simulated and checked automatically.** Unskinny is the team's lightweight. The heavyweight partner, [Unskinny D60](#unskinny-d60-heavyweight), is a 60 kg wide drum on a powered arm in [`d60/`](d60). It replaces the earlier H60 vertical spinner, kept in [`h60/`](h60). For the 30 kg class there is [Unskinny D30](#unskinny-d30-30-kg-class) in [`d30/`](d30).
 
 **Live demo (with the 3D fight arena):** https://raw.githack.com/mahak867/unskinny/main/unskinny-mk3.html · GitHub Pages copy: https://mahak867.github.io/unskinny/
 
@@ -320,7 +320,7 @@ sim/models.py              physics models (spin-up ODE, energy, stress, bite, dr
 sim/plots.py               plots, 3D renders, spinning demo GIF
 tests/test_design.py       18 automated design and rules checks (geometry + physics + Robowars rules)
 site/template.html         shared interactive page (3D viewer, stress map, design lab, fight simulator)
-site/make_page.py          fills the template from a bot's config (site/mk3_page.py, h60/site/page.py, d60/site/page.py)
+site/make_page.py          fills the template from a bot's config (site/mk3_page.py, h60/site/page.py, d60/site/page.py, d30/site/page.py)
 showcase/index.html        Mk III's interactive page (generated)
 showcase/model.json        meshes and part info for the viewer
 showcase/build-pack.html   build checklists, weight budget, weapon calculator
@@ -329,6 +329,7 @@ tools/render_vtk.py        studio renders and turntable GIF (VTK physically base
 tools/render_views.js      README screenshots of the page (Playwright)
 builder/                   builder package: drawings, wiring, assembly, PDF
 d60/                       Unskinny D60, the 60 kg heavyweight
+d30/                       Unskinny D30, the 30 kg class
 h60/                       Unskinny H60, the replaced 60 kg vertical spinner
 unskinny-mk3.html          the bundled offline page
 unskinny-mk2.html          redirect to the Mk III page
@@ -416,6 +417,24 @@ The team's 60 kg entry is a wide drum on a powered arm, built with the same code
 | Checks | 18 pass | 23 pass | 27 pass |
 
 Run `make d60` for the CAD, simulations and checks, and `make d60-page` / `make d60-builder` for the page and the package. H60 ([`h60/`](h60), https://mahak867.github.io/unskinny/h60/) is kept for reference.
+
+## Unskinny D30 (30 kg class)
+
+The D60 idea rethought for the Techfest 30 kg class: a 202 mm wide S7 drum on a powered arm, retuned rather than just shrunk. Everything is in [`d30/`](d30).
+
+**Live page:** https://mahak867.github.io/unskinny/d30/ · [details, numbers and the 30 kg research](d30/README.md) · [builder package PDF](d30/builder/Unskinny_D30_Builder_Package.pdf)
+
+![D30 render](d30/out/render_iso.png)
+
+| | D30 (30 kg) | D60 (60 kg) |
+|---|---|---|
+| Mass | 28.76 kg | 57.57 kg |
+| Weapon energy | 9,114 J | 18,173 J |
+| Weapon speed | 9,682 rpm, 68 m/s teeth | 7,753 rpm, 70 m/s teeth |
+| Spin-up to 90% | 3.11 s | 3.78 s |
+| Arm | 1 gearmotor, 111 N·m | 2 gearmotors, 437 N·m |
+
+Run `make d30` for the CAD, simulations and checks, and `make d30-page` / `make d30-builder` for the page and the package.
 
 ## Author
 
