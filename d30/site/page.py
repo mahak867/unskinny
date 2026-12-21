@@ -152,7 +152,7 @@ def config():
     <tr><td>Side rails</td><td>7075-T6, {RAIL_T:.0f} mm</td><td>CNC</td><td class="r">{kg(M["rails"])}</td></tr>
     <tr><td>Bulkhead + rear wall</td><td>Hardox 500, {BULK_T:.0f} mm</td><td>Laser cut</td><td class="r">{kg(tot("bulkhead","rear_wall"))}</td></tr>
     <tr><td>Top plate + hatch</td><td>Ti-6Al-4V, {TOP_T} mm</td><td>Laser from DXF</td><td class="r">{kg(tot("top_plate","hatch"))}</td></tr>
-    <tr><td>Base plate</td><td>7075-T6, {BASE_T:.0f} mm</td><td>Laser from DXF</td><td class="r">{kg(M["base_plate"])}</td></tr>
+    <tr><td>Base plate</td><td>7075-T6, {BASE_T:g} mm</td><td>Laser from DXF</td><td class="r">{kg(M["base_plate"])}</td></tr>
     <tr><td>Forks ×2</td><td>Hardox 500, {FORK_T:.0f} mm</td><td>Cut and bend</td><td class="r">{kg(tot("fork_l","fork_r"))}</td></tr>
     <tr><td>Weapon motor + ESC</td><td>6374 outrunner {WEAPON_KV:.0f} kV, 200 A ESC</td><td>Bought</td><td class="r">{kg(BOUGHT["weapon_motor_6374"]+BOUGHT["weapon_esc_200a"])}</td></tr>
     <tr><td>Drive ×4 + wheels + ESCs</td><td>Brushless, {DRIVE_GEAR:.0f}:1 planetary, {WHEEL_D:.0f} mm wheels</td><td>Bought</td><td class="r">{kg(BOUGHT["drive_motors_gearboxes_x4"]+BOUGHT["wheels_hubs_x4"]+BOUGHT["drive_escs_x2"])}</td></tr>
