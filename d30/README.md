@@ -28,6 +28,10 @@
 - **Arena:** the rulebook lists a 12 × 12 ft and a 32 × 32 ft arena without saying which the 30 kg class uses. The fight simulator assumes 32 ft; ask the organisers.
 - **Opponents:** no public design files or specs for past Techfest 30 kg winners were found, so the fight simulator uses generic 30 kg boxes, wedges and spinners.
 
+## The research behind each choice
+
+The live page and section 13 of the builder PDF list every main decision with its evidence (Minotaur's record and losses, Tantrum and SawBlaze's championships, the Techfest 30 kg rules, spinner rules of thumb), the equations and assumptions behind each number, and where the evidence is thin. Source text: [`site/research.html`](site/research.html).
+
 ## Why D30 is not just a half-size D60
 
 - **Energy falls with the fifth power of size.** A straight 0.78× D60 would store about 5 kJ. D30 runs a 190 kV 6374 motor so the teeth still move at 68 m/s, and stores 9.1 kJ: half of D60 at half the weight.
@@ -45,7 +49,7 @@
 | [`tests/test_design.py`](tests/test_design.py) | 27 automated checks: clashes (arm swing at 15–60° too), geometry, invertibility, performance and Techfest rules |
 | [`site/page.py`](site/page.py) | Page config for the shared template (viewer, lab, fight sim, rules check) |
 | [`out/`](out) | Manufacturing files, renders, the spin GIF and the simulation plots |
-| [`builder/`](builder) | Builder package: 6 part drawings, wiring diagram, exploded assembly, 17-page PDF |
+| [`builder/`](builder) | Builder package: 6 part drawings, wiring diagram, exploded assembly, 19-page PDF |
 
 ## Running it
 

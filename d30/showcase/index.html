@@ -211,6 +211,51 @@ figure.chart figcaption{color:var(--muted)}
   </div>
 </section>
 
+<section id="research">
+<h2>The research behind the design</h2>
+<p>Every main choice in D30, the evidence for it, and where that evidence is thin. Named robots are heavyweights (110 kg BattleBots), so they show what wins and what breaks, not exact 30 kg numbers.</p>
+<div class="tbl"><table>
+<thead><tr><th>Decision</th><th>Evidence</th><th>How strong</th></tr></thead>
+<tbody>
+<tr><td><b>A drum, not a bar or a disc</b></td><td>For the same mass and diameter a drum stores more energy than an eggbeater, a disc or a bar [4]. Minotaur, a wide drum, went 26–10, reached the World Championship III final and was the No. 1 seed in World Championship VII [2]. A wide, low drum meets the whole front of an opponent, so there is no gap to slip past.</td><td>Good for the weapon type; the 26–10 record is one robot.</td></tr>
+<tr><td><b>Drum on a powered arm</b></td><td>Minotaur lost from above and below: SawBlaze's hammer saw stopped its drum and pinned it (World Championship VII quarter-final), Bombshell flipped it and it was counted out, and DeathRoll left it inverted and stuck [2]. SawBlaze went on to win that championship [5]. Tantrum won World Championship VI with a drum on a moving mount plus separate self-righting arms [3]. The arm lets D30 hit high, lift and right itself.</td><td>Inferred from these fights; no drum-on-arm 30 kg robot has published results.</td></tr>
+<tr><td><b>Rights itself with the drum stopped</b></td><td>Minotaur self-rights only with the drum's gyroscopic force [2], and several losses came after the drum stopped. D30's arm alone gives 111 N·m against 35 N·m needed, and the chassis is invertible.</td><td>Strong on the failure; the 111 N·m is modelled, not tested.</td></tr>
+<tr><td><b>Armoured underside, foam-mounted packs</b></td><td>A hit to Minotaur's thin underside burst a LiPo and started a fire; its builders had no weight left to upgrade the base plate [2]. D30 uses a Hardox bulkhead and rear wall and foam-mounted packs. Its 3.5 mm 7075 base plate is still the thinnest panel, so it is the first upgrade if weight allows.</td><td>Strong on the risk; D30 only partly fixes it.</td></tr>
+<tr><td><b>Dead shaft, guarded belt</b></td><td>Minotaur's drum stopped or its belt slipped after hits in at least four fights [2]. D30 runs the drum on bearings around a fixed shaft, keys both pulleys and keeps the belt on the arm, away from the front.</td><td>Strong on the failure; still a belt, so check tension every match.</td></tr>
+<tr><td><b>12S, 50.4 V</b></td><td>The 30 kg rules allow up to 72 V DC [1]. 12S leaves headroom and matches D60, so chargers and ESC families carry over.</td><td>Rule is firm; the choice is a judgement.</td></tr>
+<tr><td><b>Weapon size and speed</b></td><td>Rule of thumb: at least 45 J per kg of weight class in the first 2 s and 60 J/kg stored [4]. D30 has 3,478 J at 2 s (116 J/kg) and 9,114 J full (304 J/kg). Drum energy scales with the fifth power of size, so a plain 0.78× copy of D60 would store about 5 kJ; the 190 kV motor keeps tooth speed at 68 m/s instead.</td><td>Well past the rule of thumb; real spin-up depends on the motor and ESC bought.</td></tr>
+<tr><td><b>Brake and safety rules</b></td><td>Spinners must stop within 60 s with their own brake; radio E-stop, reachable main switch, weapon lock, 3-minute matches, 20 s pin limit [1]. Model: 6.5 s stop; M10 lock pin; arm pins held under 20 s.</td><td>Rules are firm; the brake time must be checked on the real robot.</td></tr>
+</tbody></table></div>
+<h3>The equations and assumptions</h3>
+<div class="tbl"><table>
+<thead><tr><th>Number</th><th>Model</th><th>Assumptions</th></tr></thead>
+<tbody>
+<tr><td>Energy</td><td>E = ½ I ω², I from the CAD drum</td><td>Drum, hubs and pulley only</td></tr>
+<tr><td>Spin-up</td><td>I dω/dt = k·i·ratio·η − c·ω², current i capped by the ESC limit and back-EMF</td><td>Pack sags to 90%, η 0.95, drag c = 2×10⁻⁶ (estimated)</td></tr>
+<tr><td>Bite</td><td>bite = v × 60 / (rpm × teeth), the same as [4]</td><td>4 m/s closing speed, 2 teeth per half</td></tr>
+<tr><td>Gyro</td><td>tilt = I ω Ω / (m g × half-track)</td><td>Above 1, one side lifts in a turn</td></tr>
+<tr><td>Drum strength</td><td>Thick spinning ring hoop stress × 1.6 for the teeth</td><td>No impact loads; safety factor 43 on steady spin only</td></tr>
+<tr><td>Arm</td><td>T = stall current × torque constant × gear × efficiency</td><td>45 A limit, 100:1, η 0.7</td></tr>
+<tr><td>Brake</td><td>Closed form of I dω/dt = −(T_brake + c·ω²)</td><td>60 A brake current</td></tr>
+</tbody></table></div>
+<h3>Where the evidence is thin</h3>
+<div class="find">
+<div><b>No published 30 kg winners.</b> I found no design files or specs for past Techfest 30 kg finishers, so the fight simulator uses generic 30 kg opponents.</div>
+<div><b>Arena size.</b> The rulebook lists a 12 × 12 ft and a 32 × 32 ft arena without saying which the 30 kg class uses [1].</div>
+<div><b>Bought-part masses and motor constants</b> are catalogue-style estimates; weigh real parts and update <code>params.py</code>.</div>
+<div><b>First-order physics.</b> Good for comparing designs; none of it has been tested on a built robot yet.</div>
+</div>
+<h3>Sources</h3>
+<ol style="font-size:.85rem">
+<li><a href="https://techfest.org/media/robowars/problem_statements/Robowars_Problem_Statement_30kg_compressed.pdf">Techfest 2026 Robowars 30 kg problem statement</a></li>
+<li><a href="https://battlebots.fandom.com/wiki/Minotaur">Minotaur, BattleBots Wiki</a></li>
+<li><a href="https://battlebots.fandom.com/wiki/Tantrum">Tantrum, BattleBots Wiki</a></li>
+<li><a href="https://runamok.tech/AskAaron/spinner_FAQ.html">Ask Aaron: spinning weapon design FAQ</a></li>
+<li><a href="https://battlebots.fandom.com/wiki/World_Championship_VII">World Championship VII, BattleBots Wiki</a></li>
+</ol>
+
+</section>
+
 <section>
   <h2>Unskinny Mk III, D30 and D60</h2>
   <div class="tbl"><table>
