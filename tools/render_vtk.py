@@ -8,7 +8,7 @@ from vtk.util import numpy_support as ns
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOT = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else ROOT
-CFG = os.path.join(ROOT, "h60/site/page.py") if len(sys.argv) > 1 else os.path.join(ROOT, "site/mk3_page.py")
+CFG = os.path.join(BOT, "site/page.py") if len(sys.argv) > 1 else os.path.join(ROOT, "site/mk3_page.py")
 OUT = os.path.join(BOT, "out"); os.makedirs(OUT, exist_ok=True)
 W, H = 2400, 1800   # supersampled 2x, then downscaled (EGL Mesa has no MSAA)
 

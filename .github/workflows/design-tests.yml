@@ -22,3 +22,5 @@ jobs:
         run: python -m pytest -q h60/tests
       - name: Run D60 heavyweight design tests
         run: python -m pytest -q d60/tests
+      - name: Run D30 30 kg design tests
+        run: python -m pytest -q d30/tests
