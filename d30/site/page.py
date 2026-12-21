@@ -88,6 +88,7 @@ def config():
             ("drum", "Drum spinner, ~3.5 kJ", False), ("horiz", "Horizontal spinner, ~10 kJ", False)]
     d60 = json.load(open(os.path.join(os.path.dirname(ROOT), "d60", "out", "sim_summary.json")))
     length = DRUM_X + TOOTH_R - CH_REAR_X
+    research = open(os.path.join(ROOT, "site", "research.html")).read()
     sections = f'''<section>
   <h2>Why D30 is not just a smaller D60</h2>
   <p>D30 brings the D60 idea, a wide drum on a powered arm, to the Techfest 30 kg class. Same rules as the 60 kg class (72 V, 3 minutes, a 60 s spinner stop, 50 bar), half the weight, a ₹1.3 lakh prize pool. Shrinking every part by the same amount would lose most of the weapon, so five things changed.</p>
@@ -98,6 +99,10 @@ def config():
     <div><b>Same pack voltage as D60.</b> 12S, {CELLS * 4.2:.1f} V full, with {BATT_AH:.0f} Ah packs, so chargers, ESC families and the wiring plan carry over between the two robots.</div>
     <div><b>Still beats the three ways drums lose.</b> It can't be beached (arm self-rights with the drum stopped), it's invertible ({CH_TOP_Z - CH_BOT_Z:.0f} mm tall, drum {FLOOR_CLEAR:.0f} mm off the floor either way up), and the arm sits on hard stops so hits go into the chassis, not the gearbox.</div>
   </div>
+</section>
+
+<section id="research">
+{research}
 </section>
 
 <section>
